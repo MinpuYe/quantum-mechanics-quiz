@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -180,6 +180,59 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 
   .tabs{padding:12px 15px 0}
   .top-in{padding:12px 15px}
   .today{font-size:11.5px}
+}
+
+/* ===== 作业页 ===== */
+.hw-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.hw{margin-top:16px;border-radius:20px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:20px 22px 18px;position:relative;overflow:hidden;transition:.25s}
+.hw::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.5),transparent)}
+.hw:hover{border-color:rgba(201,162,74,.28)}
+.hw-head{display:flex;align-items:center;gap:14px}
+.hw-no{font-family:"Noto Serif SC",serif;font-weight:900;font-size:25px;line-height:1;letter-spacing:-1px;background:linear-gradient(140deg,#fff 10%,var(--gold2) 70%,#9DAEF5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.hw-tt{flex:1;min-width:0}
+.hw-tag{font-size:11px;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}
+.hw-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16.5px;margin-top:3px;line-height:1.5}
+.hw-sc{font-size:11.5px;color:var(--ink3);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:4px 11px;white-space:nowrap;flex:none}
+.hw-stem{margin-top:15px;padding:14px 16px 12px;border-radius:14px;background:rgba(108,140,255,.06);border-left:2px solid rgba(108,140,255,.55);font-size:14.5px;color:#DCE4F5;line-height:1.85}
+.hw-lab{font-size:10.5px;letter-spacing:2.2px;color:var(--ink3);margin-bottom:7px;text-transform:uppercase}
+.hw-lab.g{color:var(--gold2)}
+.hw-stem .katex-display,.hw-ans .katex-display,.hw-key .katex-display{margin:9px 0}
+.hw-btn{width:100%;margin-top:14px;padding:11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--ink2);font-size:13px;font-family:inherit;cursor:pointer;transition:.2s}
+.hw-btn:hover{border-color:rgba(201,162,74,.5);color:var(--gold2)}
+.hw-ans{display:none}
+.hw-ans.open{display:block}
+.hw-div{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);margin:16px 0 0}
+.hw-steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:hs}
+.hw-steps>li{counter-increment:hs;position:relative;padding-left:31px;margin-bottom:13px;font-size:14.5px;line-height:1.92;color:#C9D3E6}
+.hw-steps>li::before{content:counter(hs);position:absolute;left:0;top:3px;width:21px;height:21px;border-radius:7px;background:rgba(201,162,74,.15);border:1px solid rgba(201,162,74,.42);color:var(--gold2);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hw-steps>li b{color:#fff;font-weight:600}
+.hw-key{margin-top:14px;padding:14px 16px 12px;border-radius:14px;border:1px solid rgba(201,162,74,.34);background:linear-gradient(140deg,rgba(201,162,74,.14),rgba(201,162,74,.035));box-shadow:0 8px 24px rgba(0,0,0,.18) inset}
+.hw-key .t{font-size:10.5px;letter-spacing:2.2px;color:var(--gold2);margin-bottom:6px;text-transform:uppercase}
+.hw-key .katex{font-size:1.05em}
+.hw-stem .katex-display,.hw-ans .katex-display,.hw-key .katex-display{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+@media (max-width:760px){
+  .tabs{flex-wrap:wrap;row-gap:7px}
+  .hw{padding:16px 15px 14px;border-radius:16px}
+  .hw-no{font-size:21px}
+  .hw-name{font-size:15px}
+  .hw-stem,.hw-steps>li{font-size:13.5px}
+}
+@media print{
+  body{background:#fff!important;background-image:none!important;color:#111!important}
+  .top,.tabs,.hw-tools,.hw-btn,.foot{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 8px}
+  h1{font-size:26px;color:#111}
+  h1 em{color:#8a6d1f}
+  .sub,.kicker{color:#444}
+  .hw{border:1px solid #ddd;background:#fff;break-inside:avoid;page-break-inside:avoid;margin-top:10px}
+  .hw-ans{display:block!important}
+  .hw-stem{background:#f6f7fb;border-left:2px solid #8a6d1f;color:#111}
+  .hw-steps>li{color:#111}
+  .hw-steps>li b{color:#000}
+  .hw-key{background:#fbf7ec;border-color:#c9a24a}
+  .hw-lab,.hw-tag,.hw-sc{color:#666}
+  .hw-no{color:#8a6d1f;-webkit-text-fill-color:#8a6d1f}
 }
 </style>
 </head>
@@ -1063,6 +1116,7 @@ function tabsHTML(){
     <button class="tab ${t==='home'?'on':''}" data-act="tab" data-v="home">练习</button>
     <button class="tab ${t==='papers'?'on':''}" data-act="tab" data-v="papers">真题卷</button>
     <button class="tab ${t==='mats'?'on':''}" data-act="tab" data-v="mats">资料</button>
+    <button class="tab ${t==='hw'?'on':''}" data-act="tab" data-v="hw">作业</button>
     <button class="tab ${t==='formula'?'on':''}" data-act="tab" data-v="formula">积分表</button>
     <button class="tab ${t==='wrong'?'on':''}" data-act="tab" data-v="wrong">错题本${w?' · '+w:''}</button>
     <button class="tab ${t==='stats'?'on':''}" data-act="tab" data-v="stats">统计</button>
@@ -1193,6 +1247,112 @@ function matsHTML(){
         <b>✓ 《期末必背清单》56 条</b>：阱能级 n²π²ℏ²/2ma²=n²h²/8ma²、一阶波函数修正的 k≠n 求和、二阶修正分子取 |H′ₖₙ|²、变分给上界、σᵢσⱼ=2iεᵢⱼₖσₖ、|↑n̂⟩=(cos θ/2, e^{iφ}sin θ/2)、径向节点 n−l−1、f_l=(e^{2iδ_l}−1)/2ik，全部正确。<br>
         <b>结论</b>：这四份文件可以放心当“标准答案”背，只需记住上面那一处 N/V。
       </p>
+    </div>
+  </div>`;
+}
+
+/* ===== 作业页数据 ===== */
+const HWS=[
+{id:'hw1',no:'Q1',tag:'非简并微扰 · 二阶',name:'两支能级：能量到二阶，态到一阶',score:'25 分',opt:false,
+ stem:R`某体系的哈密顿量如下：
+$$H=H^{(0)}+H',\qquad H^{(0)}=\begin{pmatrix}E_{01}&0\\0&E_{02}\end{pmatrix},\qquad H'=\begin{pmatrix}b&a\\a^{*}&b\end{pmatrix}$$
+求其近似能量（保留到二阶）和能量本征矢（保留到一阶）。其中 $E_{01}\lt E_{02}$，$b$ 是实数，$a$ 是复数。`,
+ steps:[
+  R`<b>判型</b>：$E_{01}\ne E_{02}$，两支非简并，可直接用非简并定态微扰；且 $H'_{11}=H'_{22}=b$，故两支的一级修正相同。`,
+  R`<b>一级修正</b>（只吃对角元）：$E_1^{(1)}=H'_{11}=b$，$E_2^{(1)}=H'_{22}=b$。`,
+  R`<b>二级修正</b>：$$E_1^{(2)}=\frac{|H'_{21}|^{2}}{E_{01}-E_{02}}=-\frac{|a|^{2}}{E_{02}-E_{01}},\qquad E_2^{(2)}=\frac{|H'_{12}|^{2}}{E_{02}-E_{01}}=\frac{|a|^{2}}{E_{02}-E_{01}}$$`,
+  R`<b>能量叠加</b>：零级 + 一级 + 二级，得结论框中的两式。物理上对角扰动把两支整体抬高 $b$，耦合 $a$ 使低支再下沉、高支再抬高（能级排斥）。`,
+  R`<b>本征矢一阶</b>：$$|1\rangle=|1\rangle^{(0)}+\frac{H'_{21}}{E_{01}-E_{02}}|2\rangle^{(0)}=|1\rangle^{(0)}-\frac{a}{E_{02}-E_{01}}|2\rangle^{(0)}$$ $$|2\rangle=|2\rangle^{(0)}+\frac{H'_{12}}{E_{02}-E_{01}}|1\rangle^{(0)}=|2\rangle^{(0)}+\frac{a^{*}}{E_{02}-E_{01}}|1\rangle^{(0)}$$归一化因子 $\left[1+\left|\frac{a}{E_{02}-E_{01}}\right|^{2}\right]^{-1/2}\approx 1$，一阶精度下可略。`,
+  R`<b>自检（写上可加分）</b>：本题可精确求解，本征值为 $b+\frac{E_{01}+E_{02}}{2}\pm\sqrt{\left(\frac{E_{01}-E_{02}}{2}\right)^{2}+|a|^{2}}$，对 $|a|^{2}$ 展开恰为上式。`
+ ],
+ key:R`$$E_1=E_{01}+b-\frac{|a|^{2}}{E_{02}-E_{01}},\qquad E_2=E_{02}+b+\frac{|a|^{2}}{E_{02}-E_{01}}$$`},
+
+{id:'hw2',no:'Q2',tag:'简并微扰 · 三重',name:'三重简并：只能在子空间里对角化',score:'25 分',opt:false,
+ stem:R`某量子系统的 Hamiltonian 在能量表象中的形式为 $H$，受到微扰 $H'$ 作用（$E\gg\eta$）：
+$$H=\begin{pmatrix}E&0&0\\0&E&0\\0&0&E\end{pmatrix},\qquad H'=\begin{pmatrix}0&\eta&0\\\eta&0&0\\0&0&\eta\end{pmatrix}$$
+求能量的一级修正与本征态的零级近似。`,
+ steps:[
+  R`<b>判型</b>：$H^{(0)}=E\,I$，三个态同能，<b>三重完全简并</b>；非简并公式中分母 $E_n^{(0)}-E_m^{(0)}=0$ 失效，必须改用简并微扰——在简并子空间内对角化 $H'$。`,
+  R`<b>久期方程</b>：$$\det\left(H'-\lambda I\right)=(\eta-\lambda)\left(\lambda^{2}-\eta^{2}\right)=0\ \Longrightarrow\ \lambda=+\eta,\ +\eta,\ -\eta$$`,
+  R`<b>本征矢</b>：$\lambda=+\eta$ 对应 $\frac{1}{\sqrt2}\left(|1\rangle+|2\rangle\right)$ 与 $|3\rangle$；$\lambda=-\eta$ 对应 $\frac{1}{\sqrt2}\left(|1\rangle-|2\rangle\right)$。`,
+  R`<b>能量一级修正</b>：$+\eta,\ +\eta,\ -\eta$；<b>本征态零级近似</b>即上面三支，见结论框。`,
+  R`<b>补一句</b>：一级修正后 $E+\eta$ 仍为二重简并，说明该扰动只<b>部分</b>解除简并；若要进一步分裂这两支，须在该二维子空间内做二阶处理。`
+ ],
+ key:R`$$\begin{aligned}|\Phi_1\rangle&=\tfrac{1}{\sqrt2}\left(|1\rangle+|2\rangle\right),&\qquad E&=E+\eta\\[4pt]|\Phi_2\rangle&=|3\rangle,&\qquad E&=E+\eta\\[4pt]|\Phi_3\rangle&=\tfrac{1}{\sqrt2}\left(|1\rangle-|2\rangle\right),&\qquad E&=E-\eta\end{aligned}$$`},
+
+{id:'hw3',no:'Q3',tag:'二阶修正 · 基态',name:'基态能量：被扰动压得更低',score:'25 分',opt:false,
+ stem:R`已知体系的哈密顿量在某力学量表象中表示为
+$$H=\frac{\Lambda}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}+\varepsilon\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix}$$
+其中 $\Lambda,\varepsilon>0$，$\varepsilon\ll\Lambda$，求解基态能量（准确到二级近似）。`,
+ steps:[
+  R`<b>零级本征值</b>：$H^{(0)}=\frac{\Lambda}{\sqrt2}A$，$$\det\left(H^{(0)}-EI\right)=0\ \Longrightarrow\ E\left(E^{2}-\Lambda^{2}\right)=0\ \Longrightarrow\ E^{(0)}=-\Lambda,\ 0,\ +\Lambda$$`,
+  R`<b>零级本征矢</b>：$$|g\rangle=\frac12\begin{pmatrix}1\\-\sqrt2\\1\end{pmatrix},\qquad |e_0\rangle=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},\qquad |e_+\rangle=\frac12\begin{pmatrix}1\\\sqrt2\\1\end{pmatrix}$$基态 $E_g^{(0)}=-\Lambda$，且无简并，可用非简并微扰。`,
+  R`<b>一级修正为零</b>：$H'$ 对角元全为 0，故 $E_g^{(1)}=\langle g|H'|g\rangle=0$。`,
+  R`<b>算 $H'|g\rangle$</b>（$H'$ 只把 $|2\rangle,|3\rangle$ 互相耦合）：$$H'|g\rangle=\varepsilon\begin{pmatrix}0\\-i/2\\-i\sqrt2/2\end{pmatrix}$$`,
+  R`<b>投影到两个激发态</b>：$$\left|\langle e_0|H'|g\rangle\right|^{2}=\frac{\varepsilon^{2}}{4},\qquad \left|\langle e_+|H'|g\rangle\right|^{2}=\frac{\varepsilon^{2}}{2}$$`,
+  R`<b>二级修正</b>：$$E_g^{(2)}=\frac{\varepsilon^{2}/4}{-\Lambda-0}+\frac{\varepsilon^{2}/2}{-\Lambda-\Lambda}=-\frac{\varepsilon^{2}}{4\Lambda}-\frac{\varepsilon^{2}}{4\Lambda}=-\frac{\varepsilon^{2}}{2\Lambda}$$`
+ ],
+ key:R`$$E_g=-\Lambda-\frac{\varepsilon^{2}}{2\Lambda}$$`},
+
+{id:'hw4',no:'Q4',tag:'δ 势微扰 · 选做',name:'坐在节点上的 δ 峰：偶能级免疫',score:'25 分',opt:true,
+ stem:R`假设在一维无限深方势阱（在 $x\in(0,a)$ 时势能为 0）的中心加入一个微扰的狄拉克峰 $H'=\alpha\delta\left(x-\frac a2\right)$，其中 $\alpha$ 为常数（实数），请
+（a）给出第 $n$ 能级的一级修正，并解释为何对偶数 $n$ 能量没有受到扰动；
+（b）给出基态波函数一级修正 $\psi_1^{(1)}$ 展开式的前三个非零项。`,
+ steps:[
+  R`<b>零级解</b>：$\psi_n^{(0)}(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a}$，$E_n^{(0)}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}$；一维束缚态无简并。`,
+  R`<b>（a）一级修正</b>：$$\Delta E_n^{(1)}=\langle n|H'|n\rangle=\alpha\left|\psi_n^{(0)}\left(\frac a2\right)\right|^{2}=\frac{2\alpha}{a}\sin^{2}\frac{n\pi}{2}$$`,
+  R`<b>（a）结论</b>：偶数 $n$ 为零，奇数 $n$ 为 $\frac{2\alpha}{a}$。理由三条任写其一即可：① $\sin\frac{n\pi}{2}=0$，波函数在阱中心 $x=\frac a2$ 处为节点，几率密度为零；② 以中心为对称点 $\psi_n^{(0)}$（偶 $n$）为奇函数而 $\delta$ 势为偶函数，积分为零；③ 物理上偶 $n$ 态在中心从不出现，扰动对它无效。`,
+  R`<b>（b）通式</b>：$$\psi_1^{(1)}=\sum_{k\ne1}\frac{\langle k|H'|1\rangle}{E_1^{(0)}-E_k^{(0)}}\,\psi_k^{(0)}$$其中 $$\langle k|H'|1\rangle=\frac{2\alpha}{a}\sin\frac{k\pi}{2},\qquad E_1^{(0)}-E_k^{(0)}=\frac{\pi^{2}\hbar^{2}}{2ma^{2}}\left(1-k^{2}\right)$$<b>只有奇 $k$ 非零</b>（偶 $k$ 的 $\sin\frac{k\pi}{2}=0$），故 $$ \psi_1^{(1)}=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\sum_{k\ \text{奇},\,k\ge3}\frac{4k\sin\left(k\pi/2\right)}{1-k^{2}}\,\psi_k^{(0)}$$`,
+  R`<b>（b）代入 $k=3,5,7$</b>：$\sin\frac{3\pi}{2}=-1,\ \sin\frac{5\pi}{2}=1,\ \sin\frac{7\pi}{2}=-1$，得前三个非零项，见结论框；系数按 $-\frac{4}{k}$ 递减，修正以低激发态为主，级数收敛良好。`
+ ],
+ key:R`$$\psi_1^{(1)}=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\left[\frac32\,\psi_3^{(0)}-\frac56\,\psi_5^{(0)}+\frac{7}{12}\,\psi_7^{(0)}\right]=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\sqrt{\frac2a}\left[\frac32\sin\frac{3\pi x}{a}-\frac56\sin\frac{5\pi x}{a}+\frac{7}{12}\sin\frac{7\pi x}{a}\right]$$`}
+];
+
+function hwHTML(){
+  const open=ui.hwOpen||{};
+  const cards=HWS.map((h,i)=>{
+    const isOpen=open[h.id]!==false;
+    return `<article class="hw">
+      <div class="hw-head">
+        <div class="hw-no">${h.no}</div>
+        <div class="hw-tt"><div class="hw-tag">${h.tag}</div><div class="hw-name">${h.name}</div></div>
+        <div class="hw-sc">${h.score}${h.opt?' · 选做':''}</div>
+      </div>
+      <div class="hw-stem"><div class="hw-lab">原题</div>${h.stem}</div>
+      <button class="hw-btn" data-act="hw-toggle" data-i="${i}">${isOpen?'收起标准答案 ⌃':'展开标准答案 ⌄'}</button>
+      <div class="hw-ans ${isOpen?'open':''}">
+        <div class="hw-div"></div>
+        <div class="hw-lab g" style="margin-top:14px">标准答案 · 分步给分</div>
+        <ol class="hw-steps">${h.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+        <div class="hw-key"><div class="t">结论 · 抄这一行</div>${h.key}</div>
+      </div>
+    </article>`;
+  }).join('');
+  return `<div class="wrap">
+    <div class="hero">
+      <div class="kicker">Homework 08 · 简答题 4 题 · 100 分</div>
+      <h1>第 8 次<em>作业</em></h1>
+      <p class="sub">原题照抄，答案按考试标准分步给分：二阶微扰、三重简并、基态能量的二阶修正、δ 势微扰。作答窗口至 12-03 23:59。</p>
+    </div>
+    <div class="row">
+      <div class="mini"><b>4</b><span>简答题</span></div>
+      <div class="mini"><b>100</b><span>总分</span></div>
+      <div class="mini"><b>≈90</b><span>建议分钟</span></div>
+    </div>
+    <div class="hw-tools">
+      <button class="chip" data-act="hw-all" data-v="1">全部展开</button>
+      <button class="chip" data-act="hw-all" data-v="0">全部收起</button>
+      <button class="chip" data-act="hw-print">打印 / 存 PDF</button>
+    </div>
+    ${cards}
+    <div class="panel">
+      <div class="ptitle">易错清单 <small>交作业前扫一眼</small></div>
+      <p style="font-size:14px;line-height:1.95;color:var(--ink2)">
+        1）简并态绝不能套非简并公式——分母为零，Q2 必须先写久期方程；<br>
+        2）二级修正分母是 $E_n^{(0)}-E_m^{(0)}$，基态修正必为负，符号错了整题扣分；<br>
+        3）Q1 的二级只吃 $|a|^{2}$，写成 $a^{2}$ 或漏掉模方是常见错；<br>
+        4）Q4 的波函数修正只保留奇 $k$，$k=1$ 项按定义不进求和，别重复写；<br>
+        5）Q4 是选做题，若时间紧先保前三题的过程分。</p>
     </div>
   </div>`;
 }
@@ -1528,6 +1688,7 @@ function render(){
   else if(ui.tab==='home') body = homeHTML();
   else if(ui.tab==='papers') body = papersHTML();
   else if(ui.tab==='mats') body = matsHTML();
+  else if(ui.tab==='hw') body = hwHTML();
   else if(ui.tab==='formula') body = formulasHTML();
   else if(ui.tab==='wrong') body = wrongHTML();
   else body = statsHTML();
@@ -1593,6 +1754,20 @@ document.addEventListener('click',function(e){
   if(!el) return;
   const act=el.dataset.act;
   if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='hw-toggle'){
+    const h=HWS[+el.dataset.i]; if(!h) return;
+    ui.hwOpen=ui.hwOpen||{};
+    ui.hwOpen[h.id]= ui.hwOpen[h.id]===false ? true : false;
+    render(); return;
+  }
+  if(act==='hw-all'){
+    ui.hwOpen={}; const v=el.dataset.v==='1';
+    HWS.forEach(h=>ui.hwOpen[h.id]=v); render(); return;
+  }
+  if(act==='hw-print'){
+    ui.hwOpen={}; HWS.forEach(h=>ui.hwOpen[h.id]=true); render();
+    setTimeout(function(){ window.print(); },350); return;
+  }
   if(act==='ch'){
     const c=+el.dataset.c;
     if(ui.chs.indexOf(c)>=0){ if(ui.chs.length===1) return; ui.chs=ui.chs.filter(x=>x!==c); }
