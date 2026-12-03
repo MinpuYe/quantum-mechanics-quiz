@@ -1,0 +1,1685 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量子力学 · 概念题库</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#070D1C; --ink:#E9EEF9; --ink2:#A8B4CC; --ink3:#6F7C95;
+  --gold:#C9A24A; --gold2:#E3C57E; --blue:#6C8CFF;
+  --green:#4ADE80; --red:#F87171; --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background-color:#070D1C;
+  background-image:
+    radial-gradient(900px 520px at 12% -10%,rgba(108,140,255,.20),transparent 62%),
+    radial-gradient(760px 440px at 90% 2%,rgba(201,162,74,.13),transparent 60%),
+    linear-gradient(180deg,#070D1C 0%,#050912 55%,#070D1C 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px;line-height:1.78;min-height:100vh;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 80px}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(7,13,28,.88),rgba(7,13,28,.62));border-bottom:1px solid rgba(255,255,255,.055)}
+.top-in{max-width:940px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,rgba(201,162,74,.9),rgba(108,140,255,.65));position:relative;flex:none;box-shadow:0 6px 18px rgba(201,162,74,.22)}
+.mark::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.4px solid rgba(7,13,28,.85)}
+.bname{font-family:"Noto Serif SC",serif;font-weight:700;letter-spacing:.4px;font-size:15px;white-space:nowrap}
+.bname span{color:var(--gold2)}
+.today{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.today b{color:var(--gold2);font-weight:500}
+.tabs{max-width:940px;margin:0 auto;padding:14px 20px 0;display:flex;gap:8px}
+.tab{background:transparent;border:1px solid transparent;color:var(--ink2);padding:7px 15px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.2s}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.tab.on{color:#0B1224;background:linear-gradient(140deg,var(--gold2),var(--gold));font-weight:700;box-shadow:0 6px 18px rgba(201,162,74,.2)}
+.hero{padding:38px 0 10px}
+.kicker{font-size:12px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:44px;line-height:1.18;margin:0 0 12px;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 55%,#9DAEF5 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--ink2);font-size:14.5px;max-width:620px;margin:0}
+.panel{position:relative;margin-top:22px;padding:22px 22px 20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.55),transparent)}
+.ptitle{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.4px}
+.ptitle small{font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:12px;color:var(--ink3);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);color:var(--ink2);padding:8px 15px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.18s;display:flex;align-items:center;gap:7px}
+.chip:hover{border-color:rgba(201,162,74,.45);color:var(--ink);transform:translateY(-1px)}
+.chip.on{background:rgba(201,162,74,.14);border-color:rgba(201,162,74,.7);color:var(--gold2);font-weight:500}
+.chip i{font-style:normal;font-size:11px;opacity:.55}
+.btn{border:none;font-family:inherit;cursor:pointer;transition:.2s}
+.primary{width:100%;margin-top:20px;padding:15px;border-radius:14px;font-size:15.5px;font-weight:700;letter-spacing:.6px;color:#0A1020;background:linear-gradient(140deg,#EFD79C,var(--gold));box-shadow:0 12px 30px rgba(201,162,74,.22)}
+.primary:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(201,162,74,.3)}
+.primary:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{padding:11px 18px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--ink);font-size:14px}
+.ghost:hover{background:rgba(255,255,255,.09)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.mini{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.mini b{display:block;font-family:"Noto Serif SC",serif;font-size:26px;font-weight:700;line-height:1.2;color:var(--gold2)}
+.mini span{font-size:12px;color:var(--ink3);letter-spacing:.6px}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px;gap:10px}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.13);color:var(--ink2);letter-spacing:.5px}
+.pill.gold{border-color:rgba(201,162,74,.5);color:var(--gold2);background:rgba(201,162,74,.1)}
+.flist{display:flex;flex-direction:column;gap:0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
+.frow:last-child{border-bottom:0}
+.ff{font-size:15px;color:#F0E4CC;overflow-x:auto;overflow-y:hidden}
+.fd{font-size:12.5px;color:#8296B4;line-height:1.8}
+@media (max-width:720px){.frow{grid-template-columns:1fr;gap:6px}}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.paper{display:block;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 16px 14px;cursor:pointer;transition:.22s;font-family:inherit;color:var(--ink)}
+.paper:hover{border-color:rgba(201,162,74,.55);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.pname{font-family:'Noto Serif SC',serif;font-size:15.5px;font-weight:700;line-height:1.5;color:#F2E6CB}
+.psub{font-size:12px;color:#8296B4;margin-top:6px;letter-spacing:.3px}
+.popen{margin-top:12px;font-size:12px;color:var(--gold2);letter-spacing:1px}
+.sol{position:relative}
+.sh{font-size:11.5px;letter-spacing:2px;color:var(--gold2);margin-bottom:8px;font-weight:600}
+.ana{margin-top:12px;padding:14px 16px;border-radius:12px;background:rgba(108,140,255,.07);border:1px solid rgba(108,140,255,.22);font-size:14px;line-height:1.95;color:var(--ink)}
+.ana .sh{color:#A9BAFF}
+.hintbox{margin:10px 0 6px;padding:12px 14px;border-radius:12px;background:rgba(201,162,74,.08);border:1px solid rgba(201,162,74,.28);font-size:14px;line-height:1.85;color:var(--ink)}
+.hintbox b{display:block;font-size:11.5px;letter-spacing:2px;color:var(--gold2);margin-bottom:4px;font-weight:500}
+.pill.green{border-color:rgba(94,234,212,.45);color:#7EE8D0;background:rgba(94,234,212,.1)}
+.pill.teal{border-color:rgba(201,162,74,.5);color:var(--gold2);background:rgba(201,162,74,.12)}
+.pill.blue{border-color:rgba(108,140,255,.45);color:#A9BAFF;background:rgba(108,140,255,.1)}
+.counter{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--ink3)}
+.counter b{color:var(--ink);font-size:17px;font-weight:700}
+.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--blue));transition:width .35s ease}
+.qcard{padding:26px 24px 24px;border-radius:20px;border:1px solid rgba(201,162,74,.16);background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.025))}
+.qtext{font-size:17.5px;line-height:1.85;margin:0 0 20px;font-weight:400}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.022);color:var(--ink);font-family:inherit;font-size:15px;line-height:1.65;cursor:pointer;transition:.16s}
+.opt:hover{border-color:rgba(201,162,74,.45);background:rgba(201,162,74,.05)}
+.opt .k{flex:none;width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--ink2);margin-top:1px}
+.opt.picked{border-color:rgba(201,162,74,.85);background:rgba(201,162,74,.12)}
+.opt.picked .k{background:var(--gold);color:#0A1020;border-color:var(--gold);font-weight:700}
+.opt.ok{border-color:rgba(74,222,128,.75);background:rgba(74,222,128,.12)}
+.opt.ok .k{background:var(--green);color:#052;border-color:var(--green);font-weight:700}
+.opt.no{border-color:rgba(248,113,113,.7);background:rgba(248,113,113,.1)}
+.opt.no .k{background:var(--red);color:#2A0505;border-color:var(--red);font-weight:700}
+.opt[disabled]{cursor:default;opacity:.92}
+.opt[disabled]:hover{transform:none}
+.exp{margin-top:18px;padding:16px 18px;border-radius:14px;border-left:2px solid var(--gold);background:rgba(201,162,74,.07);font-size:14.5px;color:#DCE3F2;line-height:1.8}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:10px}
+.verdict.y{color:var(--green)} .verdict.n{color:var(--red)}
+.sol{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid rgba(108,140,255,.25);background:rgba(108,140,255,.07);font-size:14.5px;line-height:1.9;color:#DCE3F2}
+.sol h4{margin:0 0 8px;font-size:12px;color:#A9BAFF;letter-spacing:1.2px;font-weight:500}
+.sol .step{margin:9px 0}
+.sol .step b{color:var(--gold2);font-weight:500}
+.selfrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.selfok{flex:1;min-width:120px;padding:12px;border-radius:12px;font-size:14px;font-family:inherit;cursor:pointer;background:rgba(74,222,128,.13);border:1px solid rgba(74,222,128,.45);color:#86EFAC}
+.selfno{flex:1;min-width:120px;padding:12px;border-radius:12px;font-size:14px;font-family:inherit;cursor:pointer;background:rgba(248,113,113,.11);border:1px solid rgba(248,113,113,.4);color:#FCA5A5}
+.selfok:hover{background:rgba(74,222,128,.2)} .selfno:hover{background:rgba(248,113,113,.18)}
+.actions{display:flex;gap:10px;margin-top:18px}
+.score{text-align:center;padding:28px 0 6px}
+.score b{font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;background:linear-gradient(120deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.score p{color:var(--ink3);font-size:13px;letter-spacing:1.5px;margin:6px 0 0}
+.wlist{margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);overflow:hidden}
+.item summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .n{flex:none;font-size:11.5px;color:var(--gold);border:1px solid rgba(201,162,74,.35);border-radius:6px;padding:1px 7px;margin-top:3px}
+.item summary .t{flex:1;min-width:0}
+.item .bd{padding:12px 16px 16px;font-size:14px;color:#CFD7E8;border-top:1px dashed rgba(255,255,255,.08);margin-top:2px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:3px}
+.badge.due{color:#FFD08A;background:rgba(201,162,74,.16);border:1px solid rgba(201,162,74,.35)}
+.badge.wait{color:#9FB0CE;background:rgba(108,140,255,.12);border:1px solid rgba(108,140,255,.3)}
+.badge.done{color:#86EFAC;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3)}
+.hm-scroll{overflow:visible;padding:2px 0 8px}
+.hm-months{display:grid;grid-auto-flow:column;margin-bottom:6px;font-size:10.5px;color:var(--ink3);line-height:1}
+.hm-months span{white-space:nowrap;overflow:visible}
+.hm-grid{display:grid;grid-auto-flow:column;width:max-content;max-width:100%}
+.hm-cell{display:block;border-radius:3px;background:rgba(255,255,255,.055);transition:transform .12s}
+.hm-cell:hover{transform:scale(1.2)}
+.hm-cell.l1{background:rgba(201,162,74,.3)}
+.hm-cell.l2{background:rgba(201,162,74,.52)}
+.hm-cell.l3{background:rgba(201,162,74,.76)}
+.hm-cell.l4{background:#E3C57E;box-shadow:0 0 8px rgba(227,197,126,.35)}
+.hm-legend{display:flex;align-items:center;gap:5px;justify-content:flex-end;font-size:11px;color:var(--ink3);margin-top:6px}
+.hm-legend i{display:block;width:11px;height:11px;border-radius:2.5px;background:rgba(255,255,255,.055)}
+.hm-legend i.l1{background:rgba(201,162,74,.3)}
+.hm-legend i.l2{background:rgba(201,162,74,.52)}
+.hm-legend i.l3{background:rgba(201,162,74,.76)}
+.hm-legend i.l4{background:#E3C57E}
+.hm-tip{display:flex;gap:16px;font-size:12px;color:var(--ink3);margin-top:10px;flex-wrap:wrap;border-top:1px dashed rgba(255,255,255,.07);padding-top:10px}
+.hm-tip b{color:var(--gold2);font-weight:500;font-size:13px}
+.chrow{display:flex;align-items:center;gap:12px;margin:11px 0}
+.chrow .nm{width:150px;flex:none;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrow .track{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.chrow .track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .5s}
+.chrow .pc{width:52px;text-align:right;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.week{display:flex;gap:8px;align-items:flex-end;height:70px;margin-top:8px}
+.dcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.dcol i{display:block;width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,rgba(201,162,74,.85),rgba(108,140,255,.45))}
+.dcol em{font-style:normal;font-size:10.5px;color:var(--ink3)}
+.empty{text-align:center;padding:34px 20px;color:var(--ink3);font-size:14px}
+.empty b{display:block;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--ink2);margin-bottom:6px;font-weight:500}
+.foot{margin-top:40px;text-align:center;font-size:11.5px;color:#4E5A72;letter-spacing:.5px;line-height:1.9}
+.katex{font-size:1.02em}
+@media (max-width:640px){
+  .wrap{padding:0 15px 70px}
+  h1{font-size:33px}
+  .hero{padding:26px 0 4px}
+  .row{grid-template-columns:repeat(3,1fr);gap:8px}
+  .mini{padding:12px 10px}
+  .mini b{font-size:21px}
+  .mini span{font-size:10.5px;letter-spacing:0}
+  .qcard{padding:20px 16px}
+  .qtext{font-size:16px}
+  .opt{font-size:14.5px;padding:12px 13px}
+  .chrow .nm{width:104px;font-size:12px}
+  .tabs{padding:12px 15px 0}
+  .top-in{padding:12px 15px}
+  .today{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const R = String.raw;
+
+const CH = {
+  1:{name:'绪论 · 量子力学的诞生', tag:'送分章'},
+  2:{name:'波函数与一维定态', tag:'计算主力'},
+  3:{name:'力学量 · 算符与测量', tag:'证明主场'},
+  4:{name:'表象与幺正变换', tag:'分值最高'},
+  5:{name:'近似方法', tag:'性价比高'},
+  6:{name:'自旋', tag:'高频小题'},
+  7:{name:'全同粒子', tag:'结论密集'},
+  8:{name:'散射', tag:'框架即可'}
+};
+
+const BANK = [
+{id:'1-01',ch:1,t:'single',
+ q:R`光电效应实验中，保持入射光频率不变而增大光强，则`,
+ o:[R`饱和光电流增大，截止电压不变`,R`饱和光电流增大，截止电压也增大`,R`两者都不变`,R`饱和光电流不变，截止电压增大`],a:0,
+ e:R`光强只决定单位时间入射的光子数，所以饱和电流随光强增大；截止电压由频率决定，满足 $h\nu=eU_c+W$，与光强无关。这就是“光强管电流、频率管电压”的分工。`},
+{id:'1-02',ch:1,t:'single',
+ q:R`康普顿散射中，散射角增大时，波长改变量 $\Delta\lambda$`,
+ o:[R`增大`,R`减小`,R`不变`,R`先增大后减小`],a:0,
+ e:R`$\Delta\lambda=\dfrac{h}{m_ec}(1-\cos\theta)$。$\theta$ 从 0 增到 $\pi$ 时 $1-\cos\theta$ 从 0 增到 2，所以 $\Delta\lambda$ 单调增大，最大值 $2\lambda_C$。$\theta=90^\circ$ 时恰好等于康普顿波长。`},
+{id:'1-03',ch:1,t:'single',
+ q:R`氢原子基态能量为 $-13.6\,\mathrm{eV}$，则 $n=2$ 能级的能量为`,
+ o:[R`$-3.4\,\mathrm{eV}$`,R`$-6.8\,\mathrm{eV}$`,R`$-13.6\,\mathrm{eV}$`,R`$-1.51\,\mathrm{eV}$`],a:0,
+ e:R`$E_n=-\dfrac{13.6}{n^2}\,\mathrm{eV}$，$n=2$ 得 $-3.4\,\mathrm{eV}$。负号不能丢，它是束缚态的标志；$n\to\infty$ 时 $E\to 0$ 才是电离边界。`},
+{id:'1-04',ch:1,t:'single',
+ q:R`下列现象中，直接证明微观粒子具有波动性的是`,
+ o:[R`电子衍射`,R`光电效应`,R`黑体辐射`,R`康普顿散射`],a:0,
+ e:R`电子衍射出现干涉条纹，是物质波的直接证据（戴维孙—革末实验）。光电效应与康普顿散射证明的是光的粒子性。方向别搞反：电子衍射说粒子有波性，光电效应说光有粒性。`},
+{id:'1-05',ch:1,t:'single',
+ q:R`普朗克为解决黑体辐射问题提出的核心假设是`,
+ o:[R`能量量子化，$E=nh\nu$`,R`光速不变`,R`电子轨道角动量量子化`,R`物质波假设`],a:0,
+ e:R`普朗克假设振子能量只能取 $nh\nu$ 的整数倍，由此得到与实验吻合的辐射公式，解决了紫外灾难。轨道量子化是玻尔（1913），物质波是德布罗意（1924），三者对象与年代都不同。`},
+{id:'1-06',ch:1,t:'multi',
+ q:R`下列哪些实验或现象支持光的粒子性（多选）`,
+ o:[R`光电效应`,R`康普顿散射`,R`光的偏振`,R`单光子双缝干涉`],a:[0,1],
+ e:R`光电效应（有截止频率、瞬时发射）与康普顿散射（光子携带动量 $p=h/\lambda$）只能用粒子模型解释。偏振是横波性，单光子干涉恰恰说明单个光子也有波动性。`},
+{id:'1-07',ch:1,t:'tf',
+ q:R`德布罗意关系 $\lambda=h/p$ 只对电子成立。`,
+ o:['正确','错误'],a:1,
+ e:R`错。$\lambda=h/p$ 对一切微观粒子成立，中子、质子、原子、分子都做过衍射实验。只是宏观物体波长太小（$h$ 极小），观察不到。`},
+{id:'1-08',ch:1,t:'tf',
+ q:R`康普顿散射中，光子把一部分能量传给电子，散射后波长变长。`,
+ o:['正确','错误'],a:0,
+ e:R`对。由 $E=hc/\lambda$，能量减少则波长增大。反向的“波长变短”不可能，因为自由电子无法把能量交给光子。`},
+{id:'1-09',ch:1,t:'tf',
+ q:R`玻尔理论能够圆满解释多电子原子的光谱。`,
+ o:['正确','错误'],a:1,
+ e:R`错。玻尔理论只对氢与类氢离子（He⁺、Li²⁺）成功；多电子体系因电子间相互作用与自旋，必须用量子力学。它的历史价值是提出定态与量子跃迁。`},
+{id:'1-10',ch:1,t:'single',
+ q:R`电子经 $100\,\mathrm{V}$ 电压加速后，德布罗意波长约为`,
+ o:[R`$0.12\,\mathrm{nm}$`,R`$1.2\,\mathrm{nm}$`,R`$12\,\mathrm{nm}$`,R`$0.012\,\mathrm{nm}$`],a:0,
+ e:R`用工程式 $\lambda=\dfrac{1.226}{\sqrt{U}}\,\mathrm{nm}$，$U=100$ 得 $0.1226\,\mathrm{nm}$。这个量级与晶格常数相当，所以电子衍射要用晶体做光栅。`},
+
+{id:'2-01',ch:2,t:'single',
+ q:R`波函数应满足的标准条件不包括`,
+ o:[R`单值`,R`有限`,R`连续`,R`必须是实函数`],a:3,
+ e:R`标准条件是单值、有限、连续（含一阶导数连续，无穷大势跳跃处除外）以及平方可积。波函数一般是复函数，实函数只是特例，所以 D 不是条件。`},
+{id:'2-02',ch:2,t:'single',
+ q:R`定态最基本的特征是`,
+ o:[R`概率密度不随时间变化`,R`波函数不随时间变化`,R`能量一定为零`,R`动量有确定值`],a:0,
+ e:R`定态波函数 $\Psi=\psi(x)e^{-iEt/\hbar}$ 整体带相位因子，$|\Psi|^2=|\psi|^2$ 与 $t$ 无关，这才是定态。B 错在波函数本身在转相位；D 错在定态不一定是动量本征态。`},
+{id:'2-03',ch:2,t:'single',
+ q:R`一维无限深势阱宽度加倍，基态能量变为原来的`,
+ o:[R`$1/4$`,R`$1/2$`,R`2 倍`,R`4 倍`],a:0,
+ e:R`$E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}\propto\dfrac{1}{a^2}$，宽度加倍能量降到 $1/4$。这就是“空间限制越强、零点能越高”。`},
+{id:'2-04',ch:2,t:'single',
+ q:R`线性谐振子基态能量 $E_0=\hbar\omega/2\neq0$ 的根本原因是`,
+ o:[R`不确定关系`,R`相对论效应`,R`电子自旋`,R`边界条件`],a:0,
+ e:R`若粒子静止在原点，则 $\Delta x=0$ 且 $\Delta p=0$，违反 $\Delta x\Delta p\ge\hbar/2$。零点能就是这种“不能同时静止又定位”的代价，与自旋、相对论无关。`},
+{id:'2-05',ch:2,t:'single',
+ q:R`粒子穿透势垒的概率随势垒宽度增大而`,
+ o:[R`指数减小`,R`线性减小`,R`保持不变`,R`指数增大`],a:0,
+ e:R`$T\approx e^{-2\kappa a}$，$\kappa=\sqrt{2m(V_0-E)}/\hbar$，对宽度 $a$ 是指数衰减。所以隧道效应只在纳米级厚度下显著，STM 正是靠这个灵敏度工作。`},
+{id:'2-06',ch:2,t:'multi',
+ q:R`下列属于一维束缚态性质的是（多选）`,
+ o:[R`能量取离散值`,R`波函数在无穷远处趋于零`,R`可以归一化`,R`能级必然简并`],a:[0,1,2],
+ e:R`束缚态被势阱困住：能量离散、波函数在 $|x|\to\infty$ 时衰减到零、平方可积可归一。D 错——一维束缚态能级非简并，这是最常考的反直觉点。`},
+{id:'2-07',ch:2,t:'tf',
+ q:R`一维束缚态的能级一定是非简并的。`,
+ o:['正确','错误'],a:0,
+ e:R`对。一维情况下给定能量只有一个线性无关解能同时满足两端衰减的边界条件，不存在两个独立态共享同一能级。简并要等到三维（如氢原子 $n^2$ 重简并）才出现。`},
+{id:'2-08',ch:2,t:'tf',
+ q:R`处于一维无限深势阱基态的粒子具有确定的动量。`,
+ o:['正确','错误'],a:1,
+ e:R`错。基态 $\psi_1=\sqrt{2/a}\sin(\pi x/a)$ 是两列反向行波叠加成的驻波，动量取 $\pm\pi\hbar/a$ 各一半概率，$\langle p\rangle=0$ 但动量并不确定。期望值为零不等于有确定值。`},
+{id:'2-09',ch:2,t:'tf',
+ q:R`波函数整体乘上相位因子 $e^{i\alpha}$ 后，描述的是同一个物理态。`,
+ o:['正确','错误'],a:0,
+ e:R`对。整体相位不进入任何可观测量的计算（$|\Psi|^2$、期望值、概率都不变）。但相对相位很重要，叠加态里改相对相位就是换了一个物理态。`},
+{id:'2-10',ch:2,t:'tf',
+ q:R`自由粒子的平面波波函数可以直接归一化为 1。`,
+ o:['正确','错误'],a:1,
+ e:R`错。平面波 $\psi=e^{ikx}$ 在全空间模方为常数，积分发散，不平方可积。实际处理用 δ 函数归一 $\langle k|k'\rangle=\delta(k-k')$ 或箱归一化，最后取极限。`},
+{id:'2-11',ch:2,t:'single',
+ q:R`一维吸引 δ 势阱 $V(x)=-\alpha\delta(x)$ 的束缚态数目是`,
+ o:[R`恰好 1 个`,R`0 个`,R`恰好 2 个`,R`无穷多个`],a:0,
+ e:R`解超越方程后只有唯一一个束缚态，能量 $E=-\dfrac{m\alpha^2}{2\hbar^2}$。这与“一维任意浅的势阱至少有一个束缚态”一致，δ 阱是它最干净的模型。`},
+{id:'2-12',ch:2,t:'single',
+ q:R`线性谐振子相邻能级的间距是`,
+ o:[R`恒为 $\hbar\omega$`,R`随 $n$ 增大而增大`,R`随 $n$ 增大而减小`,R`与 $n$ 有关且非均匀`],a:0,
+ e:R`$E_n=(n+\tfrac12)\hbar\omega$ 是等差分布，间距恒为 $\hbar\omega$。对比无限深势阱 $E_n\propto n^2$（间距越来越大），这一对比常拿来出选择题。`},
+
+{id:'3-01',ch:3,t:'single',
+ q:R`量子力学中力学量用厄米算符表示，最根本的原因是`,
+ o:[R`保证本征值为实数`,R`保证波函数可归一`,R`保证能量守恒`,R`保证概率守恒`],a:0,
+ e:R`测量结果必须是实数，而厄米算符的本征值必为实。附带还得到“不同本征值本征函数正交”与“本征函数系完备”，这两条是展开与测量假设的地基。`},
+{id:'3-02',ch:3,t:'single',
+ q:R`基本对易关系 $[\hat{x},\hat{p}_x]$ 等于`,
+ o:[R`$i\hbar$`,R`$0$`,R`$-i\hbar$`,R`$\hbar$`],a:0,
+ e:R`$[\hat x,\hat p_x]=i\hbar$，所有对易计算都从这里出发：升降算符 $[a_-,a_+]=1$、角动量 $[L_x,L_y]=i\hbar L_z$ 都由它推出。符号写反是最常见的丢分点。`},
+{id:'3-03',ch:3,t:'single',
+ q:R`两个厄米算符对易的充要条件是`,
+ o:[R`存在共同的完备本征函数系`,R`本征值完全相同`,R`两个算符相等`,R`都可以对角化`],a:0,
+ e:R`对易等价于有共同完备本征函数系，也等价于可同时精确测定。厄米本身就能对角化，所以 D 不是对易的条件；本征值相同更不是。`},
+{id:'3-04',ch:3,t:'single',
+ q:R`体系处于 $\psi=\sum_n c_n\varphi_n$（$\varphi_n$ 为 $\hat Q$ 的本征态），测量 $Q$ 得 $q_n$ 的概率是`,
+ o:[R`$|c_n|^2$`,R`$c_n$`,R`$|c_n|$`,R`$c_n^2$`],a:0,
+ e:R`广义统计诠释：概率等于展开系数模的平方。系数本身是概率幅，带相位，不直接是概率；也正是相位让干涉得以出现。归一化要求 $\sum|c_n|^2=1$。`},
+{id:'3-05',ch:3,t:'single',
+ q:R`引入“力学量完全集”的目的是`,
+ o:[R`唯一确定体系的量子态`,R`确定体系的总能量`,R`使波函数归一化`,R`消除能级简并`],a:0,
+ e:R`一组两两对易的力学量，其共同本征态唯一确定一个态。氢原子常用 $\{H,L^2,L_z\}$（再加自旋），少一个就会出现简并、态定不死。`},
+{id:'3-06',ch:3,t:'multi',
+ q:R`厄米算符一定具有的性质是（多选）`,
+ o:[R`本征值为实数`,R`不同本征值的本征函数彼此正交`,R`本征函数系完备`,R`本身是幺正算符`],a:[0,1,2],
+ e:R`前三条是厄米算符的“三件套”，也是它能代表可观测量的全部理由。D 错：幺正算符满足 $U^\dagger U=I$，与厄米 $A^\dagger=A$ 是两个不同约束。`},
+{id:'3-07',ch:3,t:'tf',
+ q:R`若 $[\hat A,\hat B]=0$，则 $\hat A$、$\hat B$ 在任何态下都能同时有确定值。`,
+ o:['正确','错误'],a:1,
+ e:R`错。对易只保证存在共同本征态；在一般叠加态上两个量都可以没有确定值。正确说法是“可以同时精确测定”，不是“任何态下都有确定值”。`},
+{id:'3-08',ch:3,t:'tf',
+ q:R`不确定关系 $\Delta x\Delta p\ge\hbar/2$ 说明是测量仪器不够精密造成的。`,
+ o:['正确','错误'],a:1,
+ e:R`错。这是量子态的内禀性质，与仪器无关：即使理想测量，粒子也不存在同时精确的位置与动量。把它当成技术限制是最典型的概念错误。`},
+{id:'3-09',ch:3,t:'tf',
+ q:R`力学量的期望值等于其各本征值以相应概率为权的加权平均。`,
+ o:['正确','错误'],a:0,
+ e:R`对。$\langle Q\rangle=\sum_n q_n|c_n|^2$，这正是“期望值”这个名字的来源。单次测量只得到某个本征值，期望值是大量重复测量的统计平均。`},
+{id:'3-10',ch:3,t:'tf',
+ q:R`测量之后，波函数坍缩到被测力学量的本征态。`,
+ o:['正确','错误'],a:0,
+ e:R`对。测量 $Q$ 得 $q_n$，态立即变为对应 $\varphi_n$（简并时投影到该本征子空间）。坍缩不可逆，重测同一量必得同一结果，这叫测量的再生性。`},
+{id:'3-11',ch:3,t:'single',
+ q:R`下列算符中不是厄米算符的是`,
+ o:[R`$\dfrac{d}{dx}$`,R`$\hat x$`,R`$-i\hbar\dfrac{d}{dx}$`,R`$\hat p_x$`],a:0,
+ e:R`$\dfrac{d}{dx}$ 在通常边界条件下满足 $\left(\dfrac{d}{dx}\right)^\dagger=-\dfrac{d}{dx}$，是反厄米的；乘上 $-i\hbar$ 才变成厄米的动量算符。判断技巧：一阶导单独出现必有问题。`},
+{id:'3-12',ch:3,t:'single',
+ q:R`一维自由粒子（$\hat H=\hat p^2/2m$）中，$[\hat p,\hat H]$ 等于`,
+ o:[R`$0$`,R`$i\hbar$`,R`$\hat H$`,R`$\hat p$`],a:0,
+ e:R`$\hat H$ 只是 $\hat p$ 的函数，任意函数与自己都对易，所以 $[\hat p,\hat H]=0$，动量守恒。这也说明自由粒子的动量本征态同时是能量本征态。`},
+
+{id:'4-01',ch:4,t:'single',
+ q:R`态矢量 $|\psi\rangle$ 在 $Q$ 表象中的分量是`,
+ o:[R`$\langle q_n|\psi\rangle$`,R`$\langle\psi|q_n\rangle$`,R`$\hat Q|\psi\rangle$`,R`$|q_n\rangle\langle\psi|$`],a:0,
+ e:R`把 $|\psi\rangle=\sum_n c_n|q_n\rangle$ 左乘 $\langle q_m|$，用正交性得 $c_m=\langle q_m|\psi\rangle$。注意 $\langle\psi|q_n\rangle=c_n^*$ 是共轭，选 B 就错了。`},
+{id:'4-02',ch:4,t:'single',
+ q:R`幺正变换 $U$ 满足的条件是`,
+ o:[R`$U^\dagger U=I$`,R`$U^\dagger=U$`,R`$U^2=I$`,R`$U^{-1}=U^*$`],a:0,
+ e:R`幺正即“保持内积”：$\langle U\varphi|U\psi\rangle=\langle\varphi|\psi\rangle$，概率才不变，所以 $U^\dagger U=I$。$U^\dagger=U$ 是厄米，$U^2=I$ 是对合，都不是幺正的定义。`},
+{id:'4-03',ch:4,t:'single',
+ q:R`表象变换下，算符 $\hat A$ 的新矩阵表示为`,
+ o:[R`$U^\dagger A U$`,R`$UAU^\dagger$`,R`$U^\dagger A^\dagger U$`,R`$U A$`],a:0,
+ e:R`记住“态单边、算符双边”：$|\psi'\rangle=U^\dagger|\psi\rangle$，$A'=U^\dagger AU$。算符两边各夹一个，才能保证 $\langle\psi|A|\psi\rangle$ 不变。这是全章最容易写错的一条。`},
+{id:'4-04',ch:4,t:'single',
+ q:R`一个算符在它自身的表象中，其矩阵形式是`,
+ o:[R`对角矩阵，对角元为本征值`,R`单位矩阵`,R`全零矩阵`,R`反对称矩阵`],a:0,
+ e:R`以它的本征态为基底，$\hat A|a_n\rangle=a_n|a_n\rangle$，矩阵元 $A_{mn}=a_n\delta_{mn}$，自然对角。所以“求力学量的可能值”等价于“把它的矩阵对角化”。`},
+{id:'4-05',ch:4,t:'multi',
+ q:R`幺正变换保持不变的量有（多选）`,
+ o:[R`两个态的内积`,R`算符的本征值`,R`矩阵的迹`,R`波函数在各基底下的具体分量`],a:[0,1,2],
+ e:R`幺正变换只换“坐标系”，物理内容不动：内积、本征值、迹、行列式都不变。D 恰恰会变——分量本来就是投影到某组基底的结果，换基底当然变。`},
+{id:'4-06',ch:4,t:'single',
+ q:R`把哈密顿量矩阵对角化的直接目的是`,
+ o:[R`求能量本征值和本征态`,R`求动量期望值`,R`把波函数归一化`,R`消去整体相位`],a:0,
+ e:R`$H$ 对角化后，对角元就是允许的能量，列矢量就是对应的定态。这是解定态问题的矩阵版，也是微扰论、二能级系统、自旋进动的通用套路。`},
+{id:'4-07',ch:4,t:'tf',
+ q:R`表象变换会改变力学量的测量结果。`,
+ o:['正确','错误'],a:1,
+ e:R`错。测量结果是本征值，本征值在幺正变换下不变；变的只是矩阵元、分量这些“坐标”。物理谱不随描述方式改变，这是表象理论的底线。`},
+{id:'4-08',ch:4,t:'tf',
+ q:R`幺正矩阵的行列式模为 1。`,
+ o:['正确','错误'],a:0,
+ e:R`对。由 $U^\dagger U=I$ 取行列式得 $|\det U|^2=1$，即 $|\det U|=1$。这条常用于快速判断一个矩阵能否当变换矩阵。`},
+{id:'4-09',ch:4,t:'tf',
+ q:R`两个表象之间的变换矩阵一定是厄米矩阵。`,
+ o:['正确','错误'],a:1,
+ e:R`错。变换矩阵是幺正的（$U^\dagger U=I$），只有当它恰好又是实对称时才同时厄米。绝大多数幺正矩阵（如 $e^{i\theta}$）并不厄米。`},
+{id:'4-10',ch:4,t:'tf',
+ q:R`同一态矢量在不同表象下的分量不同，但任意两态的内积相同。`,
+ o:['正确','错误'],a:0,
+ e:R`对。分量是投影，会随基底变；内积是几何量（长度、夹角），幺正变换保持不变。这就是“换描述不换物理”。`},
+{id:'4-11',ch:4,t:'single',
+ q:R`在坐标表象中，动量算符表示为`,
+ o:[R`$-i\hbar\dfrac{\partial}{\partial x}$`,R`$i\hbar\dfrac{\partial}{\partial x}$`,R`$\dfrac{\partial}{\partial x}$`,R`$-i\hbar x$`],a:0,
+ e:R`$\hat p_x=-i\hbar\partial_x$，这个形式正是为了让 $[\hat x,\hat p_x]=i\hbar$ 成立。少写 $i$ 或漏负号，整道题的计算都会错。`},
+{id:'4-12',ch:4,t:'single',
+ q:R`若 $U$ 是幺正矩阵，则它的本征值`,
+ o:[R`是模为 1 的复数`,R`必为实数`,R`必为 $\pm1$`,R`必为纯虚数`],a:0,
+ e:R`设 $U|u\rangle=\lambda|u\rangle$，由保范数得 $|\lambda|=1$，即 $\lambda=e^{i\theta}$。实数本征值是厄米矩阵的性质；$\pm1$ 只是两个特例。`},
+
+{id:'5-01',ch:5,t:'single',
+ q:R`非简并一阶微扰的能量修正为`,
+ o:[R`$\langle n|\hat H'|n\rangle$`,R`$\sum_{m\neq n}\dfrac{|\langle m|H'|n\rangle|^2}{E_n-E_m}$`,R`$\langle n|\hat H_0|n\rangle$`,R`$0$`],a:0,
+ e:R`$E_n^{(1)}=\langle n|H'|n\rangle$，即微扰在未扰动态上的平均值。B 是二阶修正，注意分子是模方、分母是 $E_n-E_m$（基态时恒为负）。`},
+{id:'5-02',ch:5,t:'single',
+ q:R`基态的二阶能量修正`,
+ o:[R`恒小于等于零`,R`恒大于等于零`,R`一定为零`,R`符号由微扰决定`],a:0,
+ e:R`$E_0^{(2)}=\sum_{m\neq0}\dfrac{|\langle m|H'|0\rangle|^2}{E_0-E_m}$，分子非负、分母为负，故总和 ≤0。物理上：微扰总把基态往下推，这也是变分法给上界的根源。`},
+{id:'5-03',ch:5,t:'single',
+ q:R`简并微扰论的正确做法是`,
+ o:[R`在简并子空间内把 $\hat H'$ 对角化`,R`直接套用非简并公式`,R`忽略微扰`,R`先做变分再微扰`],a:0,
+ e:R`简并时零级分母为零，非简并公式发散。正确做法是在简并子空间内构造 $\hat H'$ 的矩阵并对角化，本征值即一阶分裂，本征矢即正确的零级态。`},
+{id:'5-04',ch:5,t:'single',
+ q:R`变分法给出的基态能量`,
+ o:[R`是真实基态能量的上界`,R`是下界`,R`一定等于真值`,R`可能高于也可能低于真值`],a:0,
+ e:R`对任意试探波函数，$\dfrac{\langle\psi|H|\psi\rangle}{\langle\psi|\psi\rangle}\ge E_0$ 恒成立，所以只能逼近上界。试探函数越接近真实基态，结果越低、越准。`},
+{id:'5-05',ch:5,t:'single',
+ q:R`非简并微扰论适用的前提是`,
+ o:[R`$|H'_{mn}|\ll|E_m-E_n|$`,R`$|H'_{mn}|\gg|E_m-E_n|$`,R`微扰必须含时`,R`体系必须是三维的`],a:0,
+ e:R`微扰要“小”，准确说是矩阵元远小于能级差，这样级数才渐近可用。若两个能级靠得很近（近简并），分母很小，公式失效，要转用简并或近简并处理。`},
+{id:'5-06',ch:5,t:'multi',
+ q:R`关于变分法，正确的说法有（多选）`,
+ o:[R`结果不会低于真实基态能量`,R`试探函数越好，结果越接近真值`,R`选取与低态正交的试探函数可求激发态`,R`一定给出精确本征值`],a:[0,1,2],
+ e:R`变分只给上界，靠“压低”来逼近；求第一激发态时要求试探函数与基态正交，否则会掉回基态。D 显然错，除非试探函数恰好就是真本征态。`},
+{id:'5-07',ch:5,t:'tf',
+ q:R`一阶微扰波函数的修正对一阶能量修正没有贡献。`,
+ o:['正确','错误'],a:0,
+ e:R`对。一阶能量只需零级波函数，因为 $\langle\psi^{(0)}|H_0-E_n^{(0)}|\psi^{(1)}\rangle=0$。波函数的一阶修正要到二阶能量里才起作用。`},
+{id:'5-08',ch:5,t:'tf',
+ q:R`氢原子基态在弱外电场中会发生一阶（线性）斯塔克分裂。`,
+ o:['正确','错误'],a:1,
+ e:R`错。基态 $1s$ 有确定宇称，$\langle 1s|ez|1s\rangle=0$，一阶修正为零，只有二阶（二次）斯塔克效应。线性斯塔克效应出现在 $n\ge2$ 的简并态（如 $2s$ 与 $2p$ 混合）。`},
+{id:'5-09',ch:5,t:'tf',
+ q:R`微扰展开一般是渐近级数，不保证收敛。`,
+ o:['正确','错误'],a:0,
+ e:R`对。微扰级数常是渐近的：前几项越来越准，项数多了反而发散。所以“多算几阶更准”并不总成立，这也是微扰要与变分、数值方法配合的原因。`},
+{id:'5-10',ch:5,t:'tf',
+ q:R`若某微扰的矩阵元 $\langle n|H'|n\rangle=0$，则一阶修正为零，但二阶修正可能不为零。`,
+ o:['正确','错误'],a:0,
+ e:R`对。一阶只看对角元，二阶看的是到其他态的耦合 $|\langle m|H'|n\rangle|^2$。很多问题（如基态斯塔克效应）正是“一阶为零、二阶主导”。`},
+
+{id:'6-01',ch:6,t:'single',
+ q:R`电子自旋量子数 $s=1/2$，则 $\hat S^2$ 的本征值为`,
+ o:[R`$\dfrac{3}{4}\hbar^2$`,R`$\dfrac{1}{2}\hbar^2$`,R`$\hbar^2$`,R`$\dfrac{1}{4}\hbar^2$`],a:0,
+ e:R`$S^2=s(s+1)\hbar^2=\dfrac12\cdot\dfrac32\hbar^2=\dfrac34\hbar^2$。注意“大小”是 $\sqrt3/2\,\hbar$，不是 $\hbar/2$；$\hbar/2$ 只是 $S_z$ 的投影。`},
+{id:'6-02',ch:6,t:'single',
+ q:R`自旋角动量的对易关系 $[\hat S_x,\hat S_y]$ 等于`,
+ o:[R`$i\hbar\hat S_z$`,R`$0$`,R`$-i\hbar\hat S_z$`,R`$i\hbar\hat S_x$`],a:0,
+ e:R`自旋与轨道角动量遵守同一套代数：$[S_i,S_j]=i\hbar\varepsilon_{ijk}S_k$。这条保证自旋是“角动量”，因此才有 $\hbar/2$ 的量子化与相应的磁矩。`},
+{id:'6-03',ch:6,t:'single',
+ q:R`泡利矩阵满足 $\sigma_x\sigma_y$ 等于`,
+ o:[R`$i\sigma_z$`,R`$\sigma_z$`,R`$-i\sigma_z$`,R`$I$`],a:0,
+ e:R`一般式 $\sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k$，取 $i=x,j=y$ 得 $i\sigma_z$。顺序不能反：$\sigma_y\sigma_x=-i\sigma_z$，这正是 $[S_x,S_y]=i\hbar S_z$ 的来源。`},
+{id:'6-04',ch:6,t:'single',
+ q:R`斯特恩—格拉赫实验直接证明了`,
+ o:[R`电子具有自旋（空间取向量子化）`,R`电子带负电`,R`能量量子化`,R`波粒二象性`],a:0,
+ e:R`银原子束在非均匀磁场中分裂成两束，说明磁矩只有两个取向，对应 $s=1/2$ 的空间量子化。分裂数为 $2s+1=2$，这是自旋存在的直接证据。`},
+{id:'6-05',ch:6,t:'single',
+ q:R`在 $S_z$ 表象中，$S_x$ 的本征态是 $S_z$ 本征态的`,
+ o:[R`叠加态`,R`同一个态`,R`正交态`,R`不能表示`],a:0,
+ e:R`$|+x\rangle=\dfrac{1}{\sqrt2}(|+\rangle+|-\rangle)$，$|-x\rangle=\dfrac{1}{\sqrt2}(|+\rangle-|-\rangle)$。所以测 $S_x$ 得 $+\hbar/2$ 的概率是 $1/2$——这也说明 $S_x,S_z$ 不对易、不能同时确定。`},
+{id:'6-06',ch:6,t:'multi',
+ q:R`关于电子自旋，正确的说法有（多选）`,
+ o:[R`没有经典对应`,R`满足角动量对易关系`,R`自旋磁矩与自旋角动量方向相反`,R`自旋取向可以连续变化`],a:[0,1,2],
+ e:R`自旋是纯量子自由度，无经典图像；代数上与轨道角动量同构；电子带负电，磁矩与角动量反平行（$\boldsymbol\mu=-g\dfrac{e}{2m}\mathbf S$）。D 错：取向只有 $2s+1$ 个离散值。`},
+{id:'6-07',ch:6,t:'tf',
+ q:R`电子自旋角动量的大小为 $\hbar/2$。`,
+ o:['正确','错误'],a:1,
+ e:R`错。大小是 $\sqrt{s(s+1)}\hbar=\dfrac{\sqrt3}{2}\hbar\approx0.866\hbar$；$\hbar/2$ 只是它在某个方向上的最大投影。这个混淆在填空题里极常见。`},
+{id:'6-08',ch:6,t:'tf',
+ q:R`泡利矩阵满足 $\sigma_i^2=I$。`,
+ o:['正确','错误'],a:0,
+ e:R`对。三个泡利矩阵平方都等于单位矩阵，所以 $\sigma_i$ 的本征值只能是 $\pm1$，对应 $S_z=\pm\hbar/2$。这也是 $\sigma_i$ 同时厄米又幺正的原因。`},
+{id:'6-09',ch:6,t:'tf',
+ q:R`自旋是电子内部空间运动产生的。`,
+ o:['正确','错误'],a:1,
+ e:R`错。自旋没有对应的内部空间坐标，不能写成“小球自转”。它是相对论量子力学（狄拉克方程）自然给出的内禀自由度，非相对论极限下以额外二分量出现。`},
+{id:'6-10',ch:6,t:'tf',
+ q:R`自旋—轨道耦合会解除部分能级简并。`,
+ o:['正确','错误'],a:0,
+ e:R`对。$\mathbf L\cdot\mathbf S$ 使给定 $l$ 的态按 $j=l\pm1/2$ 分裂（如钠的 D 双线），这是精细结构的来源之一。简并解除，但总角动量 $j$ 仍是好量子数。`},
+{id:'6-11',ch:6,t:'single',
+ q:R`电子在均匀磁场中的拉莫尔进动角频率为`,
+ o:[R`$\omega=\gamma B$`,R`$\omega=\dfrac{eB}{m}$`,R`$\omega=\dfrac{\hbar}{2m}B$`,R`$\omega=\gamma B^2$`],a:0,
+ e:R`$\boldsymbol\mu=\gamma\mathbf S$，力矩使自旋绕 $\mathbf B$ 进动，$\omega=\gamma B$，其中 $\gamma=g\dfrac{e}{2m}$（电子 $g\approx2$）。注意是线性于 $B$，不是平方。`},
+{id:'6-12',ch:6,t:'single',
+ q:R`自旋 $1/2$ 粒子处于 $|+x\rangle$ 态，测量 $S_z$ 得 $+\hbar/2$ 的概率是`,
+ o:[R`$1/2$`,R`$1$`,R`$0$`,R`$1/4$`],a:0,
+ e:R`$|+x\rangle=\frac{1}{\sqrt2}(|+\rangle+|-\rangle)$，系数模方为 $1/2$。推广：$|\langle+|\mathbf n\cdot\boldsymbol\sigma|+\rangle|^2=\cos^2(\theta/2)$，$\theta$ 是 $z$ 轴与 $\mathbf n$ 的夹角。`},
+
+{id:'7-01',ch:7,t:'single',
+ q:R`交换两个全同粒子的交换算符 $\hat P_{12}$ 的本征值是`,
+ o:[R`$\pm1$`,R`$0$ 或 $1$`,R`任意实数`,R`$\pm i$`],a:0,
+ e:R`交换两次回到原态，$\hat P_{12}^2=I$，故本征值 $\pm1$。取 $+1$ 是对称态（玻色子），$-1$ 是反对称态（费米子）。这是自旋—统计定理的代数起点。`},
+{id:'7-02',ch:7,t:'single',
+ q:R`费米子体系的波函数对交换任意两个粒子`,
+ o:[R`反对称，改变符号`,R`对称，保持不变`,R`变为零`,R`变为原来的共轭`],a:0,
+ e:R`费米子（自旋半整数）波函数反对称，$\psi(2,1)=-\psi(1,2)$；玻色子（自旋整数）对称。这条公设直接推出泡利原理与费米—狄拉克统计。`},
+{id:'7-03',ch:7,t:'single',
+ q:R`泡利不相容原理的量子力学根源是`,
+ o:[R`费米子波函数必须反对称`,R`电子带负电`,R`能量守恒`,R`角动量量子化`],a:0,
+ e:R`若两个费米子占据完全相同的单粒子态，反对称组合 $\frac{1}{\sqrt2}[\phi_a(1)\phi_a(2)-\phi_a(2)\phi_a(1)]$ 恒等于零，态不存在。所以“同一状态”指全部量子数（含自旋投影）都相同。`},
+{id:'7-04',ch:7,t:'single',
+ q:R`氦原子基态（两电子都占 $1s$）的自旋态是`,
+ o:[R`单态（反对称）`,R`三重态（对称）`,R`混合态`,R`不能确定`],a:0,
+ e:R`基态空间部分对称，总波函数要反对称，自旋部分必须反对称，即单态 $\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$，这就是仲氦。三重态（正氦）是激发组态，且为亚稳态。`},
+{id:'7-05',ch:7,t:'single',
+ q:R`“交换力”的物理来源是`,
+ o:[R`波函数的交换对称性带来的能量差异`,R`电荷间的库仑排斥`,R`磁矩间的相互作用`,R`自旋—轨道耦合`],a:0,
+ e:R`交换力不是一种新的基本力，而是对称性要求下库仑能加上交换积分 $K$ 的结果：对称与反对称空间波函数在电子靠近处的概率不同，能量就不同。氦的正/仲能级分裂即由此而来。`},
+{id:'7-06',ch:7,t:'multi',
+ q:R`下列粒子中是玻色子的有（多选）`,
+ o:[R`光子`,R`电子`,R`氦-4 原子`,R`质子`],a:[0,2],
+ e:R`玻色子自旋为整数：光子 $s=1$、⁴He 原子（2 质子 2 中子 2 电子，总自旋 0）。电子与质子都是自旋 $1/2$ 的费米子。判断依据是自旋，不是质量或电荷。`},
+{id:'7-07',ch:7,t:'tf',
+ q:R`两个电子可以占据同一个空间轨道，只要自旋相反。`,
+ o:['正确','错误'],a:0,
+ e:R`对。这正是一个轨道容纳两个电子的原因：空间部分相同、自旋部分反对称（单态），总波函数仍反对称，不违反泡利原理。“同一状态”必须连自旋一起看。`},
+{id:'7-08',ch:7,t:'tf',
+ q:R`全同粒子不可分辨，交换两个粒子后物理态不变（至多差一个相位）。`,
+ o:['正确','错误'],a:0,
+ e:R`对。不可分辨意味着交换后没有任何可观测差别，态矢量只能差一个模为 1 的相位；再由二次交换回到原态，把相位限制为 $\pm1$。`},
+{id:'7-09',ch:7,t:'tf',
+ q:R`正氦（三重态）的基态能量低于仲氦（单态）。`,
+ o:['正确','错误'],a:1,
+ e:R`错。基态是仲氦（单态），能量更低；正氦是激发组态且为亚稳态（寿命很长）。考场上容易把“三重态自旋平行”误当成能量更低。`},
+{id:'7-10',ch:7,t:'tf',
+ q:R`金属中的自由电子气体在 $T=0$ 时，电子从最低能级一直填到费米能级。`,
+ o:['正确','错误'],a:0,
+ e:R`对。费米子遵守泡利原理，$T=0$ 时逐级填充，费米面以下全满、以上全空，最高占据能级就是 $E_F=\frac{\hbar^2k_F^2}{2m}$，$k_F=(3\pi^2\rho)^{1/3}$。`},
+
+{id:'8-01',ch:8,t:'single',
+ q:R`微分散射截面与散射振幅的关系是`,
+ o:[R`$\dfrac{d\sigma}{d\Omega}=|f(\theta)|^2$`,R`$\dfrac{d\sigma}{d\Omega}=f(\theta)$`,R`$\dfrac{d\sigma}{d\Omega}=|f(\theta)|$`,R`$\dfrac{d\sigma}{d\Omega}=2\pi|f|^2$`],a:0,
+ e:R`概率流之比给出 $\frac{d\sigma}{d\Omega}=|f(\theta)|^2$，量纲是面积/立体角。所有散射理论最终都归到“求 $f(\theta)$”这一件事上。`},
+{id:'8-02',ch:8,t:'single',
+ q:R`分波法最适合处理`,
+ o:[R`低能散射`,R`高能散射`,R`强耦合势散射`,R`含时势散射`],a:0,
+ e:R`低能时只有少数几个分波（常常只有 $l=0$）有贡献，级数截断很快。高能时要用很多分波，改走玻恩近似。这就是“低能分波、高能玻恩”的分工。`},
+{id:'8-03',ch:8,t:'single',
+ q:R`玻恩近似适用的条件是`,
+ o:[R`高能、弱势`,R`低能、强势`,R`任意能量与势强`,R`只适用于库仑势`],a:0,
+ e:R`玻恩近似把散射波当微扰，要求势弱且动能大（$V\ll E$），此时一次散射为主。强势低能必须用分波法数值求解相移。`},
+{id:'8-04',ch:8,t:'single',
+ q:R`卢瑟福散射公式对应的是哪种势`,
+ o:[R`库仑势 $V\propto1/r$`,R`方势阱`,R`$\delta$ 势`,R`谐振子势`],a:0,
+ e:R`卢瑟福公式是库仑势下玻恩近似的严格结果，$\frac{d\sigma}{d\Omega}\propto\frac{1}{\sin^4(\theta/2)}$。它经典与量子给出同样结果，这是库仑势的特殊之处。`},
+{id:'8-05',ch:8,t:'tf',
+ q:R`总截面等于微分散射截面对整个立体角积分。`,
+ o:['正确','错误'],a:0,
+ e:R`对。$\sigma=\int\frac{d\sigma}{d\Omega}d\Omega=2\pi\int_0^\pi|f(\theta)|^2\sin\theta\,d\theta$。总截面是“被打中的有效面积”，量纲为面积。`},
+{id:'8-06',ch:8,t:'tf',
+ q:R`全同粒子散射必须考虑交换效应。`,
+ o:['正确','错误'],a:0,
+ e:R`对。探测器无法区分是哪个粒子飞过来，振幅要先（反）对称化再取模方，会出现干涉项，截面与可分辨粒子不同（如莫特散射、α-α 散射的振荡结构）。`},
+{id:'8-07',ch:8,t:'tf',
+ q:R`玻恩近似对强耦合势仍然成立。`,
+ o:['正确','错误'],a:1,
+ e:R`错。玻恩近似本质是一阶微扰，强势下多次散射不可忽略，级数失效。判断标准是弱势条件，而不是只看能量高低。`},
+{id:'8-08',ch:8,t:'tf',
+ q:R`低能散射中，$l=0$（s 波）分波通常占主导。`,
+ o:['正确','错误'],a:0,
+ e:R`对。低能时 $ka\ll1$，高 $l$ 分波被离心势垒 $\frac{l(l+1)\hbar^2}{2mr^2}$ 挡在外面，只有 $l=0$ 能深入势区，所以低能散射近似各向同性，只需一个相移 $\delta_0$。`}
+];
+
+/* ========== 考研层 · 选择题 ========== */
+BANK.push(
+{id:'E1-01',ch:1,t:'single',
+ q:R`康普顿散射中，反冲电子获得最大动能时，光子的散射角为`,
+ o:[R`$0^\circ$`,R`$90^\circ$`,R`$180^\circ$`,R`与散射角无关`],a:2,
+ e:R`光子损失最多、电子获得最多的情形是背散射 $\theta=180^\circ$，此时 $\Delta\lambda$ 取最大值 $2\lambda_C$。正碰才把能量尽量交给电子，这是“最大反冲能”的标准结论。`},
+{id:'E1-02',ch:1,t:'single',
+ q:R`氢原子从 $n=4$ 跃迁到 $n=2$，发出的谱线属于`,
+ o:[R`莱曼系`,R`巴耳末系`,R`帕邢系`,R`布拉开系`],a:1,
+ e:R`线系由**末态** $n_f$ 决定：$n_f=1$ 莱曼（紫外）、2 巴耳末（可见）、3 帕邢、4 布拉开。所以 4→2 是巴耳末系的 $H\beta$ 附近谱线。`},
+
+{id:'E2-01',ch:2,t:'single',
+ q:R`一维无限深势阱中，$n=3$ 的态在阱内（不含端点）的节点数为`,
+ o:[R`0`,R`1`,R`2`,R`3`],a:2,
+ e:R`$\psi_n\propto\sin(n\pi x/a)$，阱内节点数 $n-1$。$n=3$ 有两个节点（$x=a/3,\,2a/3$）。节点越多、能量越高，这是“激发态=更多节点”的图像。`},
+{id:'E2-02',ch:2,t:'single',
+ q:R`线性谐振子处于 $|n\rangle$ 时，动能期望值为`,
+ o:[R`$\tfrac12(n+\tfrac12)\hbar\omega$`,R`$(n+\tfrac12)\hbar\omega$`,R`$0$`,R`$\tfrac12\hbar\omega$`],a:0,
+ e:R`位力定理给 $\langle T\rangle=\langle V\rangle=\tfrac12E_n$，故 $\langle T\rangle=\tfrac12(n+\tfrac12)\hbar\omega$。$n=0$ 时仍有 $\hbar\omega/4$，零点能一半是动能。`},
+{id:'E2-03',ch:2,t:'single',
+ q:R`一维吸引 $\delta$ 势阱 $V=-\alpha\delta(x)$ 的结合能 $E_b=\dfrac{m\alpha^2}{2\hbar^2}$，它与 $\alpha$ 的关系是`,
+ o:[R`正比于 $\alpha$`,R`正比于 $\alpha^2$`,R`与 $\alpha$ 无关`,R`反比于 $\alpha$`],a:1,
+ e:R`结合能 $\propto\alpha^2$，所以势阱强度加倍，结合能变四倍。对比库仑势的结合能 $\propto Z^2$，两者都是“平方标度”，常一起考。`},
+{id:'E2-04',ch:2,t:'single',
+ q:R`势垒高度与宽度不变，把入射粒子质量加倍，透射系数将`,
+ o:[R`增大`,R`减小`,R`不变`,R`先增后减`],a:1,
+ e:R`$\kappa=\sqrt{2m(V_0-E)}/\hbar\propto\sqrt m$，$T\approx e^{-2\kappa a}$。质量加倍使 $\kappa$ 增大 $\sqrt2$ 倍，透射系数指数下降。电子比质子容易隧穿，原因就在这里。`},
+
+{id:'E3-01',ch:3,t:'single',
+ q:R`角动量平方与任一分量的对易子 $[\hat L^2,\hat L_x]$ 等于`,
+ o:[R`$0$`,R`$i\hbar\hat L_x$`,R`$2i\hbar\hat L_x$`,R`$i\hbar\hat L^2$`],a:0,
+ e:R`$\hat L^2$ 是标量算符，与 $\hat L_x,\hat L_y,\hat L_z$ 都对易，所以三者有共同本征态 $|l,m\rangle$——这正是 $(l,m)$ 能同时作为好量子数的原因。`},
+{id:'E3-02',ch:3,t:'single',
+ q:R`宇称算符 $\hat P$（$\hat P\psi(x)=\psi(-x)$）与坐标算符 $\hat x$ 的关系是`,
+ o:[R`对易`,R`反对易，$\hat P\hat x=-\hat x\hat P$`,R`相等`,R`无法确定`],a:1,
+ e:R`$\hat P\hat x\psi(x)=(-x)\psi(-x)$，而 $\hat x\hat P\psi(x)=-x\psi(-x)$ 取负号后再作用…严格算得 $\hat P\hat x=-\hat x\hat P$，即反对易。因此有确定宇称的态（如 $1s$）必有 $\langle x\rangle=0$。`},
+{id:'E3-03',ch:3,t:'single',
+ q:R`力学量 $\hat A$ 不显含时间且 $[\hat A,\hat H]=0$，则 $\langle A\rangle$`,
+ o:[R`不随时间变化`,R`线性增长`,R`指数衰减`,R`周期性振荡`],a:0,
+ e:R`由海森堡方程 $\dfrac{d}{dt}\langle A\rangle=\dfrac{1}{i\hbar}\langle[A,H]\rangle+\langle\partial_tA\rangle=0$。这就是守恒量判据：与哈密顿对易且不显含时间，即为守恒量。`},
+{id:'E3-04',ch:3,t:'single',
+ q:R`若束缚态波函数可取为实函数，则动量期望值 $\langle p\rangle$ 为`,
+ o:[R`$0$`,R`$\hbar k$`,R`无穷大`,R`不能确定`],a:0,
+ e:R`$\langle p\rangle=-i\hbar\int\psi\psi'\,dx=-\dfrac{i\hbar}{2}\int(\psi^2)'dx=-\dfrac{i\hbar}{2}[\psi^2]_{-\infty}^{+\infty}=0$。实波函数是两列反向行波的等权叠加，平均动量为零，但动量并不确定。`},
+
+{id:'E4-01',ch:4,t:'single',
+ q:R`泡利矩阵 $\sigma_x$ 的本征值为`,
+ o:[R`$\pm1$`,R`$\pm i$`,R`$0$ 与 $1$`,R`$\pm\hbar$`],a:0,
+ e:R`$\sigma_x^2=I$，故本征值满足 $\lambda^2=1$，即 $\pm1$。$\pm i$ 是 $\sigma_y$ 在某个非厄米组合下才出现的，别混。`},
+{id:'E4-02',ch:4,t:'single',
+ q:R`关于幺正矩阵，正确的说法是`,
+ o:[R`一定可以酉对角化，本征矢正交`,R`一定是对称矩阵`,R`本征值必为实数`,R`一定是厄米矩阵`],a:0,
+ e:R`幺正是正规矩阵（$UU^\dagger=U^\dagger U$），必可酉对角化，本征矢正交、本征值模为 1。实数本征值与厄米相关，不能张冠李戴。`},
+{id:'E4-03',ch:4,t:'single',
+ q:R`投影算符 $\hat P=|n\rangle\langle n|$ 的本征值是`,
+ o:[R`$0$ 与 $1$`,R`$\pm1$`,R`只有 $1$`,R`任意实数`],a:0,
+ e:R`$\hat P^2=\hat P$，本征值满足 $\lambda^2=\lambda$，得 0 或 1。物理意义：投影到 $|n\rangle$ 上，“在”则 1，“不在”则 0，对应“测得该本征值的概率幅”。`},
+{id:'E4-04',ch:4,t:'single',
+ q:R`同一算符在两个不同表象下的矩阵，一定相同的是`,
+ o:[R`迹`,R`每一个矩阵元`,R`矩阵的维数`,R`对角元`],a:0,
+ e:R`相似变换保迹、保行列式、保本征值：$\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}A$。矩阵元与对角元都会变，这正是“换表象”的代价。`},
+
+{id:'E5-01',ch:5,t:'single',
+ q:R`二能级系统 $E_1\neq E_2$，微扰 $\hat H'$ 的对角元全为零，则一阶能量修正为`,
+ o:[R`$0$`,R`$\pm V$`,R`$V^2/\Delta E$`,R`无法判断`],a:0,
+ e:R`一阶修正只取对角元 $\langle n|H'|n\rangle$，为零即无一级移动。真正的分裂出现在二阶（$V^2/\Delta E$），或当 $\Delta E\to0$ 转入简并处理。`},
+{id:'E5-02',ch:5,t:'single',
+ q:R`变分法中参数 $\lambda$ 由`,
+ o:[R`使 $\langle H\rangle$ 取极小确定`,R`使 $\langle H\rangle$ 取极大确定`,R`使 $\langle H\rangle=0$ 确定`,R`随机选取`],a:0,
+ e:R`$\partial\langle H\rangle/\partial\lambda=0$ 且二阶导为正，得到给定试探函数族下的最好上界。变分是“往下压”，压得越低越接近真值。`},
+{id:'E5-03',ch:5,t:'single',
+ q:R`若微扰 $\hat H'$ 与 $\hat H_0$ 对易，则`,
+ o:[R`一阶微扰结果就是精确能量`,R`仍需算到二阶`,R`微扰论完全失效`,R`只能求基态`],a:0,
+ e:R`对易意味着 $\hat H'$ 在 $\hat H_0$ 表象中就是对角矩阵，没有态间耦合，所有高阶修正为零，一阶即精确。这是“微扰与未扰动能同时确定”的直接后果。`},
+{id:'E5-04',ch:5,t:'single',
+ q:R`恒定微扰下，跃迁概率在不太长的时间内的行为是`,
+ o:[R`随时间线性增长`,R`指数增长`,R`迅速饱和`,R`高频振荡`],a:0,
+ e:R`$P_{i\to f}\propto\dfrac{\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2}\approx\dfrac{t^2}{4}$（短时）对连续谱积分后 $\propto t$，单位时间跃迁概率恒定，这就是费米黄金规则的前提。`},
+
+{id:'E6-01',ch:6,t:'single',
+ q:R`升降算符作用于最高态：$\hat L_+|l,l\rangle$ 等于`,
+ o:[R`$0$`,R`$\hbar\sqrt2\,|l,l+1\rangle$`,R`$|l,l-1\rangle$`,R`$\hbar|l,l\rangle$`],a:0,
+ e:R`$\hat L_+|l,m\rangle=\hbar\sqrt{l(l+1)-m(m+1)}\,|l,m+1\rangle$，取 $m=l$ 根号内为零，故结果为零。$m$ 不能超过 $l$，这正是角动量量子化的代数根源。`},
+{id:'E6-02',ch:6,t:'single',
+ q:R`两个自旋 $1/2$ 耦合成的三重态中，$m=0$ 的态是`,
+ o:[R`$\dfrac{1}{\sqrt2}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle)$`,R`$\dfrac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$`,R`$|\uparrow\uparrow\rangle$`,R`$|\downarrow\downarrow\rangle$`],a:0,
+ e:R`三重态 $|1,0\rangle$ 对称（取加号），单态 $|0,0\rangle$ 反对称（取减号）。这一对“加/减”是氦原子、氢分子、交换力的计算起点，符号绝不能反。`},
+{id:'E6-03',ch:6,t:'single',
+ q:R`自旋 $1/2$ 粒子初始处于 $|+x\rangle$，加沿 $z$ 的恒定磁场，拉莫尔频率 $\omega$。$t$ 时刻测得 $S_x=+\hbar/2$ 的概率为`,
+ o:[R`$\cos^2(\omega t/2)$`,R`$\sin^2(\omega t/2)$`,R`$1/2$`,R`$1$`],a:0,
+ e:R`$|\psi(t)\rangle=\frac{1}{\sqrt2}(e^{-i\omega t/2}|+\rangle+e^{i\omega t/2}|-\rangle)$，投影到 $|+x\rangle$ 得振幅 $\cos(\omega t/2)$，概率为其平方。注意：测 $S_z$ 的概率恒为 $1/2$，因为进动不改变 $S_z$ 分布。`},
+{id:'E6-04',ch:6,t:'single',
+ q:R`电子处于 $S_z=+\hbar/2$，其自旋磁矩的 $z$ 分量为（$\mu_B$ 为玻尔磁子）`,
+ o:[R`$-\mu_B$`,R`$+\mu_B$`,R`$0$`,R`$-2\mu_B$`],a:0,
+ e:R`$\mu_z=-g\dfrac{e}{2m}S_z$，$g\approx2$，得 $\mu_z=-\dfrac{e}{2m}\hbar=-\mu_B$。电子带负电，磁矩与自旋反平行；写成 $+\mu_B$ 是最常见的方向错误。`},
+
+{id:'E7-01',ch:7,t:'single',
+ q:R`两个全同玻色子分别处于正交单粒子态 $\phi_a,\phi_b$，归一化的对称波函数系数为`,
+ o:[R`$\dfrac{1}{\sqrt2}$`,R`$1$`,R`$\dfrac{1}{2}$`,R`$\dfrac{1}{\sqrt{2!\,2!}}$`],a:0,
+ e:R`$\Psi_S=\frac{1}{\sqrt2}[\phi_a(1)\phi_b(2)+\phi_b(1)\phi_a(2)]$，两态正交时交叉项为零，系数即 $1/\sqrt2$。费米子版本只把加号改减号，系数相同。`},
+{id:'E7-02',ch:7,t:'single',
+ q:R`氦原子 $1s2s$ 组态中，能量较低的是`,
+ o:[R`三重态（正氦，空间反对称）`,R`单态（仲氦，空间对称）`,R`两者简并`,R`无法比较`],a:0,
+ e:R`三重态自旋对称，空间部分必须反对称，两电子倾向于互相避开，库仑排斥小，能量低。注意这与基态相反：基态 $1s^2$ 只能取单态。`},
+{id:'E7-03',ch:7,t:'single',
+ q:R`$T=0$ 的费米气体，每个电子的平均能量为`,
+ o:[R`$\dfrac35E_F$`,R`$\dfrac12E_F$`,R`$E_F$`,R`$\dfrac23E_F$`],a:0,
+ e:R`$\bar E=\dfrac{1}{N}\int_0^{E_F}E\,g(E)dE=\dfrac35E_F$，$g(E)\propto E^{1/2}$。三维结果 $\frac35$，二维是 $\frac12E_F$，别混。`},
+{id:'E7-04',ch:7,t:'single',
+ q:R`两个费米子的空间波函数若对称，则其自旋态必为`,
+ o:[R`单态（反对称）`,R`三重态（对称）`,R`任意`,R`不存在这种态`],a:0,
+ e:R`总波函数 = 空间 × 自旋，必须反对称，所以空间对称配自旋反对称（单态），空间反对称配自旋对称（三重态）。这条配对规则是氦原子能级结构的主线。`},
+
+{id:'E8-01',ch:8,t:'single',
+ q:R`低能 $s$ 波散射中，若相移 $\delta_0=\pi/2$，总截面为`,
+ o:[R`$\dfrac{4\pi}{k^2}$`,R`$\dfrac{2\pi}{k^2}$`,R`$0$`,R`$\dfrac{\pi}{k^2}$`],a:0,
+ e:R`$\sigma=\dfrac{4\pi}{k^2}\sin^2\delta_0$，$\delta_0=\pi/2$ 时取最大值 $4\pi/k^2$，称幺正极限。相移达 $\pi/2$ 意味着共振散射。`},
+{id:'E8-02',ch:8,t:'single',
+ q:R`玻恩近似下，散射振幅 $f(\theta)$ 正比于`,
+ o:[R`势的傅里叶变换`,R`势的平方`,R`势的导数`,R`势在原点处的值`],a:0,
+ e:R`$f_B(\theta)=-\dfrac{m}{2\pi\hbar^2}\int e^{-i\mathbf q\cdot\mathbf r}V(\mathbf r)\,d^3r$，即势在动量转移 $\mathbf q$ 处的傅里叶变换。所以“测散射=测势的频谱”。`}
+);
+
+/* ========== 考研层 · 计算与证明（自评） ========== */
+BANK.push(
+{id:'C2-01',ch:2,t:'calc',
+ q:R`一维无限深势阱（$0<x<a$）中，$t=0$ 时粒子处于 $\psi=\dfrac{1}{\sqrt2}(\varphi_1+\varphi_2)$。求能量期望值、测得 $E_1$ 的概率，以及 $t$ 时刻的波函数。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 能级</b> $E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$，$E_1=\dfrac{\pi^2\hbar^2}{2ma^2}$，$E_2=4E_1$。</div>
+ <div class="step"><b>② 期望值</b> $\langle E\rangle=\tfrac12E_1+\tfrac12E_2=\tfrac52E_1=\dfrac{5\pi^2\hbar^2}{4ma^2}$。期望值是加权平均，不是某个允许值。</div>
+ <div class="step"><b>③ 概率</b> $P(E_1)=|c_1|^2=\tfrac12$，$P(E_2)=\tfrac12$；单次测量只能得到其中一个。</div>
+ <div class="step"><b>④ 演化</b> $\psi(x,t)=\dfrac{1}{\sqrt2}\left[\varphi_1e^{-iE_1t/\hbar}+\varphi_2e^{-iE_2t/\hbar}\right]$，概率密度含 $\cos\frac{(E_2-E_1)t}{\hbar}$ 干涉项，以 $\omega_{21}=\dfrac{3\pi^2\hbar}{2ma^2}$ 振荡。</div>`},
+{id:'C2-02',ch:2,t:'calc',
+ q:R`谐振子处于 $|n\rangle$，用升降算符求 $\langle x^2\rangle$、$\langle p^2\rangle$，并验证不确定关系。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 展开</b> $x=\sqrt{\dfrac{\hbar}{2m\omega}}(a+a^\dagger)$，$x^2=\dfrac{\hbar}{2m\omega}(a^2+aa^\dagger+a^\dagger a+a^{\dagger2})$。</div>
+ <div class="step"><b>② 取对角元</b> 只有 $aa^\dagger,a^\dagger a$ 有贡献，$\langle n|x^2|n\rangle=\dfrac{\hbar}{2m\omega}(2n+1)=\left(n+\tfrac12\right)\dfrac{\hbar}{m\omega}$。</div>
+ <div class="step"><b>③ 动量</b> $p=i\sqrt{\dfrac{m\omega\hbar}{2}}(a^\dagger-a)$，得 $\langle p^2\rangle=\left(n+\tfrac12\right)m\omega\hbar$。</div>
+ <div class="step"><b>④ 验证</b> $\Delta x\Delta p=\left(n+\tfrac12\right)\hbar\ge\dfrac{\hbar}{2}$，$n=0$ 取等号，即相干态/最小不确定态。</div>`},
+{id:'C3-01',ch:3,t:'calc',
+ q:R`证明 $[\hat x,\hat p^2]=2i\hbar\hat p$，并说明它的物理含义。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 用恒等式</b> $[A,BC]=[A,B]C+B[A,C]$，取 $A=x,\ B=C=p$。</div>
+ <div class="step"><b>② 代入</b> $[x,p^2]=[x,p]p+p[x,p]=i\hbar p+i\hbar p=2i\hbar p$。</div>
+ <div class="step"><b>③ 含义</b> 动能算符与坐标不对易，位置与动能（从而与速度）不能同时确定；这正是零点能、隧穿等纯量子效应的代数根源。</div>
+ <div class="step"><b>④ 推广</b> $[x,p^n]=i\hbar n p^{n-1}$，与经典泊松括号 $\{x,p^n\}=np^{n-1}$ 对应。</div>`},
+{id:'C3-02',ch:3,t:'calc',
+ q:R`用不确定关系 $\Delta x\Delta p\sim\hbar$ 估算氢原子基态能量与玻尔半径。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 取标度</b> 设电子局限在半径 $r$ 内，则 $p\sim\dfrac{\hbar}{r}$。</div>
+ <div class="step"><b>② 写能量</b> $E(r)=\dfrac{\hbar^2}{2mr^2}-\dfrac{e^2}{4\pi\varepsilon_0r}$。</div>
+ <div class="step"><b>③ 求极值</b> $\dfrac{dE}{dr}=-\dfrac{\hbar^2}{mr^3}+\dfrac{e^2}{4\pi\varepsilon_0r^2}=0$，得 $r=\dfrac{4\pi\varepsilon_0\hbar^2}{me^2}=a_0=0.053\,\mathrm{nm}$。</div>
+ <div class="step"><b>④ 代回</b> $E=-\dfrac{me^4}{2(4\pi\varepsilon_0)^2\hbar^2}=-13.6\,\mathrm{eV}$，与精确解完全一致（量级估算的经典范例）。</div>`},
+{id:'C4-01',ch:4,t:'calc',
+ q:R`二能级哈密顿在 $\{|1\rangle,|2\rangle\}$ 下为 $H=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$。求本征值与本征矢，并讨论 $a=0$ 的情形。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 特征方程</b> $\det(H-\lambda I)=(a-\lambda)(-a-\lambda)-b^2=\lambda^2-a^2-b^2=0$，得 $\lambda_\pm=\pm\sqrt{a^2+b^2}$。</div>
+ <div class="step"><b>② 本征矢</b> $|\pm\rangle\propto\big(b,\ \lambda_\pm-a\big)^T$，归一化后即为定态。</div>
+ <div class="step"><b>③ 特例 $a=0$</b> $\lambda=\pm|b|$，本征态为 $\frac{1}{\sqrt2}(|1\rangle\pm|2\rangle)$，即对称/反对称组合。</div>
+ <div class="step"><b>④ 用途</b> 这是二能级耦合（氨分子、自旋进动、斯塔克效应）的通用解法：先对角化，再谈演化。</div>`},
+{id:'C4-02',ch:4,t:'calc',
+ q:R`证明幺正变换保持矩阵的迹：$\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}(A)$，并说明其推论。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 轮换性</b> 对任意方阵有 $\mathrm{Tr}(XY)=\mathrm{Tr}(YX)$（由求和指标可交换得到）。</div>
+ <div class="step"><b>② 取 $X=U^\dagger A,\ Y=U$</b> $\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}(AUU^\dagger)=\mathrm{Tr}(A)$。</div>
+ <div class="step"><b>③ 推论</b> 迹、行列式、本征值都是表象无关量；判断“某个量是否可观测”可以看它在换表象下是否不变。</div>`},
+{id:'C5-01',ch:5,t:'calc',
+ q:R`二能级系统 $H_0=E_0 I$（二重简并），微扰 $H'=V\sigma_x$。求一阶能量修正与正确的零级本征态。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 为什么不能直接套公式</b> 简并时分母 $E_1-E_2=0$，非简并公式发散，必须先在简并子空间内对角化。</div>
+ <div class="step"><b>② 构造矩阵</b> $H'=\begin{pmatrix}0&V\\V&0\end{pmatrix}$，本征值 $\pm V$。</div>
+ <div class="step"><b>③ 本征矢</b> $(|1\rangle+|2\rangle)/\sqrt2$ 对应 $+V$，$(|1\rangle-|2\rangle)/\sqrt2$ 对应 $-V$。</div>
+ <div class="step"><b>④ 结论</b> 简并解除，分裂 $2V$；零级态必须用这两个组合，任取 $|1\rangle,|2\rangle$ 是错的。</div>`},
+{id:'C5-02',ch:5,t:'calc',
+ q:R`取试探波函数 $\psi=e^{-\lambda x^2}$，用变分法估计一维谐振子基态能量。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 归一化后求期望</b> $\langle H\rangle=\dfrac{\hbar^2\lambda}{2m}+\dfrac{m\omega^2}{8\lambda}$（动能项来自 $(\psi')^2$，势能项用高斯积分）。</div>
+ <div class="step"><b>② 求极值</b> $\dfrac{d\langle H\rangle}{d\lambda}=\dfrac{\hbar^2}{2m}-\dfrac{m\omega^2}{8\lambda^2}=0$，得 $\lambda=\dfrac{m\omega}{2\hbar}$。</div>
+ <div class="step"><b>③ 代回</b> $\langle H\rangle_{\min}=\dfrac{\hbar\omega}{4}+\dfrac{\hbar\omega}{4}=\dfrac{\hbar\omega}{2}$，正是精确基态能。</div>
+ <div class="step"><b>④ 说明</b> 高斯型恰为谐振子基态，故上界取到真值；换成 $e^{-\lambda|x|}$ 就只能得到偏高的上界。</div>`},
+{id:'C6-01',ch:6,t:'calc',
+ q:R`证明 $(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b)=\mathbf a\cdot\mathbf b\,I+i\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)$。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 基本关系</b> $\sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k$。</div>
+ <div class="step"><b>② 展开</b> $(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b)=\sum_{ij}a_ib_j\left(\delta_{ij}I+i\varepsilon_{ijk}\sigma_k\right)$。</div>
+ <div class="step"><b>③ 合并</b> 第一项 $=\mathbf a\cdot\mathbf b\,I$，第二项 $=i\sigma_k\varepsilon_{ijk}a_ib_j=i\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)$。</div>
+ <div class="step"><b>④ 特例</b> $\mathbf a=\mathbf b$ 时 $(\boldsymbol\sigma\cdot\mathbf a)^2=|\mathbf a|^2I$，由此可得 $\sigma_i^2=I$ 与 $(S_z=\pm\hbar/2)$ 的二值性。</div>`},
+{id:'C6-02',ch:6,t:'calc',
+ q:R`自旋 $1/2$ 粒子初始处于 $|+x\rangle$，加沿 $z$ 轴的恒定磁场 $B$。求 $t$ 时刻测得 $S_x=+\hbar/2$ 的概率，并说明测 $S_z$ 的结果。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 哈密顿量</b> $H=-\gamma BS_z=\omega S_z$，$\omega=\gamma B$（拉莫尔频率）。</div>
+ <div class="step"><b>② 演化</b> $|+x\rangle=\frac{1}{\sqrt2}(|+\rangle+|-\rangle)$，故 $|\psi(t)\rangle=\frac{1}{\sqrt2}\left(e^{-i\omega t/2}|+\rangle+e^{i\omega t/2}|-\rangle\right)$。</div>
+ <div class="step"><b>③ 投影</b> $\langle+x|\psi(t)\rangle=\frac12\left(e^{-i\omega t/2}+e^{i\omega t/2}\right)=\cos\dfrac{\omega t}{2}$，概率 $P=\cos^2\dfrac{\omega t}{2}$。</div>
+ <div class="step"><b>④ 对比</b> 测 $S_z$ 的概率恒为 $1/2$，因为绕 $z$ 进动不改变 $S_z$ 的分布；改变的只是横向分量，$\langle S_x\rangle=\frac{\hbar}{2}\cos\omega t$。</div>`},
+{id:'C7-01',ch:7,t:'calc',
+ q:R`两个电子分别处于正交单粒子态 $\phi_a,\phi_b$。写出满足反对称要求的总波函数，并说明空间对称性与自旋态如何配对。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 空间部分</b> 对称 $\Psi_S=\frac{1}{\sqrt2}[\phi_a(1)\phi_b(2)+\phi_b(1)\phi_a(2)]$；反对称 $\Psi_A=\frac{1}{\sqrt2}[\phi_a(1)\phi_b(2)-\phi_b(1)\phi_a(2)]$。</div>
+ <div class="step"><b>② 自旋部分</b> 单态 $\chi_{00}=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$（反对称）；三重态 $|1,1\rangle,|1,0\rangle,|1,-1\rangle$（对称）。</div>
+ <div class="step"><b>③ 配对</b> 总波函数必须反对称：$\Psi_S\chi_{00}$ 或 $\Psi_A\chi_{1m}$，两种组合都成立，其余组合被泡利原理禁止。</div>
+ <div class="step"><b>④ 推论</b> 两个电子占据同一空间轨道时 $\Psi_A\equiv0$，只能取单态；这就是“一个轨道装两个自旋相反的电子”的来源。</div>`},
+{id:'C8-01',ch:8,t:'calc',
+ q:R`低能 $s$ 波散射，相移为 $\delta_0$。写出总截面公式；$\delta_0=\pi/2$ 时截面为多少？说明其物理意义。`,
+ e:R`<h4>参考解答</h4>
+ <div class="step"><b>① 公式</b> 只保留 $l=0$：$f(\theta)=\dfrac{1}{k}e^{i\delta_0}\sin\delta_0$，$\sigma=\dfrac{4\pi}{k^2}\sin^2\delta_0$。</div>
+ <div class="step"><b>② 共振极限</b> $\delta_0=\pi/2$ 时 $\sigma=\dfrac{4\pi}{k^2}$，为幺正极限（给定 $k$ 下 $s$ 波的最大截面）。</div>
+ <div class="step"><b>③ 弱散射</b> $\delta_0\ll1$ 时 $\sigma\approx\dfrac{4\pi\delta_0^2}{k^2}$，截面趋于零对应几乎不散射。</div>
+ <div class="step"><b>④ 物理</b> 相移是“散射把波函数相位推移了多少”，全部散射信息都编码在 $\delta_l$ 里；低能时只需一个 $\delta_0$。</div>`}
+);
+
+/* ========== 公式识别 ========== */
+BANK.push(
+{id:'F-01',ch:1,t:'formula',
+ q:R`下面这个公式给出的是哪一个量？ $E=\dfrac{hc}{\lambda}$`,
+ o:[R`光子能量`,R`光子动量`,R`电子动能`,R`能级差`],a:0,
+ e:R`$E=hc/\lambda$ 是光子能量，配合 $p=h/\lambda$ 使用。常用换算 $hc=1240\,\mathrm{eV\cdot nm}$：波长 500 nm 的光子约 2.48 eV。`},
+{id:'F-02',ch:1,t:'formula',
+ q:R`这个公式描述的是什么？ $\lambda=\dfrac{h}{p}$`,
+ o:[R`物质波的德布罗意波长`,R`康普顿波长的偏移`,R`光子的动量`,R`电子的回旋半径`],a:0,
+ e:R`德布罗意关系：动量 $p$ 的粒子对应波长 $\lambda=h/p$。宏观物体 $p$ 大，波长小到测不出；电子经 100 V 加速后约 0.12 nm，正好能晶体衍射。`},
+{id:'F-03',ch:3,t:'formula',
+ q:R`这个不等式是哪个原理的数学表达？ $\Delta x\,\Delta p\ge\dfrac{\hbar}{2}$`,
+ o:[R`位置与动量的不确定关系`,R`能量守恒`,R`角动量量子化`,R`泡利不相容原理`],a:0,
+ e:R`海森堡不确定关系，$\hbar/2$ 是下界。它是态的内禀性质，不是仪器精度问题；由此可解释零点能与原子稳定性。`},
+{id:'F-04',ch:1,t:'formula',
+ q:R`这个能级公式对应哪个体系？ $E_n=-\dfrac{13.6}{n^2}\,\mathrm{eV}$`,
+ o:[R`氢原子`,R`一维无限深势阱`,R`线性谐振子`,R`自由电子气`],a:0,
+ e:R`氢原子能级，负号表示束缚，$n\to\infty$ 时趋于 0（电离阈）。$n=1$ 为 $-13.6$ eV，即基态。`},
+{id:'F-05',ch:2,t:'formula',
+ q:R`这个能级公式对应哪个体系？ $E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$`,
+ o:[R`宽度为 $a$ 的一维无限深势阱`,R`氢原子`,R`谐振子`,R`有限深势阱`],a:0,
+ e:R`无限深势阱，$E_n\propto n^2$、$\propto1/a^2$。注意与谐振子的等差能级 $E_n=(n+\frac12)\hbar\omega$ 对比，这是最常混的一对。`},
+{id:'F-06',ch:2,t:'formula',
+ q:R`这个能级公式对应哪个体系？ $E_n=\left(n+\dfrac12\right)\hbar\omega$`,
+ o:[R`线性谐振子`,R`无限深势阱`,R`氢原子`,R`δ 势阱`],a:0,
+ e:R`线性谐振子，等差能级，间距恒为 $\hbar\omega$；$n=0$ 时仍有 $\hbar\omega/2$ 的零点能。`},
+{id:'F-07',ch:2,t:'formula',
+ q:R`这个公式计算的是什么？ $T\approx e^{-2\kappa a},\quad \kappa=\dfrac{\sqrt{2m(V_0-E)}}{\hbar}$`,
+ o:[R`方势垒的透射系数`,R`势阱的能级`,R`散射截面`,R`跃迁概率`],a:0,
+ e:R`方势垒穿透（WKB 近似）的透射系数，对宽度 $a$ 与 $\kappa$ 都是指数敏感。$\kappa$ 大（势垒高、粒子重）时几乎不透。`},
+{id:'F-08',ch:3,t:'formula',
+ q:R`这个对易关系叫什么？ $[\hat x,\hat p_x]=i\hbar$`,
+ o:[R`基本对易关系（正则对易关系）`,R`角动量对易关系`,R`升降算符对易关系`,R`泡利矩阵代数`],a:0,
+ e:R`正则对易关系，是一切量子代数的起点：升降算符、角动量、不确定关系都由它推出。符号写反（$-i\hbar$）是最常见的错。`},
+{id:'F-09',ch:2,t:'formula',
+ q:R`这个波函数属于哪个体系？ $\psi_n(x)=\sqrt{\dfrac{2}{a}}\sin\dfrac{n\pi x}{a}$`,
+ o:[R`一维无限深势阱的第 $n$ 个定态`,R`谐振子的第 $n$ 个定态`,R`氢原子的基态`,R`自由粒子`],a:0,
+ e:R`无限深势阱的归一化定态，$\sqrt{2/a}$ 是归一化系数（不能丢）。阱内节点数 $n-1$，基态无节点。`},
+{id:'F-10',ch:3,t:'formula',
+ q:R`这个式子在算什么？ $\langle Q\rangle=\displaystyle\int\psi^*\hat Q\psi\,dx$`,
+ o:[R`力学量的期望值`,R`归一化常数`,R`跃迁概率`,R`本征值`],a:0,
+ e:R`期望值公式，即“$\psi^*$、算符、$\psi$ 夹着积分”。单次测量只给本征值之一，期望值是大量重复测量的平均。`},
+{id:'F-11',ch:4,t:'formula',
+ q:R`这个变换式描述的是什么？ $A'=U^\dagger AU$`,
+ o:[R`算符在表象变换下的矩阵表示`,R`算符的期望值`,R`波函数的归一化`,R`算符的本征方程`],a:0,
+ e:R`“态单边、算符双边”：态用 $U^\dagger|\psi\rangle$，算符用 $U^\dagger AU$。两边各夹一个，才能保证 $\langle\psi|A|\psi\rangle$ 不变。`},
+{id:'F-12',ch:5,t:'formula',
+ q:R`这个式子是哪一阶的修正？ $E_n^{(1)}=\langle n|\hat H'|n\rangle$`,
+ o:[R`一阶能量修正`,R`二阶能量修正`,R`一阶波函数修正`,R`跃迁振幅`],a:0,
+ e:R`一阶能量修正＝微扰在未扰动态上的平均值。只有对角元，没有求和，所以计算最快，也是“对角元为零则一阶不移动”的来源。`},
+{id:'F-13',ch:5,t:'formula',
+ q:R`这个求和式是什么？ $E_0^{(2)}=\displaystyle\sum_{m\neq0}\frac{|\langle m|H'|0\rangle|^2}{E_0-E_m}$`,
+ o:[R`基态的二阶能量修正`,R`基态的一阶能量修正`,R`变分上界`,R`跃迁速率`],a:0,
+ e:R`二阶修正：分子是模方（必非负），基态时分母全为负，故总和 ≤0——基态被微扰“往下推”。简并时分母为零，必须改用简并微扰。`},
+{id:'F-14',ch:6,t:'formula',
+ q:R`这个式子给出的是什么？ $S^2=s(s+1)\hbar^2$`,
+ o:[R`自旋角动量平方的本征值`,R`自旋的 $z$ 分量`,R`轨道角动量`,R`磁矩大小`],a:0,
+ e:R`角动量平方的本征值通式，$s=1/2$ 时为 $\frac34\hbar^2$，大小 $\frac{\sqrt3}{2}\hbar$。注意它不是 $\hbar/2$（那是投影）。`},
+{id:'F-15',ch:6,t:'formula',
+ q:R`这个恒等式是哪个对象的代数关系？ $\sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k$`,
+ o:[R`泡利矩阵`,R`角动量算符`,R`坐标算符`,R`产生湮灭算符`],a:0,
+ e:R`泡利矩阵的乘法代数，由此得 $\sigma_i^2=I$、$[\sigma_i,\sigma_j]=2i\varepsilon_{ijk}\sigma_k$，也是自旋 $1/2$ 二值性的根源。`},
+{id:'F-16',ch:7,t:'formula',
+ q:R`这个波函数描述的是什么？ $\Psi_A=\dfrac{1}{\sqrt2}\left[\phi_a(1)\phi_b(2)-\phi_b(1)\phi_a(2)\right]$`,
+ o:[R`两个费米子的反对称空间波函数`,R`两个玻色子的对称波函数`,R`单粒子基态`,R`三重态自旋函数`],a:0,
+ e:R`两费米子（如两电子）的反对称空间部分，减号是标志。若 $\phi_a=\phi_b$ 则恒为零，这就是泡利不相容原理的数学表述。`},
+{id:'F-17',ch:8,t:'formula',
+ q:R`这个式子定义的是？ $\dfrac{d\sigma}{d\Omega}=|f(\theta)|^2$`,
+ o:[R`微分散射截面`,R`总截面`,R`散射相移`,R`散射振幅`],a:0,
+ e:R`微分散射截面，量纲面积/立体角。散射理论的核心任务就是求 $f(\theta)$；总截面是它对立体角积分。`},
+{id:'F-18',ch:8,t:'formula',
+ q:R`这个式子给出的是？ $\sigma=\dfrac{4\pi}{k^2}\sin^2\delta_0$`,
+ o:[R`低能 $s$ 波的总截面`,R`微分散射截面`,R`玻恩近似振幅`,R`卢瑟福公式`],a:0,
+ e:R`只保留 $l=0$ 的总截面。$\delta_0=\pi/2$ 时取最大值 $4\pi/k^2$（幺正极限），对应共振散射。`},
+{id:'F-19',ch:4,t:'formula',
+ q:R`下列哪一个式子是“幺正”的定义？`,
+ o:[R`$U^\dagger U=I$`,R`$U^\dagger=U$`,R`$U^2=I$`,R`$U=U^*$`],a:0,
+ e:R`幺正＝保持内积，即 $U^\dagger U=I$。$U^\dagger=U$ 是厄米（可观测量），$U^2=I$ 是对合（如宇称），$U=U^*$ 是实矩阵。四个别混。`},
+{id:'F-20',ch:2,t:'formula',
+ q:R`下列哪一个是“一维定态薛定谔方程”？`,
+ o:[R`$-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2}+V\psi=E\psi$`,R`$i\hbar\dfrac{\partial\psi}{\partial t}=\hat H\psi$`,R`$\dfrac{d^2\psi}{dx^2}+k^2\psi=0$`,R`$\hat A\psi=a\psi$`],a:0,
+ e:R`定态方程是含时方程分离出 $e^{-iEt/\hbar}$ 后的结果，右边是常数 $E$ 而不是 $i\hbar\partial_t$。B 是含时方程，C 是自由粒子特例，D 是本征方程的通式。`}
+);
+
+/* ========== 基础题（边学边做） ========== */
+BANK.push(
+{id:'B-01',ch:2,t:'single',b:1,
+ q:R`波函数 $\psi$ 的模方 $|\psi|^2$ 表示`,
+ o:[R`粒子在空间某处出现的概率密度`,R`粒子的能量密度`,R`粒子的质量分布`,R`波函数的相位`],a:0,
+ e:R`玻恩统计诠释：$|\psi(\mathbf r)|^2dV$ 是在 $dV$ 内找到粒子的概率。波函数本身没有直接物理意义，模方才有。`},
+{id:'B-02',ch:1,t:'single',b:1,
+ q:R`普朗克常数 $h$ 的数量级是`,
+ o:[R`$6.63\times10^{-34}\,\mathrm{J\cdot s}$`,R`$6.63\times10^{-24}\,\mathrm{J\cdot s}$`,R`$1.05\times10^{-34}\,\mathrm{J\cdot s}$`,R`$9.11\times10^{-31}\,\mathrm{J\cdot s}$`],a:0,
+ e:R`$h=6.63\times10^{-34}\,\mathrm{J\cdot s}$；$\hbar=h/2\pi=1.055\times10^{-34}$ 是另一个常数，别混；$9.11\times10^{-31}$ kg 是电子质量。`},
+{id:'B-03',ch:1,t:'single',b:1,
+ q:R`约化普朗克常数 $\hbar$ 与 $h$ 的关系是`,
+ o:[R`$\hbar=h/2\pi$`,R`$\hbar=2\pi h$`,R`$\hbar=h$`,R`$\hbar=h/4\pi$`],a:0,
+ e:R`$\hbar=h/2\pi\approx1.055\times10^{-34}\,\mathrm{J\cdot s}$。所有“角频率”形式的公式（$E=\hbar\omega$、$L=n\hbar$）用的都是 $\hbar$。`},
+{id:'B-04',ch:1,t:'single',b:1,
+ q:R`常用换算 $hc$ 约等于`,
+ o:[R`$1240\,\mathrm{eV\cdot nm}$`,R`$1240\,\mathrm{eV\cdot \mu m}$`,R`$12.4\,\mathrm{eV\cdot nm}$`,R`$1.24\,\mathrm{eV\cdot nm}$`],a:0,
+ e:R`$hc=1240\,\mathrm{eV\cdot nm}$，于是 $E(\mathrm{eV})=1240/\lambda(\mathrm{nm})$。这条能在考场上十秒算出光子能量，比套 $h$、$c$ 快得多。`},
+{id:'B-05',ch:1,t:'single',b:1,
+ q:R`电子静止质量约为`,
+ o:[R`$9.11\times10^{-31}\,\mathrm{kg}$`,R`$1.67\times10^{-27}\,\mathrm{kg}$`,R`$9.11\times10^{-27}\,\mathrm{kg}$`,R`$1.67\times10^{-31}\,\mathrm{kg}$`],a:0,
+ e:R`电子 $9.11\times10^{-31}$ kg，质子/中子 $1.67\times10^{-27}$ kg，差了约 1836 倍。算德布罗意波长、玻尔半径时都要用。`},
+{id:'B-06',ch:4,t:'single',b:1,
+ q:R`玻尔半径 $a_0$ 约为`,
+ o:[R`$0.053\,\mathrm{nm}$`,R`$0.53\,\mathrm{nm}$`,R`$5.3\,\mathrm{nm}$`,R`$0.0053\,\mathrm{nm}$`],a:0,
+ e:R`$a_0=\dfrac{4\pi\varepsilon_0\hbar^2}{me^2}=0.529\times10^{-10}\,\mathrm{m}=0.053\,\mathrm{nm}$。它是氢原子基态波函数径向概率峰的位置。`},
+{id:'B-07',ch:2,t:'single',b:1,
+ q:R`定态薛定谔方程的本质是`,
+ o:[R`哈密顿算符的本征值方程`,R`波函数的归一化条件`,R`动量守恒的表达式`,R`概率流的连续性方程`],a:0,
+ e:R`$\hat H\psi=E\psi$ 就是本征方程：$\psi$ 是本征态，$E$ 是本征值。所以“解定态问题”＝“求 $\hat H$ 的本征值与本征函数”。`},
+{id:'B-08',ch:2,t:'single',b:1,
+ q:R`一维无限深势阱基态（$n=1$）在阱内的节点数是`,
+ o:[R`$0$`,R`$1$`,R`$2$`,R`$3$`],a:0,
+ e:R`基态 $\sin(\pi x/a)$ 在 $0<x<a$ 内不变号，没有节点。节点数 $n-1$ 随能级增加，这是“激发态＝更多节点”的最直观记忆。`},
+{id:'B-09',ch:2,t:'single',b:1,
+ q:R`波函数的归一化条件是`,
+ o:[R`$\displaystyle\int|\psi|^2dV=1$`,R`$\displaystyle\int\psi\,dV=1$`,R`$\psi(\infty)=1$`,R`$|\psi|^2=1$`],a:0,
+ e:R`全空间找到粒子的概率为 1，所以模方积分等于 1。注意是 $|\psi|^2$ 而不是 $\psi$；归一化后整体乘常数不再改变物理。`},
+{id:'B-10',ch:4,t:'single',b:1,
+ q:R`氢原子基态（$1s$）的轨道角动量量子数为`,
+ o:[R`$l=0$`,R`$l=1$`,R`$l=2$`,R`$l=1/2$`],a:0,
+ e:R`$1s$ 中“$s$”就代表 $l=0$，角动量为零（$L^2=0$）。$l$ 的取值是 $0,1,\dots,n-1$，所以 $n=1$ 只能有 $l=0$。`},
+{id:'B-11',ch:1,t:'tf',b:1,
+ q:R`$\hbar=h/2\pi$。`,
+ o:['正确','错误'],a:0,
+ e:R`对。$\hbar$ 叫约化普朗克常数，$1.055\times10^{-34}\,\mathrm{J\cdot s}$。看到 $\omega$（角频率）就用 $\hbar$，看到 $\nu$（频率）才用 $h$。`},
+{id:'B-12',ch:2,t:'tf',b:1,
+ q:R`薛定谔方程是线性的，因此解满足叠加原理。`,
+ o:['正确','错误'],a:0,
+ e:R`对。方程对 $\psi$ 线性，若 $\psi_1,\psi_2$ 是解，则 $c_1\psi_1+c_2\psi_2$ 也是解。叠加原理是量子力学与经典波动的共同数学基础，但测量坍缩是量子特有的。`},
+{id:'B-13',ch:2,t:'tf',b:1,
+ q:R`波函数必须满足单值、有限、连续。`,
+ o:['正确','错误'],a:0,
+ e:R`对。这三条加上平方可积构成“标准条件”。单值保证概率唯一，有限保证可归一，连续（含一阶导，除无穷大势 jump）保证动能有限。`},
+{id:'B-14',ch:2,t:'tf',b:1,
+ q:R`能量的本征态一定是定态。`,
+ o:['正确','错误'],a:0,
+ e:R`对。能量本征态演化只多一个整体相位 $e^{-iEt/\hbar}$，概率密度不随时间变，这正是定态的定义。反之，定态也必是能量本征态。`},
+{id:'B-15',ch:2,t:'tf',b:1,
+ q:R`概率密度 $|\psi|^2$ 在某些区域可以为负。`,
+ o:['正确','错误'],a:1,
+ e:R`错。$|\psi|^2=\psi^*\psi\ge0$ 恒非负。负值只会出现在 $\psi$ 本身（波函数有正负、可振荡），但模方永远是概率密度，必须非负。`},
+{id:'B-16',ch:3,t:'tf',b:1,
+ q:R`测量某力学量之后，体系处于该力学量的本征态。`,
+ o:['正确','错误'],a:0,
+ e:R`对。这是测量假设（坍缩）：测得 $q_n$ 后态变为对应本征态，立即重测必得同一结果，称为测量的再生性。`}
+);
+
+
+/* ========== 大题攻坚（带第一步提示） ========== */
+BANK.push(
+{id:'S-01',ch:1,t:'calc',
+ q:R`质量为 $m$ 的粒子在 $V(x)=-\alpha\delta(x)$（$\alpha>0$）中运动。求束缚态能级与本征函数，并说明束缚态是否唯一。`,
+ hint:R`除 $x=0$ 外 $V=0$，束缚态必为 $\psi=Ae^{-\kappa|x|}$；在 $x=0$ 用导数跃变条件 $\psi'(0^+)-\psi'(0^-)=-\dfrac{2m\alpha}{\hbar^2}\psi(0)$ 定 $\kappa$。`,
+ e:R`**1）分区写解**：$x\neq0$ 时 $\psi''=\kappa^2\psi$，取可归一解 $\psi=Ae^{-\kappa|x|}$（$\kappa>0$）。<br>**2）用跃变条件**：$\psi'(0^+)=-\kappa A$，$\psi'(0^-)=+\kappa A$，差为 $-2\kappa A$，故 $-2\kappa=-\dfrac{2m\alpha}{\hbar^2}$，得 $\kappa=\dfrac{m\alpha}{\hbar^2}$。<br>**3）能级**：$E=-\dfrac{\hbar^2\kappa^2}{2m}=-\dfrac{m\alpha^2}{2\hbar^2}$。<br>**4）归一化**：$\int|\psi|^2dx=A^2/\kappa=1$，$A=\sqrt{\kappa}$，即 $\psi=\sqrt{\kappa}\,e^{-\kappa|x|}$。<br>**5）唯一性**：$\kappa$ 为正才有归一化解，且只解出一个，故束缚态唯一；任意小的 $\alpha$ 都存在束缚态——这是一维 δ 阱的特殊性（三维则需 $\alpha$ 超过阈值）。`},
+{id:'S-02',ch:1,t:'calc',
+ q:R`宽为 $a$ 的一维无限深势阱，$t=0$ 时 $\psi=\dfrac{1}{\sqrt2}(\psi_1+\psi_2)$。求 $t$ 时刻的 $\langle x\rangle$、能量期望值、测得 $E_1$ 的概率。`,
+ hint:R`先加时间因子 $\psi(x,t)=\frac{1}{\sqrt2}(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar})$，再算 $\langle x\rangle=\int x|\psi|^2dx$；交叉项要用 $\langle1|x|2\rangle=-\dfrac{16a}{9\pi^2}$。`,
+ e:R`**1）时间演化**：$\psi(x,t)=\frac{1}{\sqrt2}\left[\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right]$，$E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$，$E_2=4E_1$。<br>**2）展开**：$|\psi|^2=\frac12(|\psi_1|^2+|\psi_2|^2)+2\cdot\frac12\mathrm{Re}[\psi_1^*\psi_2e^{i(E_1-E_2)t/\hbar}]$。<br>**3）取矩**：$\langle x\rangle=\frac{a}{2}+\langle1|x|2\rangle\cos\dfrac{(E_2-E_1)t}{\hbar}$，其中 $\langle1|x|2\rangle=-\dfrac{16a}{9\pi^2}$，$E_2-E_1=\dfrac{3\pi^2\hbar^2}{2ma^2}$。<br>**4）结论**：$\langle x\rangle=\dfrac{a}{2}-\dfrac{16a}{9\pi^2}\cos\dfrac{3\pi^2\hbar t}{2ma^2}$，即以 $a/2$ 为中心振荡，振幅 $0.180a$。<br>**5）能量**：$\langle E\rangle=\frac12(E_1+E_2)=\dfrac{5\pi^2\hbar^2}{4ma^2}$；$P(E_1)=|c_1|^2=\frac12$（与时间无关）。<br>**易错**：漏掉交叉项就得不到振荡；$\langle x\rangle$ 振荡周期 $T=\dfrac{2\pi\hbar}{\Delta E}$。`},
+{id:'S-03',ch:2,t:'calc',
+ q:R`一维谐振子（质量 $m$、频率 $\omega$）初态为 $\dfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$，求 $\langle x\rangle(t)$ 与 $\langle p\rangle(t)$。`,
+ hint:R`用 $x=\sqrt{\dfrac{\hbar}{2m\omega}}(a+a^\dagger)$，只需 $\langle0|x|1\rangle=\sqrt{\hbar/2m\omega}$，其余矩阵元为零。`,
+ e:R`**1）演化**：$|\psi(t)\rangle=\frac{1}{\sqrt2}(|0\rangle e^{-i\omega t/2}+|1\rangle e^{-3i\omega t/2})$，相对相位 $e^{-i\omega t}$。<br>**2）求 ⟨x⟩**：$\langle x\rangle=2\mathrm{Re}[c_0^*c_1\langle0|x|1\rangle]=\sqrt{\dfrac{\hbar}{2m\omega}}\cos\omega t$。<br>**3）求 ⟨p⟩**：可用 $i$ 倍（$\langle0|p|1\rangle=i\sqrt{m\hbar\omega/2}$），或直接用 $\langle p\rangle=m\dfrac{d\langle x\rangle}{dt}$，得 $\langle p\rangle=-\sqrt{\dfrac{m\hbar\omega}{2}}\sin\omega t$。<br>**4）检验**：$\langle x\rangle,\langle p\rangle$ 正是经典振子的解， Ehrenfest 定理成立；能量 $\langle E\rangle=\frac12(\frac{\hbar\omega}{2}+\frac{3\hbar\omega}{2})=\hbar\omega$ 守恒。<br>**要点**：只有相邻能级的相干叠加才会产生“来回振荡”的中心；若叠加 $|0\rangle,|2\rangle$ 则 $\langle x\rangle$ 恒为零。`},
+{id:'S-04',ch:2,t:'calc',
+ q:R`证明 $[\hat x,\hat p^{\,n}]=i\hbar n\hat p^{\,n-1}$，并求 $[\hat x,[\hat x,\hat H]]$。`,
+ hint:R`用 $[\hat x,\hat p]=i\hbar$ 与恒等式 $[A,BC]=[A,B]C+B[A,C]$ 对 $n$ 归纳；第二问把 $\hat H=\hat p^2/2m+V(x)$ 代入。`,
+ e:R`**1）归纳法**：$n=1$ 显然。设 $n$ 成立，则 $[x,p^{n+1}]=[x,p^n]p+p^n[x,p]=i\hbar np^n+i\hbar p^n=i\hbar(n+1)p^n$，得证。<br>**2）展开第二问**：$[x,H]=[x,p^2/2m]=\dfrac{1}{2m}\cdot 2i\hbar p=\dfrac{i\hbar p}{m}$。<br>**3）再算一次**：$[x,[x,H]]=\dfrac{i\hbar}{m}[x,p]=\dfrac{i\hbar}{m}\cdot i\hbar=-\dfrac{\hbar^2}{m}$，是一个常数（c 数）。<br>**4）用途**：由它可推出位力定理 $\dfrac{d}{dt}\langle xp\rangle=2\langle T\rangle-\langle x\,dV/dx\rangle$，谐振子中给出 $\langle T\rangle=\langle V\rangle=E/2$。<br>**易错**：$[\hat x,\hat p^n]$ 的结果含 $p^{n-1}$ 而不是 $p^n$；把 $[x,H]$ 写成零是常见错误（$x$ 与 $H$ 不对易）。`},
+{id:'S-05',ch:3,t:'calc',
+ q:R`在二维空间中 $\hat H=\begin{pmatrix}E_0 & V\\ V & E_0\end{pmatrix}$（$V$ 为实数）。求本征值与本征矢；若 $t=0$ 时体系处于 $|1\rangle=\binom{1}{0}$，求测到 $E_0+V$ 的概率随时间的变化。`,
+ hint:R`先解 $\det(H-\lambda I)=0$ 得 $\lambda=E_0\pm V$，本征矢为 $(1,\pm1)/\sqrt2$；再把 $|1\rangle$ 按本征矢展开。`,
+ e:R`**1）本征值**：$(E_0-\lambda)^2-V^2=0\Rightarrow\lambda_\pm=E_0\pm V$。<br>**2）本征矢**：$\lambda_+$ 对应 $\frac{1}{\sqrt2}\binom{1}{1}$，$\lambda_-$ 对应 $\frac{1}{\sqrt2}\binom{1}{-1}$。<br>**3）展开初态**：$|1\rangle=\frac{1}{\sqrt2}(|+\rangle+|-\rangle)$。<br>**4）演化**：$|\psi(t)\rangle=\frac{1}{\sqrt2}\left(e^{-i\lambda_+t/\hbar}|+\rangle+e^{-i\lambda_-t/\hbar}|-\rangle\right)$。<br>**5）概率**：$P_+=\left|\langle+|\psi\rangle\right|^2=\cos^2\dfrac{Vt}{\hbar}$，即 $P_+(t)=\cos^2\dfrac{Vt}{\hbar}=\dfrac{1+\cos(2Vt/\hbar)}{2}$。<br>**结论**：两能级以频率 $2V/\hbar$ 完全反转（Rabi 振荡），$t=\pi\hbar/(2V)$ 时概率降为 0。<br>**要点**：这类题只需两步——对角化 + 按本征矢展开，不要硬解微分方程。`},
+{id:'S-06',ch:4,t:'calc',
+ q:R`氢原子基态 $\psi=\dfrac{1}{\sqrt{\pi a_0^3}}e^{-r/a_0}$。求 $\langle r\rangle$、$\langle 1/r\rangle$、$\langle T\rangle$、$\langle V\rangle$，并验证 $\langle E\rangle=-13.6\,\mathrm{eV}$。`,
+ hint:R`用 $\langle r\rangle=\int_0^\infty r\,|\psi|^2 4\pi r^2dr$；$\langle 1/r\rangle$ 用库仑势 + 位力定理 $2\langle T\rangle=-\langle V\rangle$ 更快。`,
+ e:R`**1）⟨r⟩**：$\langle r\rangle=\dfrac{4}{a_0^3}\int_0^\infty r^3e^{-2r/a_0}dr=\dfrac{4}{a_0^3}\cdot\dfrac{3!}{(2/a_0)^4}=\dfrac{3a_0}{2}$。<br>**2）⟨1/r⟩**：$\langle\frac1r\rangle=\dfrac{4}{a_0^3}\int_0^\infty r\,e^{-2r/a_0}dr=\dfrac{1}{a_0}$。<br>**3）⟨V⟩**：$\langle V\rangle=-\dfrac{e^2}{4\pi\varepsilon_0}\left\langle\dfrac1r\right\rangle=-\dfrac{e^2}{4\pi\varepsilon_0a_0}=-27.2\,\mathrm{eV}$。<br>**4）⟨T⟩**：位力定理 $2\langle T\rangle=-\langle V\rangle\Rightarrow\langle T\rangle=+13.6\,\mathrm{eV}$。<br>**5）验证**：$\langle E\rangle=13.6-27.2=-13.6\,\mathrm{eV}$，与 $E_1=-13.6\,\mathrm{eV}$ 一致。<br>**要点**：$\langle r\rangle\neq a_0$（$a_0$ 是径向概率峰，$\langle r\rangle=1.5a_0$），这是最常被扣分的点；负号千万别丢。`},
+{id:'S-07',ch:5,t:'calc',
+ q:R`一维谐振子受微扰 $\hat H'=\lambda \hat x^2$。求 $E_n$ 的一阶修正；说明二阶修正来自哪些态；与精确解比较。`,
+ hint:R`一阶就是 $\lambda\langle n|x^2|n\rangle$，把 $x^2=\dfrac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2N+1)$ 代入。`,
+ e:R`**1）算 x²**：$x^2=\dfrac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2\hat N+1)$，故 $\langle n|x^2|n\rangle=\dfrac{\hbar}{m\omega}\left(n+\dfrac12\right)$。<br>**2）一阶**：$E_n^{(1)}=\lambda\dfrac{\hbar}{m\omega}\left(n+\dfrac12\right)$。<br>**3）二阶来源**：$x^2$ 只连接 $\Delta n=0,\pm2$，$\Delta n=0$ 部分已被一阶吸收，故二阶只来自 $n\pm2$：$E_n^{(2)}=\lambda^2\left[\dfrac{|\langle n+2|x^2|n\rangle|^2}{-2\hbar\omega}+\dfrac{|\langle n-2|x^2|n\rangle|^2}{2\hbar\omega}\right]$，结果为 $E_n^{(2)}=-\dfrac{\lambda^2\hbar}{2m^2\omega^3}\left(n+\dfrac12\right)$。<br>**4）精确对照**：$H=\dfrac{p^2}{2m}+\left(\dfrac12m\omega^2+\lambda\right)x^2$，等效 $\omega'=\omega\sqrt{1+\dfrac{2\lambda}{m\omega^2}}\approx\omega\left(1+\dfrac{\lambda}{m\omega^2}-\dfrac{\lambda^2}{2m^2\omega^4}\right)$，展开后与一、二阶完全吻合。<br>**要点**：微扰法只有在 $\lambda\ll m\omega^2$ 时可信；不对称微扰（如 $\lambda x$）才会连到 $n\pm1$ 并产生一阶移动。`},
+{id:'S-08',ch:6,t:'calc',
+ q:R`两个电子处于自旋单态。甲沿 $z$ 轴测得电子 1 的自旋为 $+\hbar/2$，问乙再测电子 2 沿 $z$ 轴得 $-\hbar/2$ 的概率；若改成沿 $x$ 轴测量呢？`,
+ hint:R`单态 $\dfrac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$ 在任意方向都写成同样形式，先验证旋转不变性。`,
+ e:R`**1）写出单态**：$|S=0,M=0\rangle=\dfrac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$。<br>**2）甲测 $+$ 后**：态坍缩为 $|\uparrow_1\downarrow_2\rangle$，乙测 $S_{2z}$ 必得 $-\hbar/2$，概率 $=1$。<br>**3）换成 $x$ 轴**：把 $|\uparrow_z\rangle=\frac{1}{\sqrt2}(|\uparrow_x\rangle+|\downarrow_x\rangle)$ 等代入，单态仍化为 $\dfrac{1}{\sqrt2}(|\uparrow_x\downarrow_x\rangle-|\downarrow_x\uparrow_x\rangle)$，故乙沿 $x$ 测也必得 $-\hbar/2$。概率仍为 1。<br>**4）结论**：单态是旋转不变的，两电子在**任意同一方向**上的测量结果完全反相关，总自旋严格为零；三重态 $M=0$ 则是 $\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle)$，沿 $z$ 反相关、沿 $x$ 却正相关（这就是 Bell 不等式实验用来区分的要点）。<br>**易错**：把单态当成“沿 z 才反对”；单态的各向同性必须会证。`},
+{id:'S-09',ch:7,t:'calc',
+ q:R`两个质量为 $m$ 的无自旋粒子处在宽 $a$ 的一维无限深势阱中。分别讨论：可区分粒子、全同玻色子、全同费米子，在基态与第一激发态的能量与简并度。`,
+ hint:R`单粒子 $E_n=n^2E_1$，$E_1=\dfrac{\pi^2\hbar^2}{2ma^2}$；把 $(n_1,n_2)$ 的全部组合列出来，再按交换对称性筛选。`,
+ e:R`**1）单粒子能级**：$E_n=n^2E_1$。<br>**2）基态**：唯一组合 $(1,1)$，能量 $2E_1$。可区分：1 种；玻色子：允许（空间对称）1 种；费米子：不允许（$\psi$ 反对称在 $n_1=n_2$ 时恒为零），**不存在**。<br>**3）第一激发**：组合 $(1,2)$ 与 $(2,1)$，能量 $(1+4)E_1=5E_1$。可区分：2 种（简并度 2）；玻色子：只允许对称组合 $\frac{1}{\sqrt2}[\phi_1(1)\phi_2(2)+\phi_2(1)\phi_1(2)]$，1 种；费米子：只允许反对称组合，1 种。<br>**4）若带自旋**：费米子可用“对称空间 + 自旋单态”或“反对称空间 + 自旋三重态”，简并度要乘自旋因子（电子两粒子：每能级 4 重）。<br>**要点**：先写“可区分”的组态再筛选，比直接猜对称性稳；$(1,1)$ 的费米子态恒为零是泡利原理的判据。`},
+{id:'S-10',ch:8,t:'calc',
+ q:R`用玻恩近似求汤川势 $V(r)=\dfrac{V_0}{\mu}\dfrac{e^{-\mu r}}{r}$ 的微分散射截面，并讨论 $\mu\to0$ 的极限。`,
+ hint:R`$f(\theta)=-\dfrac{2m}{\hbar^2}\dfrac{1}{4\pi}\int e^{i\mathbf q\cdot\mathbf r}V\,d^3r$，其中 $\int e^{i\mathbf q\cdot\mathbf r}\dfrac{e^{-\mu r}}{r}d^3r=\dfrac{4\pi}{q^2+\mu^2}$，$q=2k\sin\dfrac\theta2$。`,
+ e:R`**1）傅里叶变换**：$\int e^{i\mathbf q\cdot\mathbf r}\dfrac{e^{-\mu r}}{r}d^3r=\dfrac{4\pi}{q^2+\mu^2}$，故积分整体为 $\dfrac{V_0}{\mu}\cdot\dfrac{4\pi}{q^2+\mu^2}$。<br>**2）振幅**：$f(\theta)=-\dfrac{2m}{\hbar^2}\cdot\dfrac{1}{4\pi}\cdot\dfrac{4\pi V_0}{\mu(q^2+\mu^2)}=-\dfrac{2mV_0}{\hbar^2\mu}\cdot\dfrac{1}{q^2+\mu^2}$。<br>**3）截面**：$\dfrac{d\sigma}{d\Omega}=\left(\dfrac{2mV_0}{\hbar^2\mu}\right)^2\dfrac{1}{(q^2+\mu^2)^2}$，$q^2=4k^2\sin^2\dfrac\theta2$。<br>**4）极限 $\mu\to0$**：取 $V_0=\dfrac{Z_1Z_2e^2}{4\pi\varepsilon_0}\mu$ 使势趋于库仑势，则 $\dfrac{d\sigma}{d\Omega}=\left(\dfrac{Z_1Z_2e^2}{16\pi\varepsilon_0E}\right)^2\dfrac{1}{\sin^4(\theta/2)}$，正是卢瑟福公式。<br>**要点**：玻恩近似的全部工作量都在“算势的傅里叶变换”；$\mu\to0$ 出现红外发散，说明库仑势不能用裸玻恩公式（需屏蔽）。`}
+);
+
+const AN={
+  "C2-01": R`这题表面求 $\langle x\rangle$，实际考三件事：叠加态必须带时间因子、期望值里只有交叉项随时间变、矩阵元 $\langle1|x|2\rangle$ 要会算。看到“给定 $t=0$ 的叠加态、求 $t$ 时刻某量”，一律先写 $\psi(t)=\sum c_n\varphi_n e^{-iE_nt/\hbar}$。**易错**：漏掉 $|\psi|^2$ 的交叉项，或把 $\langle x\rangle$ 当成常数 $a/2$。`,
+  "C2-02": R`考“用算符代数代替积分”。$x=\sqrt{\hbar/2m\omega}(a+a^\dagger)$，平方后只剩 $n$ 与 $n\pm2$，取对角元即得。$\langle p^2\rangle$ 用谐振子动能势能等权（$m^2\omega^2\langle x^2\rangle$）最快。**易错**：漏掉 $2N+1$ 里的那个 1，整体少一个 $\hbar/2m\omega$。`,
+  "C3-01": R`考对易子恒等式 $[A,BC]=[A,B]C+B[A,C]$。看到 $p^2$ 就拆成 $p\cdot p$，一步到底。物理含义是位力定理的种子：它把动能与 $x\,dV/dx$ 联系起来。**易错**：结果写成 $i\hbar$ 而不是 $2i\hbar p$。`,
+  "C3-02": R`考“量纲 + 极值”这一招，不需求解微分方程。动能取 $\Delta p\sim\hbar/r$，势能用库仑，写出 $E(r)$ 后对 $r$ 求极小。**易错**：动能漏 $1/2m$；求出 $r$ 后忘了回代，答不出 $-13.6\,\mathrm{eV}$。`,
+  "C4-01": R`考表象与本征问题，步骤固定：$\det(H-\lambda I)=0$ 得本征值 → 归一化本征矢 → 用本征矢展开初态。**易错**：本征矢不归一（丢掉 $1/\sqrt2$）；把 $a,b$ 在矩阵里的位置看反。`,
+  "C4-02": R`一行题，靠 Trace 的循环性 $\mathrm{Tr}(ABC)=\mathrm{Tr}(BCA)$。推论很重要：迹与行列式分别是本征值的和与积，属表象不变量，可用来快速判断两个矩阵是不是同一算符。**易错**：把 $U^\dagger U=I$ 用反成 $UU^\dagger$ 之外的形式。`,
+  "C5-01": R`考点是“简并必须先建简并子空间再对角化”。$H_0=E_0I$ 时任何基都简并，直接套非简并公式会分母为零。**易错**：硬用 $E_n^{(1)}=\langle n|H'|n\rangle$，得 0 就以为没分裂；实际是 $\pm V$。`,
+  "C5-02": R`考变分原理 $E(\lambda)\ge E_0$。流程：归一化 → 算 $\langle T\rangle,\langle V\rangle$ → 得 $E(\lambda)$ → $dE/d\lambda=0$ → 回代。**易错**：归一化常数算错，导致能量整体多一个因子；忘记变分只给上界。`,
+  "C6-01": R`考泡利矩阵代数 $\sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k$ 的展开。结果 $a\cdot b+i\sigma\cdot(a\times b)$ 是常用工具，能立刻算 $(\sigma\cdot p)^2=p^2$。**易错**：交叉项符号写成 $-i$。`,
+  "C6-02": R`考“在能量本征态下求另一方向分量的概率”。$|\pm x\rangle=(|\uparrow\rangle\pm|\downarrow\rangle)/\sqrt2$，各自带 $e^{\mp i\omega t/2}$，概率是 $\cos^2(\omega t/2)$。**易错**：频率写成 $\omega$ 而不是 $\omega/2$——自旋 $1/2$ 的相位差只有半频。`,
+  "C7-01": R`考“空间 × 自旋”的对称性配对：总反对称 = 空间对称⊗自旋单态，或空间反对称⊗自旋三重态。先写行列式形式的反对称空间部分，再讨论配对。**易错**：只写空间部分就宣称“已反对称”，忘了电子还有自旋自由度。`,
+  "C8-01": R`考分波法最低阶。$\sigma=(4\pi/k^2)\sin^2\delta_0$，$\delta_0=\pi/2$ 时取到幺正极限 $4\pi/k^2$，是该分波能给出的最大截面。**易错**：把 $4\pi/k^2$ 写成 $4\pi/k$；或以为 $\delta_0$ 越大截面越大（有 $\sin^2$ 封顶）。`,
+  "S-01": R`一维 δ 势是唯一能两三步算完的束缚态题。看到 δ 就想到两件事：除奇点外是自由解 $e^{-\kappa|x|}$，奇点处用导数跃变。先写形式、再定 $\kappa$、最后归一化。**易错**：以为 $\psi'$ 连续（δ 势下必跳）；忘了 $\kappa>0$ 的约束，说不出“任意小 $\alpha$ 都有束缚态”这个结论。`,
+  "S-02": R`与 C2-01 同型，但必须代入具体矩阵元 $\langle1|x|2\rangle=-16a/9\pi^2$。流程：写 $\psi(t)$ → 展开 $|\psi|^2$ → 只留交叉项 → 代矩阵元。**易错**：振幅写成 $a/2$（实际 $0.180a$）；或把角频率写成 $E_1/\hbar$ 而不是 $\Delta E/\hbar$。`,
+  "S-03": R`考升降算符“只连相邻态”。$x$ 只连接 $n$ 与 $n\pm1$，所以只有 $\langle0|x|1\rangle$ 存活，$\langle x\rangle$ 是单频振荡。$\langle p\rangle$ 用 $m\,d\langle x\rangle/dt$ 省一半计算。**易错**：以为 $\langle x\rangle=0$（那是定态）；振幅写成 $\sqrt{\hbar/m\omega}$（应为 $\sqrt{\hbar/2m\omega}$）。`,
+  "S-04": R`归纳法题，套路固定：$n=1$ 打底 → 用 $[A,BC]$ 递推 → 得 $p^{n-1}$。第二问本质是“两次对易把 $p$ 吃掉”，得到常数 $-\hbar^2/m$，它是位力定理与求和规则的起点。**易错**：指数写错；把第二问结果当成 0。`,
+  "S-05": R`与 C4-01 同源，多一步“概率随时间的振荡”。本征值 $E_0\pm V$，初态在本征基下等权，相位差 $2Vt/\hbar$，于是 $\cos^2$。**易错**：写成 $\sin^2$（取决于初态选的是 $|1\rangle$ 还是 $|+\rangle$）；漏掉等权的 $1/2$。`,
+  "S-06": R`考“径向积分 + 位力定理”的组合。$\langle r\rangle,\langle1/r\rangle$ 用 $\int r^n e^{-2r/a_0}$ 的标准积分；$\langle V\rangle$ 由 $\langle1/r\rangle$ 直接得；$\langle T\rangle$ 用 $2\langle T\rangle=-\langle V\rangle$，比硬算拉普拉斯快十倍。**易错**：把 $\langle r\rangle$ 当 $a_0$（应为 $1.5a_0$）；势能忘记负号。`,
+  "S-07": R`考“一阶只吃对角元、二阶只连 $\Delta n=\pm2$”。先用 $x^2=\frac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2N+1)$ 取对角元，再讨论二阶来源，最后用精确 $\omega'$ 检验。**易错**：二阶写成对所有 $m$ 求和；忘记 $\Delta n=0$ 已被一阶吸收。`,
+  "S-08": R`考“单态的各向同性”。证法固定：把 $|\uparrow_z\rangle,|\downarrow_z\rangle$ 用 $|\uparrow_x\rangle,|\downarrow_x\rangle$ 展开代进去，形式不变即证。结论：任意同一方向都完全反相关。**易错**：只验 $z$ 方向就说“沿 $x$ 不一定”；把三重态 $M=0$ 的加号记成减号。`,
+  "S-09": R`考“先列可区分组态，再按对称性筛”。基态 $(1,1)$、第一激发 $(1,2)$；费米子在 $(1,1)$ 恒为零，这就是泡利原理。**易错**：把 $(1,2)$ 与 $(2,1)$ 算成两个玻色态（对称化后只有一个）；混淆“无自旋”与“带自旋”的简并度。`,
+  "S-10": R`玻恩近似题全是“算势的傅里叶变换”。记住 $\int e^{i\mathbf q\cdot\mathbf r}\frac{e^{-\mu r}}{r}d^3r=\frac{4\pi}{q^2+\mu^2}$，剩下只是系数搬运。最后用 $\mu\to0$ 退化到卢瑟福公式自检。**易错**：$q=2k\sin(\theta/2)$ 写成 $k\theta$；丢掉 $4\pi$ 因子。`
+};
+function fmt(x){ return String(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+
+const KEY='qm_concept_v1';
+const IV=[1,2,4,7,15];
+const QMAP={}; BANK.forEach(q=>QMAP[q.id]=q);
+
+function todayStr(d){
+  const t=new Date((d||new Date()).getTime()-new Date().getTimezoneOffset()*60000);
+  return t.toISOString().slice(0,10);
+}
+function shiftDay(n){ const d=new Date(); d.setDate(d.getDate()+n); return todayStr(d); }
+function blank(){ return {rec:{},days:{},ch:{}}; }
+function load(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!raw) return blank();
+    return {rec:raw.rec||{},days:raw.days||{},ch:raw.ch||{}};
+  }catch(e){ return blank(); }
+}
+let S=load();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+let ui={tab:'home', chs:[1,2,3,4,5,6,7,8], n:10, hmWeeks:(window.innerWidth<760?13:26), types:['single','multi','tf','formula','calc'], basicOnly:false};
+let QG=null;
+
+function dueIds(){
+  const t=todayStr();
+  return Object.keys(S.rec).filter(id=>{
+    const r=S.rec[id];
+    return r.w>0 && r.lv<3 && r.next && r.next<=t && QMAP[id];
+  });
+}
+function wrongIds(){ return Object.keys(S.rec).filter(id=>S.rec[id].w>0 && QMAP[id]); }
+function totalStat(){
+  let n=0,ok=0;
+  Object.values(S.days).forEach(d=>{n+=d.n||0;ok+=d.ok||0;});
+  return {n,ok};
+}
+function streak(){
+  let c=0, d=new Date();
+  for(;;){
+    const k=todayStr(d);
+    if(S.days[k] && S.days[k].n>0){ c++; d.setDate(d.getDate()-1); } else break;
+    if(c>400) break;
+  }
+  return c;
+}
+function math(el){
+  if(!window.renderMathInElement) return;
+  try{
+    renderMathInElement(el,{
+      delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+      throwOnError:false, ignoredTags:['script','noscript','style','textarea','pre','code']
+    });
+  }catch(e){}
+}
+function typeLabel(q){
+  if(q.t==='tf') return q.b?'基础判断':'判断题';
+  if(q.t==='multi') return '多选题';
+  if(q.t==='calc') return '计算/证明';
+  if(q.t==='formula') return '公式识别';
+  return q.b?'基础单选':'单选题';
+}
+
+function headerHTML(){
+  const st=totalStat();
+  const d=S.days[todayStr()]||{n:0};
+  return `<div class="top"><div class="top-in">
+    <div class="brand"><div class="mark"></div><div class="bname">量子力学 <span>· 概念题库</span></div></div>
+    <div class="today">今日 <b>${d.n||0}</b> 题 · 累计 <b>${st.n}</b></div>
+  </div></div>`;
+}
+function tabsHTML(){
+  const t=ui.tab, w=wrongIds().length;
+  return `<div class="tabs">
+    <button class="tab ${t==='home'?'on':''}" data-act="tab" data-v="home">练习</button>
+    <button class="tab ${t==='papers'?'on':''}" data-act="tab" data-v="papers">真题卷</button>
+    <button class="tab ${t==='mats'?'on':''}" data-act="tab" data-v="mats">资料</button>
+    <button class="tab ${t==='formula'?'on':''}" data-act="tab" data-v="formula">积分表</button>
+    <button class="tab ${t==='wrong'?'on':''}" data-act="tab" data-v="wrong">错题本${w?' · '+w:''}</button>
+    <button class="tab ${t==='stats'?'on':''}" data-act="tab" data-v="stats">统计</button>
+  </div>`;
+}
+
+
+const PAPERS=[
+  {id:"pku-a",t:"北京大学 · 量子力学期末 A 卷",s:"本科期末 · 配 A 卷答案与评分",f:"papers/pku-a.pdf"},
+  {id:"pku-b",t:"北京大学 · 量子力学期末 B 卷",s:"本科期末 · 5 大题",f:"papers/pku-b.pdf"},
+  {id:"pku-a-ans",t:"北大 A 卷 · 答案与评分标准",s:"看清步骤分怎么给",f:"papers/pku-a-ans.pdf"},
+  {id:"ucas-2012",t:"中科院 2012 · 811 量子力学",s:"150 分 / 180 分钟",f:"papers/ucas-2012.pdf"},
+  {id:"ucas-2013",t:"中科院 2013 · 811 量子力学",s:"150 分 / 180 分钟",f:"papers/ucas-2013.pdf"},
+  {id:"ucas-2020",t:"中科院 2020 · 811 量子力学",s:"150 分 / 180 分钟",f:"papers/ucas-2020.pdf"},
+  {id:"ucas-outline",t:"中科院 811 · 官方考试大纲",s:"划范围：含量子跃迁、势散射",f:"papers/ucas-outline.pdf"},
+  {id:"njust-2017",t:"南京理工 2017 · 843 量子力学",s:"60 分简答，概念全覆盖",f:"papers/njust-2017.pdf"},
+  {id:"njust-2018",t:"南京理工 2018 · 843 量子力学",s:"50 分简答 + 计算",f:"papers/njust-2018.pdf"},
+  {id:"gxust-2025",t:"广西科技大学 2025 · 818 量子力学",s:"12 道单选，每题 5 分",f:"papers/gxust-2025.pdf"}
+];
+function paperUrl(f){const b=location.href.split("?")[0].split("#")[0];return (b.endsWith("/")?b:b+"/")+f;}
+
+const FM=[
+ {g:"一、高斯积分（用得最多，占一半）", items:[
+   [R`$\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\frac{\pi}{a}}$`, R`一切的根。$a$ 可以是 $\lambda$、$\alpha^2$、$\dfrac{m\omega}{\hbar}$ 之类的正数。`],
+   [R`$\displaystyle\int_{-\infty}^{\infty}x^{2n}e^{-ax^2}dx=\frac{(2n-1)!!}{(2a)^n}\sqrt{\frac{\pi}{a}}$`, R`偶次矩通式：$n=1$ 得 $\dfrac{1}{2a}\sqrt{\pi/a}$，$n=2$ 得 $\dfrac{3}{4a^2}\sqrt{\pi/a}$。`],
+   [R`$\displaystyle\int_{-\infty}^{\infty}x^{2n+1}e^{-ax^2}dx=0$`, R`奇次矩为零（对称区间）。`],
+   [R`$\displaystyle\int_{0}^{\infty}x^{2n+1}e^{-ax^2}dx=\frac{n!}{2a^{n+1}}$`, R`半区间奇次矩：谐振子 $\langle x^2\rangle$、$\langle p^2\rangle$ 常落到这条。`],
+   [R`$\displaystyle\int_{-\infty}^{\infty}e^{-ax^2+i\beta x}dx=\sqrt{\frac{\pi}{a}}\,e^{-\beta^2/4a}$`, R`配方法的结果。求动量分布 $\varphi(p)$、传播子时必用。`],
+   [R`$\displaystyle\int_{0}^{\infty}e^{-ax^2}dx=\frac12\sqrt{\frac{\pi}{a}},\quad \int_{0}^{\infty}xe^{-ax^2}dx=\frac{1}{2a}$`, R`只取正半轴时用这两条，别忘系数 $\dfrac12$。`],
+ ]},
+ {g:"二、指数型（氢原子、径向积分）", items:[
+   [R`$\displaystyle\int_0^{\infty}x^ne^{-\lambda x}dx=\frac{n!}{\lambda^{n+1}}$`, R`最通用的 Γ 积分。$n=1,2,3$ 分别给 $\dfrac{1}{\lambda^2},\dfrac{2}{\lambda^3},\dfrac{6}{\lambda^4}$。`],
+   [R`$\displaystyle\int_0^{\infty}r^ne^{-2r/a_0}dr=n!\left(\frac{a_0}{2}\right)^{n+1}$`, R`氢原子所有径向平均值的来源：$n=2$ 得 $\langle r\rangle=\dfrac{3a_0}{2}$，$n=-1$ 得 $\langle 1/r\rangle=\dfrac{1}{a_0}$。`],
+   [R`$\displaystyle\int_0^{\infty}re^{-\lambda r}dr=\frac{1}{\lambda^2},\quad \int_0^{\infty}r^2e^{-\lambda r}dr=\frac{2}{\lambda^3}$`, R`把 $\lambda=\dfrac{2}{a_0}$ 代进去就是上一条的特例。`],
+   [R`$\displaystyle\int_0^{\infty}e^{-\lambda r}dr=\frac{1}{\lambda}$`, R`归一化氢原子波函数时最先用到。`],
+ ]},
+ {g:"三、三角函数（无限深势阱、傅里叶）", items:[
+   [R`$\displaystyle\int_0^a\sin\frac{n\pi x}{a}\sin\frac{m\pi x}{a}dx=\frac{a}{2}\delta_{nm}$`, R`正交归一，$\sqrt{2/a}$ 这个归一化系数就从这里来。`],
+   [R`$\displaystyle\int_0^a\sin^2\frac{n\pi x}{a}dx=\frac{a}{2}$`, R`算 $\langle x\rangle$ 时的常数项。`],
+   [R`$\displaystyle\int_0^a x\sin^2\frac{n\pi x}{a}dx=\frac{a^2}{4}$`, R`定态下 $\langle x\rangle=\dfrac{a}{2}$ 的由来。`],
+   [R`$\displaystyle\int_0^a x\sin\frac{\pi x}{a}\sin\frac{2\pi x}{a}dx=-\frac{16a}{9\pi^2}$`, R`叠加态振荡的振幅就是它，负号别丢；$\langle1|x|3\rangle=0$（同奇偶）。`],
+   [R`$\displaystyle\int_0^{2\pi}e^{i(m-n)\varphi}d\varphi=2\pi\delta_{mn}$`, R`方位角积分，球谐函数正交性的来源。`],
+ ]},
+ {g:"四、δ 函数（一维势、格林函数）", items:[
+   [R`$\displaystyle\int f(x)\delta(x-a)dx=f(a)$`, R`定义式，最重要的一条。`],
+   [R`$\displaystyle\delta(ax)=\frac{1}{|a|}\delta(x)$`, R`伸缩性质，变量替换时用。`],
+   [R`$\displaystyle\delta(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk$`, R`傅里叶表示。推导动量本征函数的正交归一时必用。`],
+   [R`$\displaystyle\int f(x)\delta'(x-a)dx=-f'(a)$`, R`带导数的 δ，分部积分一次即得。`],
+   [R`$\displaystyle\delta(f(x))=\sum_i\frac{\delta(x-x_i)}{|f'(x_i)|}$`, R`$x_i$ 为 $f$ 的单根。处理简并、相空间积分时会遇到。`],
+ ]},
+ {g:"五、三维与散射（傅里叶变换）", items:[
+   [R`$\displaystyle\int e^{i\mathbf q\cdot\mathbf r}\frac{e^{-\mu r}}{r}d^3r=\frac{4\pi}{q^2+\mu^2}$`, R`汤川势的傅里叶变换，玻恩近似题的核心。`],
+   [R`$\displaystyle\int e^{i\mathbf q\cdot\mathbf r}e^{-\mu r}d^3r=\frac{8\pi\mu}{(q^2+\mu^2)^2}$`, R`对上一条关于 $\mu$ 求导即得。`],
+   [R`$\displaystyle\int e^{i(\mathbf q-\mathbf q')\cdot\mathbf r}d^3r=(2\pi)^3\delta^3(\mathbf q-\mathbf q')$`, R`三维 δ 的傅里叶表示，平面波正交归一。`],
+   [R`$q=2k\sin\dfrac{\theta}{2}$`, R`弹性散射的动量转移，别写成 $k\theta$。`],
+ ]},
+ {g:"六、球谐函数（中心力场必备）", items:[
+   [R`$Y_{00}=\sqrt{\dfrac{1}{4\pi}}$`, R`$s$ 态，各向同性。`],
+   [R`$Y_{10}=\sqrt{\dfrac{3}{4\pi}}\cos\theta$`, R`$p_z$。`],
+   [R`$Y_{1,\pm1}=\mp\sqrt{\dfrac{3}{8\pi}}\sin\theta\,e^{\pm i\varphi}$`, R`$p_x\pm ip_y$，负号别丢。`],
+   [R`$\displaystyle\int Y_{lm}^*Y_{l'm'}d\Omega=\delta_{ll'}\delta_{mm'}$`, R`正交归一，选择定则的来源。`],
+ ]},
+ {g:"七、数值与换算（考场直接抄）", items:[
+   [R`$\hbar=1.055\times10^{-34}\,\mathrm{J\cdot s},\quad h=6.63\times10^{-34}\,\mathrm{J\cdot s}$`, R`$\hbar=h/2\pi$：看到 $\omega$ 用 $\hbar$。`],
+   [R`$hc=1240\,\mathrm{eV\cdot nm},\quad \hbar c=197.3\,\mathrm{MeV\cdot fm}$`, R`$E(\mathrm{eV})=1240/\lambda(\mathrm{nm})$，十秒出答案。`],
+   [R`$\dfrac{e^2}{4\pi\varepsilon_0}=1.44\,\mathrm{eV\cdot nm}$`, R`库仑势算能量时直接代。`],
+   [R`$m_ec^2=0.511\,\mathrm{MeV},\quad a_0=0.0529\,\mathrm{nm}$`, R`电子质量与玻尔半径。`],
+   [R`$\mu_B=\dfrac{e\hbar}{2m_e}=5.788\times10^{-5}\,\mathrm{eV/T}$`, R`玻尔磁子，塞曼效应、自旋进动必用。`],
+ ]},
+];
+function formulasHTML(){
+  const secs=FM.map(sec=>{
+    const rows=sec.items.map(([f,d])=>`
+      <div class="frow"><div class="ff">${f}</div><div class="fd">${d}</div></div>`).join('');
+    return `<div class="panel"><div class="ptitle">${sec.g}</div><div class="flist">${rows}</div></div>`;
+  }).join('');
+  return `<div class="wrap">
+    <div class="hero" style="padding-bottom:4px">
+      <div class="kicker">Integral Sheet · 考前扫一遍</div>
+      <h1>必备<em>积分表</em></h1>
+      <p class="sub">七组，覆盖期末与考研大题里 95% 的积分。看不清的先背“形式”，考场上再定系数。</p>
+    </div>
+    ${secs}
+    <div class="foot">背法：先记 ∫e^{-ax²} 与 ∫xⁿe^{-λx} 两个母式，其余都能由求导、配方、分部积分推出来。</div>
+  </div>`;
+}
+
+const MATS=[
+  {t:"前五章 · 背诵知识点",s:"38 条必背 · 每条附讲解",f:"mats/recite-5ch.pdf"},
+  {t:"全书背诵讲义",s:"8 章体系 · 期末主战场",f:"mats/recitation-full.pdf"},
+  {t:"期末必背清单",s:"考前最后一遍",f:"mats/must-memo.pdf"},
+  {t:"期末总复习 · 全本",s:"框架 + 公式 + 例题",f:"mats/review-all.pdf"},
+  {t:"默写自测（空卷）",s:"合上书默写 38 条",f:"mats/dictation.pdf"},
+  {t:"默写自测 · 答案",s:"对完再补漏",f:"mats/dictation-ans.pdf"},
+  {t:"期末习题精选",s:"按章编排的题型集",f:"mats/exercises.pdf"},
+  {t:"分章练习册（12 章）",s:"ch01–ch12 全套",f:"mats/workbook.pdf"},
+  {t:"积分 · 欧拉通解速查",s:"算不动时翻它",f:"mats/integral-cheatsheet.pdf"},
+];
+function matsHTML(){
+  const cards=MATS.map(p=>`
+    <a class="paper" href="${paperUrl(p.f)}" target="_blank" rel="noopener">
+      <div class="pname">${p.t}</div>
+      <div class="psub">${p.s}</div>
+      <div class="popen">打开 ↗</div>
+    </a>`).join('');
+  return `<div class="wrap">
+    <div class="hero" style="padding-bottom:6px">
+      <div class="kicker">Notes &amp; Drills · 全部家当</div>
+      <h1>知识点<em>资料库</em></h1>
+      <p class="sub">之前给你做的背诵、默写、讲义、练习册，全在这里，点开即读，换设备也能看。</p>
+    </div>
+    <div class="papers">${cards}</div>
+    <div class="panel" style="margin-top:16px">
+      <div class="ptitle">推荐顺序</div>
+      <p style="font-size:14px;line-height:1.95;color:var(--ink2)">
+        1）先过《前五章 · 背诵知识点》，38 条逐条讲解，一天 8 条；<br>
+        2）当天合上书做《默写自测》，对答案只标“想不起来的”；<br>
+        3）前三章稳了再看《全书背诵讲义》，把自旋、全同粒子、散射补上；<br>
+        4）《分章练习册》按章刷，《期末习题精选》只挑自己错的章；<br>
+        5）考前三天只看《期末必背清单》＋网站里的积分表。</p>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="ptitle">逐条核对结果（错就改，不放心就翻回原文）</div>
+      <p style="font-size:14px;line-height:1.95;color:var(--ink2)">
+        <b>✓ 《前五章 · 背诵知识点》38 条</b>：与 Griffiths 第 2 版逐条比对，公式全对——a± 定义里的 ∓i 符号、[a₊,a₋]=−1、Eₙ=(n+½)ℏω、δ 阱 κ=mα/ℏ² 与 E=−mα²/2ℏ²、有限深阱偶态 tan z=√((z₀/z)²−1)、L± 作用系数、玻尔半径 0.529 Å、里德伯 1.097×10⁷ m⁻¹、氦基态 −109 eV vs 实验 −79 eV、k_F=(3π²ρ)^(1/3)、费米+1 玻色−1，均无误。<br>
+        <b>⚠ 唯一勘误（第 37 条）</b>：自由电子气数密度应写 <b>ρ = N/V</b>。原文件写成 Nq/V，多出的 q 在别处表示电荷，考场上若照抄会被扣符号分，背的时候直接记 N/V。<br>
+        <b>✓ 《全书背诵讲义》</b>：抽查 57 条公式卡（含氢能级、玻尔半径、hc=1240 eV·nm、费米黄金规则、泡利原理），写法与标准教材一致。<br>
+        <b>✓ 《期末必背清单》56 条</b>：阱能级 n²π²ℏ²/2ma²=n²h²/8ma²、一阶波函数修正的 k≠n 求和、二阶修正分子取 |H′ₖₙ|²、变分给上界、σᵢσⱼ=2iεᵢⱼₖσₖ、|↑n̂⟩=(cos θ/2, e^{iφ}sin θ/2)、径向节点 n−l−1、f_l=(e^{2iδ_l}−1)/2ik，全部正确。<br>
+        <b>结论</b>：这四份文件可以放心当“标准答案”背，只需记住上面那一处 N/V。
+      </p>
+    </div>
+  </div>`;
+}
+
+function papersHTML(){
+  const cards=PAPERS.map(p=>`
+    <a class="paper" href="${paperUrl(p.f)}" target="_blank" rel="noopener">
+      <div class="pname">${p.t}</div>
+      <div class="psub">${p.s}</div>
+      <div class="popen">在站内打开 ↗</div>
+    </a>`).join('');
+  return `<div class="wrap">
+    <div class="hero" style="padding-bottom:6px">
+      <div class="kicker">Real Papers · 校内 &amp; 考研</div>
+      <h1>十套<em>真卷</em></h1>
+      <p class="sub">全部来自学校官方站点，已放进本站，点开即可读，新标签页右上角可下载。</p>
+    </div>
+    <div class="papers">${cards}</div>
+    <div class="panel" style="margin-top:16px">
+      <div class="ptitle">怎么用这几套卷</div>
+      <p style="font-size:14px;line-height:1.95;color:var(--ink2)">
+        1）先用北大 A 卷限时 2 小时摸底，别看答案；<br>
+        2）对答案只找“断在哪一步”，不看总分；<br>
+        3）南理工两套的简答题当概念题刷，一天 10 道；<br>
+        4）广西科技大学 2025 当选择题专项，一晚刷完；<br>
+        5）中科院三套留到考前一周，3 小时整卷做。</p>
+    </div>
+  </div>`;
+}
+function homeHTML(){
+  const st=totalStat();
+  const due=dueIds().length;
+  const acc=st.n? Math.round(st.ok/st.n*100):0;
+  const chips=[1,2,3,4,5,6,7,8].map(c=>{
+    const cnt=BANK.filter(q=>q.ch===c).length;
+    return `<button class="chip ${ui.chs.includes(c)?'on':''}" data-act="ch" data-c="${c}">${c}. ${CH[c].name.split(' · ')[0]} <i>${cnt}</i></button>`;
+  }).join('');
+  const ns=[10,20,999].map(n=>`<button class="chip ${ui.n===n?'on':''}" data-act="n" data-n="${n}">${n===999?'全部':n+' 题'}</button>`).join('');
+  const nAll=BANK.length, nCalc=BANK.filter(q=>q.t==='calc').length, nF=BANK.filter(q=>q.t==='formula').length, nB=BANK.filter(q=>q.b===1).length;
+  const tps=[['single','单选'],['multi','多选'],['tf','判断'],['formula','公式识别'],['calc','计算/证明']].map(([k,nm])=>{
+    const c=BANK.filter(q=>q.t===k).length;
+    return `<button class="chip ${ui.types.includes(k)?'on':''}" data-act="tp" data-t="${k}">${nm} <i>${c}</i></button>`;
+  }).join('');
+  const basicChip=`<button class="chip ${ui.basicOnly?'on':''}" data-act="basic" style="border-color:rgba(94,234,212,.35)">🌱 只刷基础 <i>${nB}</i></button>`;
+  const selChip=`<button class="chip" data-act="onlysel">只刷选择题 <i>${BANK.filter(q=>q.t==='single'||q.t==='multi').length}</i></button>`;
+  const tfChip=`<button class="chip" data-act="onlytf">只刷判断题 <i>${BANK.filter(q=>q.t==='tf').length}</i></button>`;
+  return `<div class="wrap">
+    <div class="hero">
+      <div class="kicker">Final &amp; 考研 · 140+</div>
+      <h1>概念<em>与硬算</em>，一起练</h1>
+      <p class="sub">${nAll} 道：单选 / 多选 / 判断 ${nAll-nCalc-nF} 道 + 计算证明 ${nCalc} 道 + 公式识别 ${nF} 道，其中 ${nB} 道是入门基础题。选择判断即时判定，计算题先写再看解答、按“会/不会”自评；做错的自动进错题本，按 1 / 2 / 4 / 7 / 15 天滚动重考。</p>
+    </div>
+    <div class="row">
+      <div class="mini"><b>${st.n}</b><span>累计答题</span></div>
+      <div class="mini"><b>${acc}%</b><span>总正确率</span></div>
+      <div class="mini"><b>${due}</b><span>今日待复习</span></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">刷题热力图 <small>每格一天 · 自动铺满</small></div>
+      ${heatmapHTML(window.innerWidth<760?13:26)}
+      <div style="margin-top:12px"><button class="btn ghost" data-act="tab" data-v="stats" style="width:100%">看完整一年</button></div>
+    </div>
+    ${due? `<div class="panel"><div class="ptitle">该复习了 <small>到了复习日的错题</small></div>
+      <button class="btn primary" data-act="due" style="margin-top:4px">开始复习 ${due} 题</button></div>`:''}
+    <div class="panel">
+      <div class="ptitle">选择章节 <small>可多选，默认全书</small></div>
+      <div class="chips">${chips}</div>
+      <div class="ptitle" style="margin-top:22px">题型 <small>计算题按自评计分</small></div>
+      <div class="chips">${tps}</div>
+      <div class="chips" style="margin-top:8px">${selChip}${tfChip}${basicChip}</div>
+      <div class="ptitle" style="margin-top:22px">本轮题量</div>
+      <div class="chips">${ns}</div>
+      <button class="btn primary" data-act="start">开始练习</button>
+    </div>
+    <div class="panel">
+      <div class="ptitle">快捷入口</div>
+      <div class="chips">
+        <button class="chip" data-act="tab" data-v="wrong">错题本 ${wrongIds().length}</button>
+        <button class="chip" data-act="tab" data-v="stats">学习统计</button>
+      </div>
+    </div>
+    <div class="foot">错题按 1 / 2 / 4 / 7 / 15 天重排 · 连续答对 3 次自动标为“已掌握”<br>记录只存在当前浏览器，换设备不同步</div>
+  </div>`;
+}
+
+function quizHTML(){
+  const q=QG.list[QG.i];
+  const idx=QG.i+1, total=QG.list.length;
+  const pct=Math.round((QG.i/total)*100);
+  const answered=QG.done;
+  const isMulti=q.t==='multi';
+  if(q.t==='calc'){
+    const revealed=QG.reveal||QG.done;
+    const ansText=QG.done? (QG.lastOk?'<div class="verdict y">✓ 已掌握</div>':'<div class="verdict n">✗ 已记入错题本，明天重考</div>') : '';
+    return `<div class="wrap">
+      <div class="qtop">
+        <div class="qmeta"><span class="pill gold">第 ${q.ch} 章</span><span class="pill">计算 / 证明</span><span class="pill blue">自评</span></div>
+        <div class="counter"><b>${idx}</b> / ${total}</div>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="qcard">
+        <p class="qtext">${q.q}</p>
+        <div style="font-size:13px;color:#8FA0BF;margin:-6px 0 4px">先在纸上完整写一遍，再展开对照；按“会 / 不会”自评，不会的自动进错题本。</div>
+        ${(QG.hint||revealed)&&q.hint? `<div class="hintbox"><b>第一步提示</b>${q.hint}</div>`:''}
+        ${revealed? `<div class="sol"><div class="sh">① 标准解答 · 考场就这么写</div>${fmt(q.e)}</div>${(q.an||AN[q.id])?`<div class="ana"><div class="sh">② 解析 · 为什么这么做</div>${fmt(q.an||AN[q.id])}</div>`:''}${ansText}`:''}
+        <div class="actions">
+          ${QG.done
+            ? `<button class="btn primary" data-act="next" style="margin-top:0">${idx===total?'看本轮结果':'下一题'}</button>`
+            : (revealed
+                ? `<div class="selfrow" style="margin-top:0"><button class="selfok" data-act="self" data-ok="1">会做</button><button class="selfno" data-act="self" data-ok="0">不会</button></div>`
+                : `<button class="btn primary" data-act="reveal" style="margin-top:0">看解答 · 自评</button>${q.hint&&!QG.hint?`<button class="btn ghost" data-act="hint">卡住了？看提示</button>`:''}<button class="btn ghost" data-act="quit">退出</button>`)}
+        </div>
+      </div>
+      <div class="foot">${q.ch}. ${CH[q.ch].name} · 计算题按步骤给分，结论其次，链条要完整</div>
+    </div>`;
+  }
+  const opts=q.o.map((txt,i)=>{
+    let cls='opt';
+    if(answered){
+      const correct = isMulti? q.a.includes(i) : i===q.a;
+      const picked = QG.picked.includes(i);
+      if(correct) cls+=' ok';
+      else if(picked) cls+=' no';
+    } else if(QG.picked.includes(i)) cls='opt picked';
+    return `<button class="${cls}" data-act="opt" data-i="${i}" ${answered?'disabled':''}>
+      <span class="k">${q.t==='tf'? (i===0?'√':'×') : 'ABCD'[i]}</span><span>${txt}</span></button>`;
+  }).join('');
+  const ansTxt = isMulti? q.a.map(i=>'ABCD'[i]).join('、') : (q.t==='tf'? (q.a===0?'正确':'错误') : 'ABCD'[q.a]);
+  const verdict = QG.lastOk
+    ? `<div class="verdict y">✓ 正确</div>`
+    : `<div class="verdict n">✗ 错了 · 正确答案：${ansTxt}</div>`;
+  return `<div class="wrap">
+    <div class="qtop">
+      <div class="qmeta">
+        <span class="pill gold">第 ${q.ch} 章</span>
+        <span class="pill ${q.t==='formula'?'teal':''}">${typeLabel(q)}</span>
+        ${q.b?'<span class="pill green">基础</span>':''}
+        ${isMulti?'<span class="pill blue">多选</span>':''}
+      </div>
+      <div class="counter"><b>${idx}</b> / ${total}</div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="qcard">
+      <p class="qtext">${q.q}</p>
+      <div class="opts">${opts}</div>
+      ${answered? `<div class="exp">${verdict}<div>${q.e}</div></div>`:''}
+      <div class="actions">
+        ${answered
+          ? `<button class="btn primary" data-act="next" style="margin-top:0">${idx===total?'看本轮结果':'下一题'}</button>`
+          : `<button class="btn primary" data-act="submit" style="margin-top:0" ${QG.picked.length?'':'disabled'}>${isMulti?'提交答案':'确认选择'}</button>
+             <button class="btn ghost" data-act="quit">退出</button>`}
+      </div>
+    </div>
+    <div class="foot">${q.ch}. ${CH[q.ch].name} · ${CH[q.ch].tag}</div>
+  </div>`;
+}
+
+function resultHTML(){
+  const total=QG.list.length, right=QG.right;
+  const pct=Math.round(right/total*100);
+  const wrongs=QG.wrongList.map(id=>{
+    const q=QMAP[id];
+    const ans = q.t==='calc'? '见解答步骤' : (q.t==='multi'? q.a.map(i=>'ABCD'[i]).join('、') : (q.t==='tf'? (q.a===0?'正确':'错误') : 'ABCD'[q.a]));
+    return `<details class="item"><summary><span class="n">${q.ch}</span><span class="t">${q.q}</span></summary>
+      <div class="bd"><div style="color:#86EFAC;margin-bottom:6px">正确答案：${ans}</div>${q.e}</div></details>`;
+  }).join('');
+  return `<div class="wrap">
+    <div class="score"><b>${pct}<span style="font-size:26px">%</span></b><p>本轮 ${total} 题 · 答对 ${right} 题</p></div>
+    <div class="panel">
+      <div class="ptitle">错题回顾 <small>已自动进入错题本，明天开始重考</small></div>
+      ${wrongs? `<div class="wlist">${wrongs}</div>` : `<div class="empty"><b>全对</b>这一轮没有错题，可以加题量或换章节。</div>`}
+    </div>
+    <div class="panel" style="padding-top:18px">
+      <button class="btn primary" data-act="again" style="margin-top:0">再来一轮</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" data-act="home" style="width:100%">回到首页</button>
+    </div>
+  </div>`;
+}
+
+function wrongHTML(){
+  const ids=wrongIds().sort((a,b)=>{
+    const ra=S.rec[a], rb=S.rec[b];
+    const da=ra.next||'', db=rb.next||'';
+    if(da!==db) return da<db?-1:1;
+    return rb.w-ra.w;
+  });
+  if(!ids.length){
+    return `<div class="wrap"><div class="panel" style="margin-top:26px"><div class="empty">
+      <b>错题本是空的</b>先去做一轮，做错的会自动进来。</div>
+      <button class="btn primary" data-act="home">去练习</button></div></div>`;
+  }
+  const t=todayStr();
+  const rows=ids.map(id=>{
+    const q=QMAP[id], r=S.rec[id];
+    const isDue = r.lv<3 && r.next && r.next<=t;
+    const badge = r.lv>=3? '<span class="badge done">已掌握</span>' : (isDue? '<span class="badge due">待复习</span>' : `<span class="badge wait">${r.next||''} 复习</span>`);
+    return `<details class="item">
+      <summary><span class="n">${q.ch}</span><span class="t">${q.q}</span>${badge}</summary>
+      <div class="bd">
+        <div style="font-size:12.5px;color:#93A2BF;margin-bottom:8px">错 ${r.w} 次 · 连续答对 ${r.s} 次${r.next?' · 下次 '+r.next:''}</div>
+        ${q.e}
+        <div style="margin-top:12px"><button class="btn ghost" data-act="drill" data-id="${id}">单练这题</button></div>
+      </div></details>`;
+  }).join('');
+  return `<div class="wrap">
+    <div class="panel" style="margin-top:24px">
+      <div class="ptitle">错题本 <small>${ids.length} 题 · 点开看解析</small></div>
+      <div class="wlist">${rows}</div>
+      <button class="btn primary" data-act="dueAll">全部重练一遍</button>
+    </div>
+    <div class="foot">按错误次数与复习日排序 · 连对 3 次标为已掌握，仍保留可回看</div>
+  </div>`;
+}
+
+function lvOf(n){ return n<=0?0 : n<5?1 : n<10?2 : n<20?3 : 4; }
+function heatCells(weeks){
+  const end=new Date(); end.setHours(0,0,0,0);
+  const start=new Date(end); start.setDate(start.getDate()-(weeks*7-1));
+  const dow=(start.getDay()+6)%7;
+  start.setDate(start.getDate()-dow);
+  const out=[];
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const k=todayStr(d);
+    out.push({k, n:(S.days[k]||{}).n||0});
+  }
+  return out;
+}
+function heatmapHTML(weeks){
+  const cells=heatCells(weeks);
+  const active=cells.filter(c=>c.n>0).length;
+  const total=cells.reduce((a,c)=>a+c.n,0);
+  const best=cells.reduce((a,c)=>Math.max(a,c.n),0);
+  const gap=4;
+  const cols=Math.ceil(cells.length/7);
+  const avail=Math.min(880, Math.max(200,(window.innerWidth||900)-96));
+  const size=Math.max(4, Math.min(28, Math.floor((avail-(cols-1)*gap)/cols)));
+  let months='', last=-1;
+  for(let c=0;c<cols;c++){
+    const cell=cells[c*7];
+    if(!cell) break;
+    const m=parseInt(cell.k.slice(5,7),10);
+    months += `<span>${m!==last?m+'月':''}</span>`;
+    last=m;
+  }
+  const grid=cells.map(c=>`<i class="hm-cell l${lvOf(c.n)}" title="${c.k} · ${c.n} 题"></i>`).join('');
+  return `<div class="hm-scroll">
+    <div class="hm-months" style="grid-auto-columns:${size}px;grid-auto-flow:column;column-gap:${gap}px">${months}</div>
+    <div class="hm-grid" data-cols="${cols}" style="grid-auto-columns:${size}px;grid-template-rows:repeat(7,${size}px);gap:${gap}px">${grid}</div>
+  </div>
+    <div class="hm-legend">少<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>多</div>
+    <div class="hm-tip"><span>近 ${weeks} 周 <b>${active}</b> 天在练</span><span>合计 <b>${total}</b> 题</span><span>单日最高 <b>${best}</b> 题</span></div>`;
+}
+
+function statsHTML(){
+  const st=totalStat();
+  const acc=st.n?Math.round(st.ok/st.n*100):0;
+  const sc=streak();
+  const chRows=[1,2,3,4,5,6,7,8].map(c=>{
+    const d=S.ch[c]||{n:0,ok:0};
+    const p=d.n?Math.round(d.ok/d.n*100):0;
+    return `<div class="chrow"><div class="nm">${c}. ${CH[c].name.split(' · ')[0]}</div>
+      <div class="track"><i style="width:${p}%"></i></div>
+      <div class="pc">${d.n? p+'%':'—'}</div></div>`;
+  }).join('');
+  let days=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const k=todayStr(d);
+    days.push({k, n:(S.days[k]||{}).n||0, label:(d.getMonth()+1)+'/'+d.getDate()});
+  }
+  const max=Math.max(1,...days.map(x=>x.n));
+  const week=days.map(x=>`<div class="dcol"><i style="height:${Math.max(3,Math.round(x.n/max*100))}%;opacity:${x.n?1:.25}"></i><em>${x.label}</em></div>`).join('');
+  return `<div class="wrap">
+    <div class="row" style="margin-top:24px">
+      <div class="mini"><b>${st.n}</b><span>累计答题</span></div>
+      <div class="mini"><b>${acc}%</b><span>总正确率</span></div>
+      <div class="mini"><b>${sc}</b><span>连续天数</span></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">刷题热力图 <small>颜色越亮当天题越多</small></div>
+      <div class="chips" style="margin-bottom:16px">
+        <button class="chip ${ui.hmWeeks===13?'on':''}" data-act="hm" data-w="13">近 3 个月</button>
+        <button class="chip ${ui.hmWeeks===26?'on':''}" data-act="hm" data-w="26">近半年</button>
+        <button class="chip ${ui.hmWeeks===52?'on':''}" data-act="hm" data-w="52">近一年</button>
+      </div>
+      ${heatmapHTML(ui.hmWeeks)}
+    </div>
+    <div class="panel">
+      <div class="ptitle">各章正确率 <small>低于 70% 的章要回去看讲义</small></div>
+      ${chRows}
+    </div>
+    <div class="panel">
+      <div class="ptitle">最近 7 天 <small>每天做了多少题</small></div>
+      <div class="week">${week}</div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">数据管理</div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.9;margin-bottom:12px">
+        <b>记录存在这台设备的浏览器里</b>（localStorage），换个手机／换浏览器打开就是空的，不是丢了。想在手机和电脑之间搬，用下面的备份码：电脑上生成一串码 → 存到微信备忘录 → 手机上粘回来点恢复。
+      </div>
+      <textarea id="bak" placeholder="备份码粘在这里（一长串字母数字），点下面「用备份码恢复」" style="width:100%;min-height:76px;background:#0C1424;color:#D8DEE9;border:1px solid #22304A;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;resize:vertical"></textarea>
+      <div class="chips" style="margin-top:10px">
+        <button class="chip" data-act="bak-exp">生成备份码（复制走）</button>
+        <button class="chip" data-act="bak-imp">用备份码恢复</button>
+        <button class="chip" data-act="reset">清空全部记录</button>
+      </div>
+      <div style="font-size:12px;color:#6F7C95;margin-top:10px;line-height:1.7">清空后错题本、打卡与统计都会归零，不可恢复。恢复会把当前记录整份替换成备份里那份，先确认哪份更新。</div>
+    </div>
+  </div>`;
+}
+
+function fitHeat(){
+  const grids=document.querySelectorAll('.hm-grid[data-cols]');
+  for(let g of grids){
+    const cols=parseInt(g.dataset.cols,10)||0;
+    if(!cols) continue;
+    const box=g.parentElement;
+    const w=box? box.clientWidth : 0;
+    if(!w) continue;
+    const gap=4;
+    const size=Math.max(4, Math.min(30, Math.floor((w-(cols-1)*gap)/cols)));
+    g.style.gridAutoColumns=size+'px';
+    g.style.gridTemplateRows='repeat(7,'+size+'px)';
+    const m=box.querySelector('.hm-months');
+    if(m){ m.style.gridAutoColumns=size+'px'; m.style.columnGap=gap+'px'; }
+  }
+}
+function render(){
+  const app=document.getElementById('app');
+  let body='';
+  if(QG) body = QG.finished? resultHTML() : quizHTML();
+  else if(ui.tab==='home') body = homeHTML();
+  else if(ui.tab==='papers') body = papersHTML();
+  else if(ui.tab==='mats') body = matsHTML();
+  else if(ui.tab==='formula') body = formulasHTML();
+  else if(ui.tab==='wrong') body = wrongHTML();
+  else body = statsHTML();
+  app.innerHTML = headerHTML() + (QG?'':tabsHTML()) + body;
+  math(app);
+  fitHeat();
+}
+
+function startQuiz(ids){
+  if(!ids.length) return;
+  QG={list:ids.map(id=>QMAP[id]).filter(Boolean), i:0, picked:[], done:false, right:0, wrongList:[], finished:false, lastOk:false, reveal:false, hint:false};
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function pickRandom(){
+  let pool=BANK.filter(q=>ui.chs.includes(q.ch) && ui.types.indexOf(q.t)>=0);
+  if(ui.basicOnly) pool=pool.filter(q=>q.b===1);
+  pool=pool.slice();
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  const n=Math.min(ui.n,pool.length);
+  startQuiz(pool.slice(0,n).map(q=>q.id));
+}
+function record(q, ok){
+  const d=todayStr();
+  S.days[d]=S.days[d]||{n:0,ok:0};
+  S.days[d].n++; if(ok) S.days[d].ok++;
+  S.ch[q.ch]=S.ch[q.ch]||{n:0,ok:0};
+  S.ch[q.ch].n++; if(ok) S.ch[q.ch].ok++;
+  const r=S.rec[q.id]||{w:0,s:0,lv:0,next:null,last:null};
+  if(ok){
+    r.s++; r.lv=(r.lv||0)+1;
+    r.next=shiftDay(IV[Math.min(r.lv,IV.length-1)]);
+  }else{
+    r.w++; r.lv=0; r.next=shiftDay(1);
+    if(QG.wrongList.indexOf(q.id)<0) QG.wrongList.push(q.id);
+  }
+  r.last=d;
+  S.rec[q.id]=r;
+  save();
+}
+function submit(){
+  const q=QG.list[QG.i];
+  let ok=false;
+  if(q.t==='multi'){
+    ok = q.a.slice().sort().join(',') === QG.picked.slice().sort().join(',');
+  }else{
+    ok = (QG.picked.length===1 && QG.picked[0]===q.a);
+  }
+  QG.lastOk=ok; QG.done=true;
+  if(ok) QG.right++;
+  record(q, ok);
+  render();
+}
+function nextQ(){
+  if(QG.i>=QG.list.length-1){ QG.finished=true; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  QG.i++; QG.picked=[]; QG.done=false; QG.lastOk=false; QG.reveal=false;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('click',function(e){
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const act=el.dataset.act;
+  if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='ch'){
+    const c=+el.dataset.c;
+    if(ui.chs.indexOf(c)>=0){ if(ui.chs.length===1) return; ui.chs=ui.chs.filter(x=>x!==c); }
+    else ui.chs.push(c);
+    render(); return;
+  }
+  if(act==='n'){ ui.n=+el.dataset.n; render(); return; }
+  if(act==='basic'){ ui.basicOnly=!ui.basicOnly; render(); return; }
+  if(act==='onlysel'){ ui.types=['single','multi']; ui.basicOnly=false; render(); return; }
+  if(act==='onlytf'){ ui.types=['tf']; ui.basicOnly=false; render(); return; }
+  if(act==='tp'){
+    const t=el.dataset.t;
+    if(ui.types.indexOf(t)>=0){ if(ui.types.length===1) return; ui.types=ui.types.filter(x=>x!==t); }
+    else ui.types.push(t);
+    render(); return;
+  }
+  if(act==='reveal'){ QG.reveal=true; render(); return; }
+  if(act==='hint'){ QG.hint=true; render(); return; }
+  if(act==='self'){
+    const ok=el.dataset.ok==='1';
+    const q=QG.list[QG.i];
+    QG.lastOk=ok; QG.done=true;
+    if(ok) QG.right++;
+    record(q, ok);
+    render(); return;
+  }
+  if(act==='start'){ ui.tab='home'; pickRandom(); return; }
+  if(act==='due'||act==='dueAll'){
+    let ids=dueIds();
+    if(!ids.length) ids=wrongIds();
+    if(!ids.length) return;
+    startQuiz(ids); return;
+  }
+  if(act==='drill'){ startQuiz([el.dataset.id]); return; }
+  if(act==='opt'){
+    if(QG.done) return;
+    const q=QG.list[QG.i], i=+el.dataset.i;
+    if(q.t==='multi'){
+      QG.picked = QG.picked.indexOf(i)>=0 ? QG.picked.filter(x=>x!==i) : QG.picked.concat([i]);
+      render(); return;
+    }else{
+      QG.picked=[i];
+      submit();
+      return;
+    }
+  }
+  if(act==='submit'){ if(QG.picked.length) submit(); return; }
+  if(act==='next'){ nextQ(); return; }
+  if(act==='quit'){ QG=null; render(); return; }
+  if(act==='again'){ QG=null; ui.tab='home'; render(); return; }
+  if(act==='home'){ QG=null; ui.tab='home'; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='hm'){ ui.hmWeeks=+el.dataset.w; render(); return; }
+  if(act==='bak-exp'){
+    try{
+      const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+      const ta=document.getElementById('bak'); if(ta){ ta.value=code; ta.select&&ta.select(); }
+      try{ navigator.clipboard&&navigator.clipboard.writeText(code); }catch(e){}
+      alert('备份码已生成（'+code.length+' 字符），已尝试复制。请长按输入框全选复制，存到备忘录／微信收藏，别丢。');
+    }catch(e){ alert('生成失败：'+e.message); }
+    return;
+  }
+  if(act==='bak-imp'){
+    const ta=document.getElementById('bak');
+    const code=((ta&&ta.value)||'').trim();
+    if(!code){ alert('先把备份码粘到框里'); return; }
+    try{
+      const o=JSON.parse(decodeURIComponent(escape(atob(code))));
+      if(!o||typeof o!=='object'||!o.rec){ alert('这不是本站的备份码'); return; }
+      const n=Object.keys(o.rec).length;
+      if(!confirm('备份里有 '+n+' 条题目记录，恢复后当前记录会被整份替换，继续？')) return;
+      S={rec:o.rec||{},days:o.days||{},ch:o.ch||{}}; save(); render();
+      alert('已恢复 '+n+' 条记录');
+    }catch(e){ alert('解析失败，检查是否漏字符或混入空格'); }
+    return;
+  }
+  if(act==='reset'){
+    if(confirm('清空全部记录？错题本、打卡、统计都会归零，不可恢复。')){
+      S=blank(); save(); render();
+    }
+    return;
+  }
+});
+
+render();
+window.addEventListener('load',function(){ math(document.getElementById('app')); fitHeat(); });
+let _rz;
+window.addEventListener('resize',function(){ clearTimeout(_rz); _rz=setTimeout(fitHeat,120); });
+</script>
+</body>
+</html>
