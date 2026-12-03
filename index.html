@@ -13,10 +13,12 @@
   --bg:#070D1C; --ink:#E9EEF9; --ink2:#A8B4CC; --ink3:#6F7C95;
   --gold:#C9A24A; --gold2:#E3C57E; --blue:#6C8CFF;
   --green:#4ADE80; --red:#F87171; --line:rgba(255,255,255,.09);
+  --pgz:1;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
+  zoom:var(--pgz,1);
   background-color:#070D1C;
   background-image:
     radial-gradient(900px 520px at 12% -10%,rgba(108,140,255,.20),transparent 62%),
@@ -1665,6 +1667,12 @@ function statsHTML(){
   </div>`;
 }
 
+function fitZoom(){
+  var w=window.innerWidth||document.documentElement.clientWidth||960;
+  var z=w/1040;
+  z=Math.max(1, Math.min(1.55, z));
+  document.documentElement.style.setProperty('--pgz', z.toFixed(3));
+}
 function fitHeat(){
   const grids=document.querySelectorAll('.hm-grid[data-cols]');
   for(let g of grids){
@@ -1852,9 +1860,9 @@ document.addEventListener('click',function(e){
 });
 
 render();
-window.addEventListener('load',function(){ math(document.getElementById('app')); fitHeat(); });
+window.addEventListener('load',function(){ math(document.getElementById('app')); fitHeat(); fitZoom(); });
 let _rz;
-window.addEventListener('resize',function(){ clearTimeout(_rz); _rz=setTimeout(fitHeat,120); });
+window.addEventListener('resize',function(){ clearTimeout(_rz); _rz=setTimeout(function(){ fitHeat(); fitZoom(); },120); });
 </script>
 </body>
 </html>
