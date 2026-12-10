@@ -1349,13 +1349,26 @@ $$H'(t)=\begin{pmatrix}0&Ae^{-i\omega t}\\A^{*}e^{i\omega t}&0\end{pmatrix}$$`,
   R`<b>能量守恒</b>：$\cos\omega t=\frac12\left(e^{i\omega t}+e^{-i\omega t}\right)$ 只提供 $\pm\hbar\omega$ 两个能量量子。$\Delta n=+1$ 需 $\hbar\omega=\hbar\omega_0$（吸收），$\Delta n=-1$ 需 $\hbar\omega=-\hbar\omega_0$（受激辐射）。故最终定则为 $$\Delta n=\pm1,\qquad \omega=\pm\omega_0$$偏离共振频率时跃迁概率按 $\left[(\omega\mp\omega_0)\right]^{-2}$ 迅速衰减。`,
   R`<b>矩阵元大小与爱因斯坦系数</b>：$\left|\langle n+1|x|n\rangle\right|^{2}=(n+1)\dfrac{\hbar}{2m\omega_0}$，$\left|\langle n-1|x|n\rangle\right|^{2}=n\dfrac{\hbar}{2m\omega_0}$。二者之比 $(n+1):n$ 正是吸收与受激辐射 $B$ 系数之比；配合 $A/B=\dfrac{\hbar\omega_0^{3}}{\pi^{2}c^{3}}$ 可推出普朗克公式——这是"选择定则"最直接的用处。`
  ],
- key:R`$$\Delta n=\pm1\ (\omega=\pm\omega_0)\ \text{允许};\qquad \Delta n=0,\pm2,\pm3,\dots\ \text{禁戒};\qquad \left|\langle n+1|x|n\rangle\right|^{2}=(n+1)\frac{\hbar}{2m\omega_0},\quad \left|\langle n-1|x|n\rangle\right|^{2}=n\frac{\hbar}{2m\omega_0}$$`}
+ key:R`$$\begin{aligned}&\Delta n=\pm1\ (\omega=\pm\omega_0)\ \text{允许},\qquad \Delta n=0,\pm2,\pm3,\dots\ \text{禁戒};\\[6pt]&\left|\langle n+1|x|n\rangle\right|^{2}=(n+1)\frac{\hbar}{2m\omega_0},\qquad \left|\langle n-1|x|n\rangle\right|^{2}=n\frac{\hbar}{2m\omega_0}\end{aligned}$$`}
+,
+{id:'r4',no:'Q4',tag:'概念题 · 三种辐射过程',name:'为什么没有"自发吸收"？',score:'25 分',opt:false,
+ stem:R`求我们已经遇到了受激辐射、（受激）吸收和自发辐射。请回答：为何没有自发吸收的情况？`,
+ steps:[
+  R`<b>先把三者的"依赖谁"写清楚</b>：受激辐射速率 $\propto B_{21}\rho(\nu)$，受激吸收速率 $\propto B_{12}\rho(\nu)$，二者都<b>正比于辐射场能量密度</b>；自发辐射速率 $A_{21}$ 与 $\rho(\nu)$ <b>无关</b>。所以"自发"的定义就是"不需要外场、不需要入射光子"。`,
+  R`<b>直接原因：吸收必须有光子可吸收</b>。吸收是原子"吃掉"一个能量为 $\hbar\omega$ 的光子，真空态光子数 $n=0$；而吸收速率正比于 $n$，取 $n=0$ 即为零。没有东西可吃，自然谈不上吸收。`,
+  R`<b>算符层面（最干净的一句话）</b>：吸收过程对应光场的<b>湮灭算符</b> $a$，而 $a|0\rangle=0$——把真空态再湮灭一次，结果恒为零，跃迁矩阵元严格为零；自发辐射对应<b>产生算符</b> $a^{\dagger}$，$a^{\dagger}|0\rangle=|1\rangle\ne0$，所以往真空里"发射"是允许的。写成速率就是 $$w_{\text{吸收}}\propto n,\qquad w_{\text{发射}}\propto (n+1)$$$n=0$ 时前者归零、后者仍为 1（这就是自发辐射的 $A$ 系数）。`,
+  R`<b>能量与热力学论证（第三条，答这题最能得分）</b>：自发吸收意味着基态原子在<b>完全无场</b>时自行吸能升到高能级，能量凭空产生，违反能量守恒；同时原子会不断自发向上爬，系统能量可无限升高，等价于<b>第二类永动机</b>，违反热力学第二定律。反过来，自发辐射是原子把自身内能交给场，能量从高到低释放，符合自发过程"自发趋向低能态"的定义。`,
+  R`<b>为什么"真空涨落"能诱发辐射却不能诱发吸收</b>：真空态零点能不为零，电磁场在真空仍有涨落，它只能诱导原子<b>向下</b>跃迁（把能量交出去），因为场的基态已经是能量最低态，不能再被"取走"一份 $\hbar\omega$ 交给原子。一旦真被取走，场就跌到零点以下，这在量子力学里没有对应的态。`,
+  R`<b>补一句边界情况（显得想全了）</b>：若外界有热辐射场（如黑体辐射，$n\ne0$），吸收当然存在，但那已经是<b>受激吸收</b>；当 $\rho(\nu)\to0$ 时受激吸收平滑地趋于零，不会"剩下"一个常数项——这与自发辐射有常数项 $A_{21}$ 形成对照，正是"没有自发吸收"的数学表现。`
+ ],
+ key:R`$$\text{吸收}\propto n\ (\text{真空 }n=0\Rightarrow 0),\qquad \text{发射}\propto (n+1)\ (\text{真空仍有 }1)\qquad\Longrightarrow\qquad \text{只存在自发辐射，不存在自发吸收}$$`}
+
 ];
 
 const HWSETS=[
- {key:'radi',label:'本次 · 辐射与含时微扰',kicker:'Homework · 简答题 3 题（原卷 4 题）· 100 分',h1:'辐射与<em>含时微扰</em>',
-  sub:'自发辐射的 A 系数、周期扰动的跃迁概率、偶极跃迁的选择定则。答案按考试标准分步给分，公式可直接抄。',
-  meta:[['3','已解简答题'],['100','原卷总分'],['75','已解分值']],items:HWSR,note:'本次截图只到第 3 题，第 4 题被截断了——补发一张我就把第 4 题接在这页后面。'},
+ {key:'radi',label:'本次 · 辐射与含时微扰',kicker:'Homework · 简答题 4 题 · 100 分',h1:'辐射与<em>含时微扰</em>',
+  sub:'四题全解：自发辐射的 A 系数与谱线强度、周期扰动的跃迁概率、偶极跃迁的选择定则，以及「为什么没有自发吸收」的概念辨析。答案按考试标准分步给分，公式可直接抄。',
+  meta:[['4','简答题'],['100','总分'],['≈90','建议分钟']],items:HWSR,note:''},
  {key:'hw8',label:'第 8 次 · 定态微扰',kicker:'Homework 08 · 简答题 4 题 · 100 分',h1:'第 8 次<em>作业</em>',
   sub:'原题照抄，答案按考试标准分步给分：二阶微扰、三重简并、基态能量的二阶修正、δ 势微扰。',
   meta:[['4','简答题'],['100','总分'],['≈90','建议分钟']],items:HWS8,note:''}
