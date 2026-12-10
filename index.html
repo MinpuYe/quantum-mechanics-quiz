@@ -1320,10 +1320,10 @@ const HWSR=[
   R`<b>径向积分</b>：$$\int_0^{\infty}r^{4}e^{-3r/2a_0}dr=4!\left(\frac{2a_0}{3}\right)^{5}=\frac{256}{81}a_0^{5}$$`,
   R`<b>偶极矩阵元</b>：把波函数与 $r\cos\theta$ 代进去，前面系数合并得 $\left\langle 100|z|210\right\rangle=\dfrac{128\sqrt2}{243}a_0\approx0.745a_0$，故 $$|d_{21}|=e\left\langle 100|z|210\right\rangle=e\cdot\frac{128\sqrt2}{243}a_0$$`,
   R`<b>爱因斯坦 A 系数</b>（SI）：$$A_{21}=\frac{\omega_{21}^{3}\,|d_{21}|^{2}}{3\pi\varepsilon_0\hbar c^{3}}$$其中跃迁频率由 $\hbar\omega_{21}=13.6\left(1-\frac14\right)\text{eV}=10.2\,\text{eV}$ 给出，$\omega_{21}=1.55\times10^{16}\,\text{s}^{-1}$。`,
-  R`<b>代入数值</b>：$|d_{21}|=6.32\times10^{-30}\,\text{C·m}$，得 $$A_{21}=6.25\times10^{8}\,\text{s}^{-1},\qquad \tau=\frac{1}{A_{21}}\approx1.6\ \text{ns}$$（这就是莱曼 α 线的 1.6 ns 寿命，Lyman-α 实验值 $1.6\,\text{ns}$，结果自洽。）`,
+  R`<b>代入数值</b>：$|d_{21}|=6.32\times10^{-30}\,\mathrm{C}\cdot\mathrm{m}$，得 $$A_{21}=6.25\times10^{8}\,\text{s}^{-1},\qquad \tau=\frac{1}{A_{21}}\approx1.6\ \text{ns}$$（这就是莱曼 α 线的 1.6 ns 寿命，Lyman-α 实验值 $1.6\,\text{ns}$，结果自洽。）`,
   R`<b>谱线强度</b>：单原子每秒辐射能量 $$I=A_{21}\hbar\omega_{21}=6.25\times10^{8}\times1.63\times10^{-18}\approx1.0\times10^{-9}\ \text{W}$$若 $N$ 个原子，则总强度 $I=N\hbar\omega_{21}A_{21}$；折算成振子强度 $f_{12}=\dfrac{2m_e\omega_{21}|d_{21}|^{2}}{3\hbar e^{2}}=0.139$（每个 $m$ 子能级），三条 $m$ 简并合计 $0.416$，与 $f_{1s\to2p}=0.4162$ 一致。`
  ],
- key:R`$$A_{21}=\frac{\omega_{21}^{3}}{3\pi\varepsilon_0\hbar c^{3}}\left(\frac{128\sqrt2}{243}ea_0\right)^{2}\approx6.25\times10^{8}\ \text{s}^{-1},\qquad \tau\approx1.6\ \text{ns},\qquad I=\hbar\omega_{21}A_{21}\approx1.0\times10^{-9}\ \text{W}$$`},
+ key:R`$$\begin{aligned}A_{21}&=\frac{\omega_{21}^{3}}{3\pi\varepsilon_0\hbar c^{3}}\left(\frac{128\sqrt2}{243}ea_0\right)^{2}\approx6.25\times10^{8}\ \mathrm{s}^{-1},\qquad \tau\approx1.6\ \mathrm{ns}\\I&=\hbar\omega_{21}A_{21}\approx1.0\times10^{-9}\ \mathrm{W}\end{aligned}$$`},
 
 {id:'r2',no:'Q2',tag:'含时微扰 · 周期扰动',name:'两能级周期驱动：跃迁概率',score:'25 分',opt:false,
  stem:R`某两能级系统未受扰动时能量为 $E_1$ 和 $E_2$，对应的本征态 $\phi_1$ 和 $\phi_2$。当受下列周期性扰动 $H'(t)$ 时，求该系统初始时刻处于 $\phi_1$，经过时间 $t$ 后跃迁到 $\phi_2$ 的概率（一级近似下）。在能量表象中
@@ -1361,7 +1361,7 @@ $$H'(t)=\begin{pmatrix}0&Ae^{-i\omega t}\\A^{*}e^{i\omega t}&0\end{pmatrix}$$`,
   R`<b>为什么"真空涨落"能诱发辐射却不能诱发吸收</b>：真空态零点能不为零，电磁场在真空仍有涨落，它只能诱导原子<b>向下</b>跃迁（把能量交出去），因为场的基态已经是能量最低态，不能再被"取走"一份 $\hbar\omega$ 交给原子。一旦真被取走，场就跌到零点以下，这在量子力学里没有对应的态。`,
   R`<b>补一句边界情况（显得想全了）</b>：若外界有热辐射场（如黑体辐射，$n\ne0$），吸收当然存在，但那已经是<b>受激吸收</b>；当 $\rho(\nu)\to0$ 时受激吸收平滑地趋于零，不会"剩下"一个常数项——这与自发辐射有常数项 $A_{21}$ 形成对照，正是"没有自发吸收"的数学表现。`
  ],
- key:R`$$\text{吸收}\propto n\ (\text{真空 }n=0\Rightarrow 0),\qquad \text{发射}\propto (n+1)\ (\text{真空仍有 }1)\qquad\Longrightarrow\qquad \text{只存在自发辐射，不存在自发吸收}$$`}
+ key:R`$$\begin{aligned}&w_{\text{吸收}}\propto n\ (\text{真空 }n=0\Rightarrow 0),\qquad w_{\text{发射}}\propto(n+1)\ (\text{真空仍有 }1)\\[6pt]&\Longrightarrow\quad \text{只存在自发辐射，不存在自发吸收}\end{aligned}$$`}
 
 ];
 
