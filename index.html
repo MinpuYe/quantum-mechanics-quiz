@@ -195,6 +195,7 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 
 .hw-tag{font-size:11px;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}
 .hw-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16.5px;margin-top:3px;line-height:1.5}
 .hw-sc{font-size:11.5px;color:var(--ink3);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:4px 11px;white-space:nowrap;flex:none}
+.hw-note{margin-top:14px;padding:11px 14px;border-radius:12px;border:1px dashed rgba(201,162,74,.45);background:rgba(201,162,74,.06);color:var(--gold2);font-size:12.8px;line-height:1.7}
 .hw-stem{margin-top:15px;padding:14px 16px 12px;border-radius:14px;background:rgba(108,140,255,.06);border-left:2px solid rgba(108,140,255,.55);font-size:14.5px;color:#DCE4F5;line-height:1.85}
 .hw-lab{font-size:10.5px;letter-spacing:2.2px;color:var(--ink3);margin-bottom:7px;text-transform:uppercase}
 .hw-lab.g{color:var(--gold2)}
@@ -1254,7 +1255,7 @@ function matsHTML(){
 }
 
 /* ===== 作业页数据 ===== */
-const HWS=[
+const HWS8=[
 {id:'hw1',no:'Q1',tag:'非简并微扰 · 二阶',name:'两支能级：能量到二阶，态到一阶',score:'25 分',opt:false,
  stem:R`某体系的哈密顿量如下：
 $$H=H^{(0)}+H',\qquad H^{(0)}=\begin{pmatrix}E_{01}&0\\0&E_{02}\end{pmatrix},\qquad H'=\begin{pmatrix}b&a\\a^{*}&b\end{pmatrix}$$
@@ -1304,15 +1305,74 @@ $$H=\frac{\Lambda}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}+\varep
   R`<b>零级解</b>：$\psi_n^{(0)}(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a}$，$E_n^{(0)}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}$；一维束缚态无简并。`,
   R`<b>（a）一级修正</b>：$$\Delta E_n^{(1)}=\langle n|H'|n\rangle=\alpha\left|\psi_n^{(0)}\left(\frac a2\right)\right|^{2}=\frac{2\alpha}{a}\sin^{2}\frac{n\pi}{2}$$`,
   R`<b>（a）结论</b>：偶数 $n$ 为零，奇数 $n$ 为 $\frac{2\alpha}{a}$。理由三条任写其一即可：① $\sin\frac{n\pi}{2}=0$，波函数在阱中心 $x=\frac a2$ 处为节点，几率密度为零；② 以中心为对称点 $\psi_n^{(0)}$（偶 $n$）为奇函数而 $\delta$ 势为偶函数，积分为零；③ 物理上偶 $n$ 态在中心从不出现，扰动对它无效。`,
-  R`<b>（b）通式</b>：$$\psi_1^{(1)}=\sum_{k\ne1}\frac{\langle k|H'|1\rangle}{E_1^{(0)}-E_k^{(0)}}\,\psi_k^{(0)}$$其中 $$\langle k|H'|1\rangle=\frac{2\alpha}{a}\sin\frac{k\pi}{2},\qquad E_1^{(0)}-E_k^{(0)}=\frac{\pi^{2}\hbar^{2}}{2ma^{2}}\left(1-k^{2}\right)$$<b>只有奇 $k$ 非零</b>（偶 $k$ 的 $\sin\frac{k\pi}{2}=0$），故 $$ \psi_1^{(1)}=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\sum_{k\ \text{奇},\,k\ge3}\frac{4k\sin\left(k\pi/2\right)}{1-k^{2}}\,\psi_k^{(0)}$$`,
+  R`<b>（b）通式</b>：$$\psi_1^{(1)}=\sum_{k\ne1}\frac{\langle k|H'|1\rangle}{E_1^{(0)}-E_k^{(0)}}\,\psi_k^{(0)}$$其中 $$\langle k|H'|1\rangle=\frac{2\alpha}{a}\sin\frac{k\pi}{2},\qquad E_1^{(0)}-E_k^{(0)}=\frac{\pi^{2}\hbar^{2}}{2ma^{2}}\left(1-k^{2}\right)$$<b>只有奇 $k$ 非零</b>（偶 $k$ 的 $\sin\frac{k\pi}{2}=0$），故 $$\psi_1^{(1)}=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\sum_{k\ \text{奇},\,k\ge3}\frac{4k\sin\left(k\pi/2\right)}{1-k^{2}}\,\psi_k^{(0)}$$`,
   R`<b>（b）代入 $k=3,5,7$</b>：$\sin\frac{3\pi}{2}=-1,\ \sin\frac{5\pi}{2}=1,\ \sin\frac{7\pi}{2}=-1$，得前三个非零项，见结论框；系数按 $-\frac{4}{k}$ 递减，修正以低激发态为主，级数收敛良好。`
  ],
  key:R`$$\psi_1^{(1)}=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\left[\frac32\,\psi_3^{(0)}-\frac56\,\psi_5^{(0)}+\frac{7}{12}\,\psi_7^{(0)}\right]=\frac{\alpha ma}{\pi^{2}\hbar^{2}}\sqrt{\frac2a}\left[\frac32\sin\frac{3\pi x}{a}-\frac56\sin\frac{5\pi x}{a}+\frac{7}{12}\sin\frac{7\pi x}{a}\right]$$`}
 ];
 
+const HWSR=[
+{id:'r1',no:'Q1',tag:'自发辐射 · 爱因斯坦 A 系数',name:'氢原子 2p → 1s：A 系数与谱线强度',score:'25 分',opt:false,
+ stem:R`单个氢原子处于第一激发态 $\psi_{210}$，求其到基态 $\psi_{100}$ 的自发辐射概率（爱因斯坦 $A$ 系数的详细表达式以及相应的光谱线强度）。`,
+ steps:[
+  R`<b>初末态波函数</b>：$$\psi_{100}=\frac{1}{\sqrt{\pi a_0^{3}}}\,e^{-r/a_0},\qquad \psi_{210}=\frac{1}{4\sqrt{2\pi}}\,a_0^{-3/2}\,\frac{r}{a_0}\,e^{-r/2a_0}\cos\theta$$末态 $m=0$，偶极矩只有 $z$ 分量不为零，故取 $z=r\cos\theta$ 即可。`,
+  R`<b>角度积分</b>：$$\int\cos^{2}\theta\,\sin\theta\,d\theta\,d\varphi=2\pi\cdot\frac23=\frac{4\pi}{3}$$`,
+  R`<b>径向积分</b>：$$\int_0^{\infty}r^{4}e^{-3r/2a_0}dr=4!\left(\frac{2a_0}{3}\right)^{5}=\frac{256}{81}a_0^{5}$$`,
+  R`<b>偶极矩阵元</b>：把波函数与 $r\cos\theta$ 代进去，前面系数合并得 $\left\langle 100|z|210\right\rangle=\dfrac{128\sqrt2}{243}a_0\approx0.745a_0$，故 $$|d_{21}|=e\left\langle 100|z|210\right\rangle=e\cdot\frac{128\sqrt2}{243}a_0$$`,
+  R`<b>爱因斯坦 A 系数</b>（SI）：$$A_{21}=\frac{\omega_{21}^{3}\,|d_{21}|^{2}}{3\pi\varepsilon_0\hbar c^{3}}$$其中跃迁频率由 $\hbar\omega_{21}=13.6\left(1-\frac14\right)\text{eV}=10.2\,\text{eV}$ 给出，$\omega_{21}=1.55\times10^{16}\,\text{s}^{-1}$。`,
+  R`<b>代入数值</b>：$|d_{21}|=6.32\times10^{-30}\,\text{C·m}$，得 $$A_{21}=6.25\times10^{8}\,\text{s}^{-1},\qquad \tau=\frac{1}{A_{21}}\approx1.6\ \text{ns}$$（这就是莱曼 α 线的 1.6 ns 寿命，Lyman-α 实验值 $1.6\,\text{ns}$，结果自洽。）`,
+  R`<b>谱线强度</b>：单原子每秒辐射能量 $$I=A_{21}\hbar\omega_{21}=6.25\times10^{8}\times1.63\times10^{-18}\approx1.0\times10^{-9}\ \text{W}$$若 $N$ 个原子，则总强度 $I=N\hbar\omega_{21}A_{21}$；折算成振子强度 $f_{12}=\dfrac{2m_e\omega_{21}|d_{21}|^{2}}{3\hbar e^{2}}=0.139$（每个 $m$ 子能级），三条 $m$ 简并合计 $0.416$，与 $f_{1s\to2p}=0.4162$ 一致。`
+ ],
+ key:R`$$A_{21}=\frac{\omega_{21}^{3}}{3\pi\varepsilon_0\hbar c^{3}}\left(\frac{128\sqrt2}{243}ea_0\right)^{2}\approx6.25\times10^{8}\ \text{s}^{-1},\qquad \tau\approx1.6\ \text{ns},\qquad I=\hbar\omega_{21}A_{21}\approx1.0\times10^{-9}\ \text{W}$$`},
+
+{id:'r2',no:'Q2',tag:'含时微扰 · 周期扰动',name:'两能级周期驱动：跃迁概率',score:'25 分',opt:false,
+ stem:R`某两能级系统未受扰动时能量为 $E_1$ 和 $E_2$，对应的本征态 $\phi_1$ 和 $\phi_2$。当受下列周期性扰动 $H'(t)$ 时，求该系统初始时刻处于 $\phi_1$，经过时间 $t$ 后跃迁到 $\phi_2$ 的概率（一级近似下）。在能量表象中
+$$H'(t)=\begin{pmatrix}0&Ae^{-i\omega t}\\A^{*}e^{i\omega t}&0\end{pmatrix}$$`,
+ steps:[
+  R`<b>一级含时微扰公式</b>：记 $\omega_{21}=\dfrac{E_2-E_1}{\hbar}$，初态 $c_1=1$，则 $$c_2^{(1)}(t)=\frac{1}{i\hbar}\int_0^{t}H'_{21}(t')\,e^{i\omega_{21}t'}dt'$$`,
+  R`<b>代入矩阵元</b>：$H'_{21}=A^{*}e^{i\omega t'}$，$$c_2^{(1)}=\frac{A^{*}}{i\hbar}\int_0^{t}e^{i(\omega_{21}+\omega)t'}dt'=\frac{A^{*}}{i\hbar}\cdot\frac{e^{i(\omega_{21}+\omega)t}-1}{i(\omega_{21}+\omega)}$$`,
+  R`<b>取模方</b>：用 $\left|e^{i\theta}-1\right|=2\left|\sin\frac{\theta}{2}\right|$，得 $$P_{1\to2}(t)=\left|c_2^{(1)}\right|^{2}=\frac{4|A|^{2}}{\hbar^{2}}\cdot\frac{\sin^{2}\left[\dfrac{(\omega_{21}+\omega)t}{2}\right]}{(\omega_{21}+\omega)^{2}}$$`,
+  R`<b>短时极限</b>：当 $t\ll\dfrac{1}{|\omega_{21}+\omega|}$ 时 $\sin x\approx x$，得 $$P\approx\frac{|A|^{2}t^{2}}{\hbar^{2}}$$与 $t^{2}$ 成正比，此时还不算"共振"，也不能定义跃迁速率。`,
+  R`<b>长时极限（黄金规则）</b>：共振附近 $\sin^{2}$ 的包络趋于 $\pi t\,\delta(\cdot)$，跃迁速率为 $$w=\frac{2\pi}{\hbar}|A|^{2}\,\delta\!\left(E_2-E_1+\hbar\omega\right)$$即单位时间跃迁概率恒定，这才有了爱因斯坦系数的定义。`,
+  R`<b>约定说明（务必写一句）</b>：本题矩阵给的是 $H'_{21}=A^{*}e^{+i\omega t}$；若按多数教材写成 $H'_{21}=A^{*}e^{-i\omega t}$，只需把上式中的 $\omega$ 换成 $-\omega$：$$P=\frac{4|A|^{2}}{\hbar^{2}}\cdot\frac{\sin^{2}\left[\dfrac{(\omega_{21}-\omega)t}{2}\right]}{(\omega_{21}-\omega)^{2}}$$共振条件统一为 $\hbar\omega=|E_2-E_1|$：$\hbar\omega=E_2-E_1$ 是吸收，$\hbar\omega=E_1-E_2$ 是受激发射。`
+ ],
+ key:R`$$\begin{aligned}P_{1\to2}(t)&=\frac{4|A|^{2}}{\hbar^{2}}\cdot\frac{\sin^{2}\left[\frac{(\omega_{21}+\omega)t}{2}\right]}{(\omega_{21}+\omega)^{2}},\qquad \omega_{21}=\frac{E_2-E_1}{\hbar}\\[8pt]\text{共振（}\hbar\omega=|E_2-E_1|\text{）时：}\quad & w=\frac{2\pi}{\hbar}|A|^{2}\,\delta\left(E_2-E_1+\hbar\omega\right)\end{aligned}$$`},
+
+{id:'r3',no:'Q3',tag:'偶极跃迁 · 选择定则',name:'谐振子被光场驱动：只许 Δn=±1',score:'25 分',opt:false,
+ stem:R`求线性谐振子 $H=\dfrac{p^{2}}{2m}+\dfrac{m}{2}\omega_0^{2}x^{2}$ 与光场偶极作用时的跃迁选择定则。其与光场偶极作用能为 $H'(t)=e\varepsilon_0 x\cos(\omega t)$。
+［提示：可利用占据数表象］`,
+ steps:[
+  R`<b>占据数表象</b>：$x=\sqrt{\dfrac{\hbar}{2m\omega_0}}\left(a+a^{\dagger}\right)$，且 $a|n\rangle=\sqrt n\,|n-1\rangle$，$a^{\dagger}|n\rangle=\sqrt{n+1}\,|n+1\rangle$。`,
+  R`<b>矩阵元只有两条非零</b>：$$\langle n-1|x|n\rangle=\sqrt{\frac{\hbar}{2m\omega_0}}\sqrt n,\qquad \left\langle n+1|x|n\right\rangle=\sqrt{\frac{\hbar}{2m\omega_0}}\sqrt{n+1}$$其余（含 $\langle n|x|n\rangle$）全为零，因为 $a,a^{\dagger}$ 各只改变一个量子数。`,
+  R`<b>选择定则</b>：$\langle n'|H'|n\rangle=e\varepsilon_0\cos(\omega t)\langle n'|x|n\rangle\ne0$ 只当 $n'=n\pm1$，即 $$\Delta n=\pm1$$而 $\Delta n=0,\pm2,\pm3,\dots$ 全部禁戒。`,
+  R`<b>宇称论证（第二解法，写上更完整）</b>：$x$ 是奇宇称算符，$\langle n'|x|n\rangle$ 只在 $n,n'$ 宇称相反时不为零；谐振子相邻能级宇称相反，故 $\Delta n$ 只能为奇数。再用下面的能量守恒把 $|\Delta n|\ge3$ 也排除掉。`,
+  R`<b>能量守恒</b>：$\cos\omega t=\frac12\left(e^{i\omega t}+e^{-i\omega t}\right)$ 只提供 $\pm\hbar\omega$ 两个能量量子。$\Delta n=+1$ 需 $\hbar\omega=\hbar\omega_0$（吸收），$\Delta n=-1$ 需 $\hbar\omega=-\hbar\omega_0$（受激辐射）。故最终定则为 $$\Delta n=\pm1,\qquad \omega=\pm\omega_0$$偏离共振频率时跃迁概率按 $\left[(\omega\mp\omega_0)\right]^{-2}$ 迅速衰减。`,
+  R`<b>矩阵元大小与爱因斯坦系数</b>：$\left|\langle n+1|x|n\rangle\right|^{2}=(n+1)\dfrac{\hbar}{2m\omega_0}$，$\left|\langle n-1|x|n\rangle\right|^{2}=n\dfrac{\hbar}{2m\omega_0}$。二者之比 $(n+1):n$ 正是吸收与受激辐射 $B$ 系数之比；配合 $A/B=\dfrac{\hbar\omega_0^{3}}{\pi^{2}c^{3}}$ 可推出普朗克公式——这是"选择定则"最直接的用处。`
+ ],
+ key:R`$$\Delta n=\pm1\ (\omega=\pm\omega_0)\ \text{允许};\qquad \Delta n=0,\pm2,\pm3,\dots\ \text{禁戒};\qquad \left|\langle n+1|x|n\rangle\right|^{2}=(n+1)\frac{\hbar}{2m\omega_0},\quad \left|\langle n-1|x|n\rangle\right|^{2}=n\frac{\hbar}{2m\omega_0}$$`}
+];
+
+const HWSETS=[
+ {key:'radi',label:'本次 · 辐射与含时微扰',kicker:'Homework · 简答题 3 题（原卷 4 题）· 100 分',h1:'辐射与<em>含时微扰</em>',
+  sub:'自发辐射的 A 系数、周期扰动的跃迁概率、偶极跃迁的选择定则。答案按考试标准分步给分，公式可直接抄。',
+  meta:[['3','已解简答题'],['100','原卷总分'],['75','已解分值']],items:HWSR,note:'本次截图只到第 3 题，第 4 题被截断了——补发一张我就把第 4 题接在这页后面。'},
+ {key:'hw8',label:'第 8 次 · 定态微扰',kicker:'Homework 08 · 简答题 4 题 · 100 分',h1:'第 8 次<em>作业</em>',
+  sub:'原题照抄，答案按考试标准分步给分：二阶微扰、三重简并、基态能量的二阶修正、δ 势微扰。',
+  meta:[['4','简答题'],['100','总分'],['≈90','建议分钟']],items:HWS8,note:''}
+];
+
+function curSet(){
+  const k=ui.hwSet||HWSETS[0].key;
+  return HWSETS.filter(function(s){return s.key===k;})[0]||HWSETS[0];
+}
+
 function hwHTML(){
+  const set=curSet();
   const open=ui.hwOpen||{};
-  const cards=HWS.map((h,i)=>{
+  const switcher=HWSETS.length>1? `<div class="hw-tools" style="margin-top:14px">`+HWSETS.map(function(s){
+    return `<button class="chip ${s.key===set.key?'on':''}" data-act="hw-set" data-k="${s.key}">${s.label}</button>`;
+  }).join('')+`</div>`:'';
+  const cards=set.items.map(function(h,i){
     const isOpen=open[h.id]!==false;
     return `<article class="hw">
       <div class="hw-head">
@@ -1325,37 +1385,27 @@ function hwHTML(){
       <div class="hw-ans ${isOpen?'open':''}">
         <div class="hw-div"></div>
         <div class="hw-lab g" style="margin-top:14px">标准答案 · 分步给分</div>
-        <ol class="hw-steps">${h.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+        <ol class="hw-steps">${h.steps.map(function(s){return '<li>'+s+'</li>';}).join('')}</ol>
         <div class="hw-key"><div class="t">结论 · 抄这一行</div>${h.key}</div>
       </div>
     </article>`;
   }).join('');
+  const meta=set.meta.map(function(m){return `<div class="mini"><b>${m[0]}</b><span>${m[1]}</span></div>`;}).join('');
   return `<div class="wrap">
     <div class="hero">
-      <div class="kicker">Homework 08 · 简答题 4 题 · 100 分</div>
-      <h1>第 8 次<em>作业</em></h1>
-      <p class="sub">原题照抄，答案按考试标准分步给分：二阶微扰、三重简并、基态能量的二阶修正、δ 势微扰。作答窗口至 12-03 23:59。</p>
+      <div class="kicker">${set.kicker}</div>
+      <h1>${set.h1}</h1>
+      <p class="sub">${set.sub}</p>
     </div>
-    <div class="row">
-      <div class="mini"><b>4</b><span>简答题</span></div>
-      <div class="mini"><b>100</b><span>总分</span></div>
-      <div class="mini"><b>≈90</b><span>建议分钟</span></div>
-    </div>
+    ${switcher}
+    <div class="row">${meta}</div>
     <div class="hw-tools">
       <button class="chip" data-act="hw-all" data-v="1">全部展开</button>
       <button class="chip" data-act="hw-all" data-v="0">全部收起</button>
       <button class="chip" data-act="hw-print">打印 / 存 PDF</button>
     </div>
+    ${set.note?`<div class="hw-note">${set.note}</div>`:''}
     ${cards}
-    <div class="panel">
-      <div class="ptitle">易错清单 <small>交作业前扫一眼</small></div>
-      <p style="font-size:14px;line-height:1.95;color:var(--ink2)">
-        1）简并态绝不能套非简并公式——分母为零，Q2 必须先写久期方程；<br>
-        2）二级修正分母是 $E_n^{(0)}-E_m^{(0)}$，基态修正必为负，符号错了整题扣分；<br>
-        3）Q1 的二级只吃 $|a|^{2}$，写成 $a^{2}$ 或漏掉模方是常见错；<br>
-        4）Q4 的波函数修正只保留奇 $k$，$k=1$ 项按定义不进求和，别重复写；<br>
-        5）Q4 是选做题，若时间紧先保前三题的过程分。</p>
-    </div>
   </div>`;
 }
 
@@ -1762,18 +1812,21 @@ document.addEventListener('click',function(e){
   if(!el) return;
   const act=el.dataset.act;
   if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='hw-set'){
+    ui.hwSet=el.dataset.k; ui.hwOpen={}; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
+  }
   if(act==='hw-toggle'){
-    const h=HWS[+el.dataset.i]; if(!h) return;
+    const h=curSet().items[+el.dataset.i]; if(!h) return;
     ui.hwOpen=ui.hwOpen||{};
     ui.hwOpen[h.id]= ui.hwOpen[h.id]===false ? true : false;
     render(); return;
   }
   if(act==='hw-all'){
     ui.hwOpen={}; const v=el.dataset.v==='1';
-    HWS.forEach(h=>ui.hwOpen[h.id]=v); render(); return;
+    curSet().items.forEach(function(h){ui.hwOpen[h.id]=v;}); render(); return;
   }
   if(act==='hw-print'){
-    ui.hwOpen={}; HWS.forEach(h=>ui.hwOpen[h.id]=true); render();
+    ui.hwOpen={}; curSet().items.forEach(function(h){ui.hwOpen[h.id]=true;}); render();
     setTimeout(function(){ window.print(); },350); return;
   }
   if(act==='ch'){
