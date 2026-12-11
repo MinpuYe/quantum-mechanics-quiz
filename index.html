@@ -72,6 +72,22 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 
 .pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.13);color:var(--ink2);letter-spacing:.5px}
 .pill.gold{border-color:rgba(201,162,74,.5);color:var(--gold2);background:rgba(201,162,74,.1)}
 .flist{display:flex;flex-direction:column;gap:0}
+.chap-head{width:100%;display:flex;align-items:center;gap:14px;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;padding:2px 2px}
+.chap-no{font-family:"Noto Serif SC",serif;font-weight:900;font-size:23px;letter-spacing:-1px;background:linear-gradient(140deg,#fff 10%,var(--gold2) 70%,#9DAEF5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.chap-tt{flex:1;min-width:0}
+.chap-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;margin-top:2px}
+.chap-tag{font-size:11px;letter-spacing:1.6px;color:var(--gold);margin-top:3px}
+.chap-count{font-size:11.5px;color:var(--ink3);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:3px 10px;flex:none}
+.chap-ar{color:var(--gold2);font-size:14px;flex:none}
+.chap-body{display:none;padding-top:10px}
+.chap-body.open{display:block}
+.krow{padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
+.krow:last-child{border-bottom:0}
+.khead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+.kname{font-family:"Noto Serif SC",serif;font-weight:700;font-size:14.5px;color:#F0E4CC}
+.kf{font-size:14px;overflow-x:auto;overflow-y:hidden}
+.kd{font-size:12.8px;color:#8296B4;line-height:1.85}
+.kp{margin-top:6px;font-size:12.3px;color:#C7B78A;line-height:1.8}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
 .frow:last-child{border-bottom:0}
 .ff{font-size:15px;color:#F0E4CC;overflow-x:auto;overflow-y:hidden}
@@ -1117,6 +1133,7 @@ function tabsHTML(){
   const t=ui.tab, w=wrongIds().length;
   return `<div class="tabs">
     <button class="tab ${t==='home'?'on':''}" data-act="tab" data-v="home">练习</button>
+    <button class="tab ${t==='chap'?'on':''}" data-act="tab" data-v="chap">章节</button>
     <button class="tab ${t==='papers'?'on':''}" data-act="tab" data-v="papers">真题卷</button>
     <button class="tab ${t==='mats'?'on':''}" data-act="tab" data-v="mats">资料</button>
     <button class="tab ${t==='hw'?'on':''}" data-act="tab" data-v="hw">作业</button>
@@ -1218,6 +1235,119 @@ const MATS=[
   {t:"分章练习册（12 章）",s:"ch01–ch12 全套",f:"mats/workbook.pdf"},
   {t:"积分 · 欧拉通解速查",s:"算不动时翻它",f:"mats/integral-cheatsheet.pdf"},
 ];
+
+
+const CHAPS=[
+{id:'c1',no:'01',title:'波函数与薛定谔方程',tag:'基础诠释 · 概率幅',items:[
+ {t:'波函数的统计诠释',f:R`$dP=|\psi(x,t)|^{2}dx$，$\rho=|\psi|^{2}$ 为概率密度`,d:R`波函数是<b>概率幅</b>，本身不直接代表物理量；测量位置时落到某区间的概率由模方决定。叠加态各分量的概率按 $|c_n|^{2}$ 分配。`,p:R`归一化 $\int|\psi|^{2}dx=1$（箱归一化、δ 归一化例外）；整体相位 $e^{i\theta}$ 不改变任何物理结果；$|\psi|^{2}$ 是实数、非负。`},
+ {t:'波函数标准条件',f:R`$\psi$ 单值、连续、有限（平方可积）；势能有限时 $\psi$ 与 $\partial\psi/\partial x$ 连续`,d:R`由二阶薛定谔方程的连续性要求导出；只有平方可积的函数才能归一化为概率幅。`,p:R`δ 势处是例外：$\psi$ 连续，而 $\psi'$ 不连续，跃变条件 $\psi'(a^{+})-\psi'(a^{-})=\frac{2m\alpha}{\hbar^{2}}\psi(a)$。`},
+ {t:'叠加原理',f:R`若 $\psi_1,\psi_2$ 是态，则 $\psi=c_1\psi_1+c_2\psi_2$ 也是态`,d:R`量子态按复数线性叠加；测量时各本征态概率为 $|c_n|^{2}$，叠加是干涉与概率振荡的来源。`,p:R`概率不是概率幅直接相加，而是<b>先加幅、再取模方</b>；$|c_1\psi_1+c_2\psi_2|^{2}$ 里含交叉干涉项。`},
+ {t:'含时薛定谔方程',f:R`$i\hbar\frac{\partial\psi}{\partial t}=\hat H\psi,\qquad \hat H=-\frac{\hbar^{2}}{2m}\nabla^{2}+V$`,d:R`决定波函数随时间的演化；对时间是一阶的，给定初态即可唯一演化；方程线性，演化是幺正的。`,p:R`注意 $i\hbar$ 在左边；定态解可以把时间与空间分离变量。`},
+ {t:'定态薛定谔方程',f:R`$\hat H\varphi=E\varphi,\qquad \psi(x,t)=\varphi(x)e^{-iEt/\hbar}$`,d:R`能量取确定值 $E$ 的态；此时概率密度、平均值、概率流都不随时间变化，故称定态。`,p:R`定态≠静止：动量仍有分布，只是能量确定；位置、动量的不确定度并不为零。`},
+ {t:'概率守恒与概率流',f:R`$\frac{\partial\rho}{\partial t}+\frac{\partial j}{\partial x}=0,\qquad j=\frac{\hbar}{2mi}\left(\psi^{*}\frac{\partial\psi}{\partial x}-\psi\frac{\partial\psi^{*}}{\partial x}\right)$`,d:R`粒子数不生不灭，概率从一处流到另一处；三维形式 $j=\frac{\hbar}{2mi}(\psi^{*}\nabla\psi-\psi\nabla\psi^{*})$。`,p:R`自由粒子平面波的流 $j=|A|^{2}p/m$；束缚态总概率流为零。`},
+ {t:'一维问题通论',f:R`束缚态能级分立、一维无简并；第 $n$ 个束缚态有 $n-1$ 个节点；对称势本征态可取偶/奇宇称`,d:R`定态按节点数排序，基态无节点；势关于中心对称时，本征态可分成偶宇称与奇宇称两组。`,p:R`平均值 $\langle H\rangle\ge E_0$（基态能量下界）；基态波函数无节点，激发态节点数逐级加一。`}
+]},
+
+{id:'c2',no:'02',title:'一维定态问题',tag:'阱 · 谐振子 · δ 势 · 隧穿',items:[
+ {t:'无限深方势阱 $(0,a)$',f:R`$E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}},\quad \varphi_n=\sqrt{\frac2a}\sin\frac{n\pi x}{a},\quad n=1,2,\dots$`,d:R`阱内自由、阱外概率为零；能级随 $n^{2}$ 增长，存在零点能 $E_1\ne0$。`,p:R`归一化系数 $\sqrt{2/a}$；正交归一 $\int\varphi_n^{*}\varphi_m=\frac a2\delta_{nm}$；以 $a/2$ 为中心，奇 $n$ 偶宇称、偶 $n$ 奇宇称。`},
+ {t:'谐振子（代数解法）',f:R`$E_n=(n+\tfrac12)\hbar\omega_0,\quad n=0,1,2,\dots;\quad x=\sqrt{\frac{\hbar}{2m\omega_0}}(a+a^{\dagger})$`,d:R`升降算符 $a|n\rangle=\sqrt n\,|n-1\rangle$，$a^{\dagger}|n\rangle=\sqrt{n+1}\,|n+1\rangle$；基态满足 $a|0\rangle=0$。`,p:R`零点能 $\tfrac12\hbar\omega_0$；$\langle x\rangle=\langle p\rangle=0$；$\langle x^{2}\rangle=(n+\tfrac12)\hbar/m\omega_0$，$\langle p^{2}\rangle=(n+\tfrac12)m\hbar\omega_0$，位力定理 $\langle T\rangle=\langle V\rangle=E/2$。`},
+ {t:'谐振子波函数',f:R`$\varphi_n(x)=N_n H_n(\alpha x)e^{-\alpha^{2}x^{2}/2},\quad \alpha=\sqrt{m\omega_0/\hbar}$`,d:R`$H_n$ 为厄米多项式：$H_0=1,\ H_1=2\xi,\ H_2=4\xi^{2}-2$。`,p:R`节点数为 $n$；波函数奇偶性与 $n$ 奇偶一致；基态是高斯型。`},
+ {t:'δ 势阱（束缚态）',f:R`$V=-\alpha\delta(x),\quad E=-\frac{m\alpha^{2}}{2\hbar^{2}},\quad \kappa=\frac{m\alpha}{\hbar},\quad \varphi\propto e^{-\kappa|x|}$`,d:R`只有一个束缚态；阱越浅能级越浅，束缚态宇称为偶。`,p:R`跃变条件 $\varphi'(0^{+})-\varphi'(0^{-})=-\frac{2m\alpha}{\hbar^{2}}\varphi(0)$；δ 势垒的透射系数随能量、α 变化。`},
+ {t:'有限深方势阱',f:R`偶态 $\tan z=\sqrt{z_0^{2}/z^{2}-1}$；奇态 $-\cot z$ 同型`,d:R`阱内振荡、阱外指数衰减；束缚态数目有限，存在出现新束缚态的阈值。`,p:R`至少有一个偶束缚态；阱变浅/变窄时束缚态逐个消失；阱外有波函数穿透（隧穿）。`},
+ {t:'方势垒与隧道效应',f:R`$E<V_0$ 时垒内指数衰减，$T\propto e^{-2\kappa a},\quad \kappa=\sqrt{2m(V_0-E)}/\hbar$`,d:R`经典不允许的区域粒子仍有概率穿出，即隧穿；$T$ 对垒高、垒宽、粒子质量指数敏感。`,p:R`$E>V_0$ 时也有反射；垒厚匹配时出现共振透射，$T=1$。`},
+ {t:'自由粒子与平面波',f:R`$\varphi=Ae^{ikx},\quad E=\hbar^{2}k^{2}/2m$`,d:R`连续谱，动量本征态；位置完全不确定。`,p:R`平面波不能归一化到 1，用 δ 归一化 $\langle k'|k\rangle=2\pi\delta(k-k')$ 或箱归一化。`}
+]},
+
+{id:'c3',no:'03',title:'力学量与算符',tag:'厄米 · 对易 · 不确定关系 · 表象',items:[
+ {t:'厄米算符',f:R`$\hat A^{\dagger}=\hat A$；本征值为实数，本征态正交；平均值 $\langle A\rangle=\langle\psi|\hat A|\psi\rangle$`,d:R`可观测力学量对应厄米算符；平均值恒为实数。`,p:R`厄米性写作 $\langle\varphi|\hat A\psi\rangle=\langle\hat A\varphi|\psi\rangle$；非厄米算符不能代表物理量。`},
+ {t:'对易子',f:R`$[\hat A,\hat C]=\hat A\hat C-\hat C\hat A;\quad [x,p]=i\hbar;\quad [A,BC]=[A,B]C+B[A,C]$`,d:R`两算符对易则可有共同本征态；不对易对应不确定关系。`,p:R`$[A,B]=-[B,A]$，$[A,B+C]=[A,B]+[A,C]$；例 $[x,p^{2}]=2i\hbar p$。`},
+ {t:'不确定关系',f:R`$\sigma_A\sigma_C\ge \tfrac12|\langle[\hat A,\hat C]\rangle|,\quad \sigma_x\sigma_p\ge\hbar/2$`,d:R`不对易力学量不能同时取确定值；两个分布的宽度满足这个下限。`,p:R`最小不确定态（相干态、高斯基态）取等号；它不是测量扰动的技术限制，而是态本身的性质。`},
+ {t:'共同本征态与完备力学量组',f:R`$[\hat A,\hat C]=0\iff$ 存在完备共同本征态集`,d:R`一组互相对易、能唯一标记一个态的算符称完备力学量组（CSCO）。`,p:R`氢原子用 $n,l,m$ 标记；存在简并时要补算符来解除简并。`},
+ {t:'表象与矩阵表示',f:R`态为列矢，算符矩阵 $A_{mn}=\langle m|\hat A|n\rangle$`,d:R`选定基后方程变为矩阵方程；不同表象由幺正变换联系。`,p:R`本征值问题化为矩阵对角化；表象变换不改变本征值与平均值。`},
+ {t:'动量与位置算符',f:R`$\hat p=-i\hbar\nabla,\quad \hat x=x,\quad \hat T=\hat p^{2}/2m$`,d:R`动量是平移生成元；平均值 $\langle p\rangle=\int\psi^{*}\hat p\psi\,dx$。`,p:R`$\langle p\rangle$ 为实数；算符先作用在波函数上再积分，不能先取模方。`}
+]},
+
+{id:'c4',no:'04',title:'中心力场与氢原子',tag:'角动量 · 径向方程 · 类氢离子',items:[
+ {t:'角动量算符',f:R`$\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p};\quad [\hat L^{2},\hat L_i]=0;\quad [\hat L_i,\hat L_j]=i\hbar\varepsilon_{ijk}\hat L_k$`,d:R`$L^{2}$ 与任一 $L_i$ 对易；$L_x,L_y,L_z$ 分量之间互不对易。`,p:R`可取 $L^{2},L_z$ 共同本征态；$L_x,L_y$ 在该态中一般不确定。`},
+ {t:'球谐函数',f:R`$L^{2}Y_{lm}=\hbar^{2}l(l+1)Y_{lm},\quad L_zY_{lm}=m\hbar Y_{lm};\quad l=0,1,\dots,\ m=-l,\dots,l$`,d:R`角向本征函数，正交归一，宇称 $(-1)^{l}$。`,p:R`$l$ 为轨道角动量量子数，$m$ 为磁量子数；相位遵循 Condon–Shortley 约定。`},
+ {t:'径向方程',f:R`$\left[-\frac{\hbar^{2}}{2m}\frac{d^{2}}{dr^{2}}+\frac{\hbar^{2}l(l+1)}{2mr^{2}}+V\right]u=Eu,\quad u=rR$`,d:R`离心势 $\hbar^{2}l(l+1)/2mr^{2}$ 把径向方程化为一维形式，合称有效势。`,p:R`$l=0$ 无离心势；径向节点数 $=n-l-1$；边界条件 $u(0)=0$。`},
+ {t:'氢原子能级',f:R`$E_n=-\frac{me^{4}}{2(4\pi\varepsilon_0)^{2}\hbar^{2}n^{2}}=-\frac{13.6}{n^{2}}\,\mathrm{eV}$`,d:R`库仑势能级只依赖主量子数 $n$；不计自旋时简并度 $n^{2}$。`,p:R`能级随 $n$ 增大趋近 0（电离）；Rydberg 公式 $1/\lambda=R(1/n_1^{2}-1/n_2^{2})$。`},
+ {t:'波函数与量子数',f:R`$\psi_{nlm}=R_{nl}(r)Y_{lm};\quad n=1,2,\dots,\ l=0,\dots,n-1,\ m=-l,\dots,l$`,d:R`三个量子数决定一个态；基态 $1s$：$\psi_{100}=(\pi a_0^{3})^{-1/2}e^{-r/a_0}$。`,p:R`玻尔半径 $a_0=4\pi\varepsilon_0\hbar^{2}/me^{2}=0.529\,\text{Å}$；$\langle r\rangle_{100}=3a_0/2$，$\langle 1/r\rangle=1/a_0$，径向概率峰在 $a_0$。`},
+ {t:'类氢离子与位力定理',f:R`电荷数 $Z$ 时 $E\propto Z^{2}$、$a_0\to a_0/Z$；库仑势 $\langle T\rangle=-E,\ \langle V\rangle=2E$`,d:R`核电荷越大能级越深、波函数越收缩；径向平均值用 Γ 积分计算。`,p:R`位力定理对 $V\propto r^{k}$ 给 $2\langle T\rangle=k\langle V\rangle$；库仑势 $k=-1$。`}
+]},
+
+{id:'c5',no:'05',title:'角动量与自旋',tag:'一般角动量 · 1/2 · 耦合 · 全同',items:[
+ {t:'一般角动量理论',f:R`$J^{2}|j,m\rangle=\hbar^{2}j(j+1)|j,m\rangle,\quad J_z|j,m\rangle=m\hbar|j,m\rangle$`,d:R`$j$ 可取整数或半整数；升降算符 $J_{\pm}=J_x\pm iJy$，$J_{\pm}|j,m\rangle=\hbar\sqrt{j(j+1)-m(m\pm1)}|j,m\pm1\rangle$。`,p:R`$m$ 从 $-j$ 到 $+j$ 共 $2j+1$ 个态；$j$ 由体系本身的属性决定。`},
+ {t:'自旋 1/2',f:R`$S^{2}=\tfrac34\hbar^{2},\quad S_z=\pm\tfrac\hbar2$；泡利矩阵 $\sigma_i$`,d:R`内禀自由度，无经典对应；电子自旋 $s=1/2$。`,p:R`$\sigma_i^{2}=I,\ [\sigma_i,\sigma_j]=2i\varepsilon_{ijk}\sigma_k,\ \boldsymbol\sigma\cdot\mathbf a\,\boldsymbol\sigma\cdot\mathbf b=\mathbf a\cdot\mathbf b\,I+i\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)$。`},
+ {t:'自旋态与测量',f:R`$|\uparrow\rangle=(1,0),\ |\downarrow\rangle=(0,1)$；$|\uparrow_{\mathbf n}\rangle$ 为 $\mathbf n$ 方向本征态`,d:R`任意自旋态是两分量旋量；沿某方向测量得 $\pm\hbar/2$，概率按幅模方分配。`,p:R`$(|\uparrow\rangle+|\downarrow\rangle)/\sqrt2$ 是 $x$ 方向本征态；测量结果不由态制备前的“指向”决定。`},
+ {t:'角动量耦合（概念）',f:R`$\mathbf J=\mathbf J_1+\mathbf J_2;\quad j=j_1+j_2,\dots,|j_1-j_2|$`,d:R`两个角动量耦合成总角动量；$|j_1j_2jm\rangle=\sum|j_1m_1\rangle|j_2m_2\rangle\langle j_1m_1j_2m_2|jm\rangle$，系数即 CG 系数。`,p:R`守恒量是总 $J^{2},J_z$；单个分量在耦合态中一般不确定。`},
+ {t:'全同粒子初步',f:R`交换对称（玻色子）/ 反对称（费米子）；泡利原理`,d:R`全同粒子不可区分；费米子波函数交换变号，每个单态至多填一个。`,p:R`自旋-统计关系：半整数自旋为费米子，整数自旋为玻色子。`}
+]},
+
+{id:'c6',no:'06',title:'定态微扰论',tag:'非简并 · 简并 · 变分法',items:[
+ {t:'非简并微扰 · 能量',f:R`$E_n=E_n^{0}+\langle n|H'|n\rangle+\sum_{m\ne n}\frac{|\langle m|H'|n\rangle|^{2}}{E_n^{0}-E_m^{0}}$`,d:R`一级吃对角元，二级来自与其他态的耦合；适用条件 $|H'|\ll|E_n^{0}-E_m^{0}|$。`,p:R`二级修正对基态恒为负（分母为负）；分母为零即进入简并情形。`},
+ {t:'非简并微扰 · 态',f:R`$|n\rangle=|n^{0}\rangle+\sum_{m\ne n}\frac{\langle m|H'|n\rangle}{E_n^{0}-E_m^{0}}|m^{0}\rangle$`,d:R`一级波函数混入邻近态；归一化因子到二阶才需要修正。`,p:R`态修正的分母与能量二级相同；只有非对角元才引起态的混合。`},
+ {t:'简并微扰',f:R`在简并子空间对角化 $H'$：$\det(H'-\lambda I)=0$`,d:R`简并时非简并公式分母为零失效；先在子空间求一级能量与零级态。`,p:R`即久期方程；一级分裂后仍简并需二级处理；基矢必须取在简并子空间内。`},
+ {t:'变分法',f:R`$\langle\psi|\hat H|\psi\rangle\ge E_0$；试探波函数含参数，变分求极小`,d:R`给出基态能量上界；参数越多越接近真值。`,p:R`试探函数须满足边界条件；变分能量相对初值只降不升；求激发态需加正交约束。`},
+ {t:'适用条件与自检',f:R`$|H'_{mn}|\ll|E_n^{0}-E_m^{0}|$；可用精确解展开自检`,d:R`微扰展开是幂级数，级数收敛结果才可靠。`,p:R`共振/近简并时微扰失效；二级修正量级与能隙成反比。`}
+]},
+
+{id:'c7',no:'07',title:'含时微扰与量子跃迁',tag:'一级振幅 · 黄金规则 · 选择定则',items:[
+ {t:'一级含时微扰',f:R`$c_2^{(1)}(t)=\frac{1}{i\hbar}\int_0^{t}\langle2|H'(t')|1\rangle e^{i\omega_{21}t'}dt'$`,d:R`初态 $c_1\approx1$；跃迁振幅随时间由扰动矩阵元驱动。`,p:R`一阶近似要求跃迁概率小；$\omega_{21}=(E_2-E_1)/\hbar$。`},
+ {t:'周期扰动与共振',f:R`$P=\frac{4|A|^{2}}{\hbar^{2}}\cdot\frac{\sin^{2}[(\omega_{21}\mp\omega)t/2]}{(\omega_{21}\mp\omega)^{2}}$`,d:R`只在 $\omega\approx\omega_{21}$ 附近显著；短时 $P\propto t^{2}$，长时线性增长。`,p:R`共振条件 $\hbar\omega=|E_2-E_1|$；偏离共振包络按 $1/\Delta^{2}$ 衰减。`},
+ {t:'费米黄金规则',f:R`$w=\frac{2\pi}{\hbar}|H'_{fi}|^{2}\rho(E_f)$`,d:R`末态连续分布时单位时间跃迁概率；$\rho$ 为末态态密度。`,p:R`黄金规则适用于长时、连续末态；离散末态仍是正弦平方形式。`},
+ {t:'光的吸收与辐射',f:R`$B_{12}\rho$ 吸收，$B_{21}\rho$ 受激辐射，$A_{21}$ 自发辐射；非简并 $B_{12}=B_{21}$`,d:R`爱因斯坦系数关系；热平衡下给出普朗克分布。`,p:R`$A/B\propto\hbar\omega^{3}/\pi^{2}c^{3}$；自发辐射无需外场。`},
+ {t:'选择定则',f:R`矩阵元 $\langle f|\mathbf r|i\rangle\ne0$ 才允许；谐振子 $\Delta n=\pm1$，偶极 $\Delta l=\pm1$`,d:R`由算符对称性（宇称、角动量）筛选；禁戒跃迁概率极低。`,p:R`氢原子偶极定则 $\Delta l=\pm1,\ \Delta m=0,\pm1$；初末态宇称必须改变。`},
+ {t:'自发辐射 A 系数',f:R`$A=\frac{\omega^{3}|d|^{2}}{3\pi\varepsilon_0\hbar c^{3}}\ (\mathrm{SI}),\quad d=e\langle f|\mathbf r|i\rangle$`,d:R`自发辐射速率由偶极矩阵元与跃迁频率决定；寿命 $\tau=1/A$。`,p:R`$A\propto\omega^{3}$；振子强度 $f$ 联系吸收截面；三条 $m$ 简并的贡献合计。`}
+]},
+
+{id:'c8',no:'08',title:'散射理论',tag:'截面 · 分波法 · 玻恩近似',items:[
+ {t:'散射截面与振幅',f:R`$\frac{d\sigma}{d\Omega}=|f(\theta)|^{2},\quad \sigma=\int|f|^{2}d\Omega$`,d:R`散射振幅 $f(\theta)$ 描述偏转到 $\theta$ 方向的幅度；截面是概率比例。`,p:R`弹性散射能量守恒；动量转移 $q=2k\sin(\theta/2)$，不要写成 $k\theta$。`},
+ {t:'分波法',f:R`$f(\theta)=\frac1k\sum_l(2l+1)e^{i\delta_l}\sin\delta_l\,P_l(\cos\theta)$`,d:R`按角动量 $l$ 分波，相移 $\delta_l$ 由势决定；低能只留 $s$ 波（$l=0$）。`,p:R`用于球对称势；吸引势通常给正相移；共振散射时相移快速变化。`},
+ {t:'玻恩近似',f:R`$f_B(\theta)=-\frac{m}{2\pi\hbar^{2}}\int e^{-i\mathbf q\cdot\mathbf r}V(\mathbf r)d^{3}r$`,d:R`势弱或高能时适用；散射振幅就是势的傅里叶变换。`,p:R`汤川势给 $f\propto1/(q^{2}+\mu^{2})$；库仑势退化卢瑟福 $\frac{d\sigma}{d\Omega}\propto1/\sin^{4}(\theta/2)$。`},
+ {t:'适用条件与极限',f:R`玻恩近似 $|mV_0|/\hbar^{2}k\ll1$（高能 / 弱势）`,d:R`分波法适用于低能中心势；玻恩适用于高能或弱势。`,p:R`库仑势不能用裸玻恩（红外发散），需先做屏蔽处理。`}
+]},
+
+{id:'c9',no:'09',title:'全同粒子与多体',tag:'交换对称 · 泡利原理 · 电子气',items:[
+ {t:'交换对称性',f:R`$P_{12}\psi=\pm\psi$；玻色子取 $+$，费米子取 $-$`,d:R`全同粒子交换不改变物理态；波函数只能取对称或反对称形式。`,p:R`交换算符平方为 $1$，本征值只有 $\pm1$。`},
+ {t:'泡利原理与 Slater 行列式',f:R`费米子每个单态至多一个；多粒子波函数写成行列式`,d:R`交换两个粒子行列式变号，自动满足反对称要求。`,p:R`自旋与空间波函数配合：总波函数反对称；自旋三重态配空间对称、单态配空间反对称。`},
+ {t:'自由电子气',f:R`$k_F=(3\pi^{2}\rho)^{1/3},\quad E_F=\hbar^{2}k_F^{2}/2m,\quad \rho=N/V$`,d:R`$T=0$ 时费米球内填满、球上空空；最高占据能即费米能。`,p:R`费米速度 $v_F=\hbar k_F/m$；泡利压来自泡利原理；数密度是 $\rho=N/V$。`}
+]}
+];
+
+function chapHTML(){
+  const open=ui.chapOpen||{};
+  const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
+  const cards=CHAPS.map(function(c){
+    const isOpen=open[c.id]!==false;
+    const list=c.items.map(function(it){
+      return `<div class="krow">
+        <div class="khead"><span class="kname">${it.t}</span><span class="kf">${it.f}</span></div>
+        <div class="kd">${it.d}</div>
+        ${it.p?`<div class="kp">⚠ ${it.p}</div>`:''}
+      </div>`;
+    }).join('');
+    return `<div class="panel">
+      <button class="chap-head" data-act="chap" data-id="${c.id}">
+        <div class="chap-no">${c.no}</div>
+        <div class="chap-tt"><div class="chap-title">${c.title}</div><div class="chap-tag">${c.tag}</div></div>
+        <div class="chap-count">${c.items.length} 条</div>
+        <div class="chap-ar">${isOpen?'⌃':'⌄'}</div>
+      </button>
+      <div class="chap-body ${isOpen?'open':''}">${list}</div>
+    </div>`;
+  }).join('');
+  return `<div class="wrap">
+    <div class="hero" style="padding-bottom:4px">
+      <div class="kicker">Syllabus · 考研 140+ 知识体系</div>
+      <h1>章节<em>知识点</em></h1>
+      <p class="sub">九章，${total} 条概念：定义、核心公式、技术细节与易错点。先通读建立体系，再回「练习」刷对应题目。</p>
+    </div>
+    ${cards}
+    <div class="foot">背法：先记每章“核心公式”，再理解“概念解释”；⚠ 条是考场最容易丢分的细节，最后扫一遍。</div>
+  </div>`;
+}
+
 function matsHTML(){
   const cards=MATS.map(p=>`
     <a class="paper" href="${paperUrl(p.f)}" target="_blank" rel="noopener">
@@ -1527,6 +1657,7 @@ function homeHTML(){
     <div class="panel">
       <div class="ptitle">快捷入口</div>
       <div class="chips">
+        <button class="chip" data-act="tab" data-v="chap">章节知识点</button>
         <button class="chip" data-act="tab" data-v="wrong">错题本 ${wrongIds().length}</button>
         <button class="chip" data-act="tab" data-v="stats">学习统计</button>
       </div>
@@ -1791,6 +1922,7 @@ function render(){
   else if(ui.tab==='home') body = homeHTML();
   else if(ui.tab==='papers') body = papersHTML();
   else if(ui.tab==='mats') body = matsHTML();
+  else if(ui.tab==='chap') body = chapHTML();
   else if(ui.tab==='hw') body = hwHTML();
   else if(ui.tab==='formula') body = formulasHTML();
   else if(ui.tab==='wrong') body = wrongHTML();
@@ -1857,6 +1989,12 @@ document.addEventListener('click',function(e){
   if(!el) return;
   const act=el.dataset.act;
   if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='chap'){
+    ui.chapOpen=ui.chapOpen||{};
+    const id=el.dataset.id;
+    ui.chapOpen[id]=ui.chapOpen[id]===false?true:false;
+    render(); return;
+  }
   if(act==='hw-set'){
     ui.hwSet=el.dataset.k; ui.hwOpen={}; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
   }
