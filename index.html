@@ -88,6 +88,30 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 
 .kf{font-size:14px;overflow-x:auto;overflow-y:hidden}
 .kd{font-size:12.8px;color:#8296B4;line-height:1.85}
 .kp{margin-top:6px;font-size:12.3px;color:#C7B78A;line-height:1.8}
+.expbar{display:flex;align-items:baseline;gap:9px;font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;color:#F0E4CC;margin:6px 0 11px}
+.expbar small{font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:11.3px;color:var(--ink3);letter-spacing:.2px}
+.expbar::before{content:"";width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,var(--gold2),rgba(157,174,245,.7));display:inline-block}
+.expcard{position:relative;border:1px solid rgba(255,255,255,.085);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.042),rgba(255,255,255,.012));margin-bottom:9px;overflow:hidden;transition:.2s}
+.expcard:hover{border-color:rgba(201,162,74,.3)}
+.expcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold2),rgba(157,174,245,.5),transparent)}
+.expcard.on::before{background:linear-gradient(180deg,var(--gold2),var(--gold2))}
+.exphead{width:100%;display:flex;align-items:flex-start;gap:10px;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;padding:12px 14px 12px 16px;text-align:left}
+.expidx{flex:none;margin-top:1px;font-family:"Noto Serif SC",serif;font-size:10.5px;font-weight:700;letter-spacing:.6px;color:var(--gold2);border:1px solid rgba(201,162,74,.42);border-radius:5px;padding:2px 5px;line-height:1.3}
+.expwrap2{flex:1;min-width:0}
+.exptt{display:block;font-family:"Noto Serif SC",serif;font-size:13.6px;font-weight:700;color:#F0E4CC;line-height:1.55}
+.expsub{display:block;margin-top:4px;font-size:12.2px;color:#8FA2BC;line-height:1.75;overflow-x:auto;overflow-y:hidden}
+.expar{flex:none;color:var(--gold2);font-size:12px;margin-top:2px}
+.expbody{display:none;padding:2px 16px 15px 16px;border-top:1px dashed rgba(255,255,255,.08);margin-top:2px}
+.expbody.open{display:block}
+.exp-p{font-size:13px;color:#AFC0D6;line-height:1.95;margin:10px 0 0;overflow-x:auto;overflow-y:hidden}
+.exp-p b{color:#F2E6CB;font-weight:700}
+.symbox{margin-top:12px;border-radius:10px;border:1px dashed rgba(255,255,255,.13);background:rgba(255,255,255,.02);padding:9px 12px 10px}
+.symttl{font-size:10.5px;letter-spacing:1.6px;color:var(--gold);margin-bottom:5px}
+.symrow{display:flex;gap:10px;font-size:12.2px;line-height:1.9}
+.symk{flex:none;min-width:78px;color:#E8D9A8}
+.symv{color:#9AAEC7}
+.book{margin-top:11px;font-size:11.6px;color:#7C8DA6;line-height:1.85;border-left:2px solid rgba(157,174,245,.4);padding-left:9px}
+.warnb{margin-top:9px;font-size:12.2px;color:#D9BC8C;background:rgba(201,162,74,.085);border:1px solid rgba(201,162,74,.22);border-radius:9px;padding:8px 11px;line-height:1.85}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
 .frow:last-child{border-bottom:0}
 .ff{font-size:15px;color:#F0E4CC;overflow-x:auto;overflow-y:hidden}
@@ -1315,11 +1339,286 @@ const CHAPS=[
 ]}
 ];
 
+const CHAPEXP={
+c1:[
+{h:'ψ 不是"波"，是一张可能性地图',
+lead:R`把 $\psi$ 想成一张随 $t$ 变化的地图：颜色越深的地方，越可能在那儿找到粒子。`,
+body:R`<p class="exp-p">量子力学里没有“粒子此刻确切在哪”这回事，只有一张不断变化的可能性分布。这张分布的载体就是波函数 $\psi(x,t)$。它通常是复数，眼睛看不见；把它平方，才得到看得见的概率密度。</p>
+<p class="exp-p"><b>类比：</b>往池塘同时丢两颗石子，两圈水波交叠处会出现明暗相间的条纹。量子叠加也是<b>先把“幅”相加，再平方成概率</b>，所以概率也会出现条纹。不是粒子被劈成两半，是两条路径的幅在打架。</p>
+<p class="exp-p">这就是统计诠释的全部内容：$P(a\le x\le b)=\int_a^b|\psi|^2dx$。归一化只是把整张地图的“颜料总量”调成 1。</p>`,
+sym:[['ψ(x,t)','波函数，复数'],['|ψ|²','概率密度（1/米）'],['∫','把区间内的小条累加'],['t','时间，是参数不是算符']],
+book:'Griffiths《Introduction to Quantum Mechanics》2nd ed. §1.2（Born 统计诠释）；曾谨言《量子力学教程》第 1 章；周世勋《量子力学教程》§1.1',
+warn:'最常见的错：把 $|\psi|^2$ 当成“粒子的一部分”。它是概率，不是质量，也不会被切开。'},
+
+{h:'方程里为什么长出一个虚数 i',
+lead:R`薛定谔方程不是猜出来的：把经典能量关系 $E=p^2/2m$ 里的量换成算符，硬翻译出来。`,
+body:R`<p class="exp-p">经典自由粒子满足 $E=p^2/2m$。量子化规则只有两条：$E\to i\hbar\partial/\partial t$，$p\to -i\hbar\partial/\partial x$。代进去，就得到一维自由薛定谔方程 $i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}$。</p>
+<p class="exp-p">这个 $i$ 不是装饰。它让方程成为“波动型”：解是复指数 $e^{i(kx-\omega t)}$，即一个在空间里匀速旋转、向前推进的指针，它的投影就是正弦波。如果把 $i$ 拿掉，方程会变成扩散方程，波包被瞬间抹平，干涉条纹就没了。</p>
+<p class="exp-p"><b>类比：</b>乘 $i$ 等于在复平面上逆时针转 90°。所以 $i$ 是“让东西转起来”的开关，而波就是转出来的。</p>`,
+sym:[['ℏ','约化普朗克常数 1.055×10⁻³⁴ J·s'],['∂/∂t','对时间求偏导'],['∂²/∂x²','对位置求两次偏导']],
+book:'Griffiths §1.1；曾谨言 第 1 章 §1.2；周世勋 §1.2',
+warn:'薛定谔方程不能从经典力学“推导”出来，它是基本假设。我们能做的只是验证它与实验一致。'},
+
+{h:'定态：驻波式的“不动的波”',
+lead:R`吉他弦上的驻波，形状固定、只是整体在振——定态就是这样。`,
+body:R`<p class="exp-p">势能不显含时间时，可以分离变量：$\psi(x,t)=\varphi(x)e^{-iEt/\hbar}$。空间部分满足本征方程 $\hat H\varphi=E\varphi$，时间部分只是一个匀速旋转的相位。</p>
+<p class="exp-p">相位只决定复数的“朝向”，取模方时被消掉：$|\psi|^2=|\varphi|^2$。所以定态里“粒子出现在各处的概率分布”完全不随时间变，这才叫“定”。</p>
+<p class="exp-p"><b>但定态≠静止：</b>动量仍有分布，$\langle p\rangle$ 可以是 0，而 $\langle p^2\rangle\ne0$，动能不为零。就像驻波上每一点都在上下振动，只是波形不跑。</p>`,
+sym:[['E','能量本征值'],['φ(x)','空间波函数（定态形状）'],['e^{-iEt/ℏ}','只转相位、不改模的因子']],
+book:'Griffiths §2.1；曾谨言 第 2 章 §2.1',
+warn:'“定态就是粒子不动”“定态不能叠加”这两句都是错的。定态可以是简并态的叠加。'}
+],
+
+c2:[
+{h:'无限深方阱：两端固定的琴弦',
+lead:R`把粒子关进一个硬墙盒子，它只能弹出特定音高——能量量子化最朴素的来源。`,
+body:R`<p class="exp-p">墙内 $V=0$，墙外 $V=\infty$。墙外 $\psi=0$，墙内是自由波 $A\sin kx+B\cos kx$。两端必须为零（波函数连续），于是 $B=0$ 且 $ka=n\pi$。</p>
+<p class="exp-p">所以 $k_n=n\pi/a$，能量 $E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$。整数 $n$ 来自“半波长的整数倍刚好塞满盒子”，和琴弦、管风琴完全同源。</p>
+<p class="exp-p">$n=0$ 被排除，因为那意味着 $\psi\equiv0$（盒里没粒子）。所以最低能量不为零：<b>零点能</b>。盒子越窄（$a$ 越小），零点能越大——这是不确定性原理的直接后果，不是数学把戏。</p>`,
+sym:[['a','盒子宽度'],['n','量子数，第几个驻波'],['k','波数 2π/λ'],['E_n','第 n 个能级']],
+book:'Griffiths §2.2；曾谨言 第 2 章 §2.2；周世勋 §2.1',
+warn:'别把 $n$ 当成“能量份数”：能级按 $n^2$ 增长，不是等差。'},
+
+{h:'谐振子：量子弹簧与零点抖动',
+lead:R`弹簧振子的量子版，能级变成等间距的梯子，而且永远停不下来。`,
+body:R`<p class="exp-p">势能 $V=\frac12m\omega^2x^2$。解出的谱极其干净：$E_n=(n+\frac12)\hbar\omega$，间距恒为 $\hbar\omega$。这是量子力学里唯一等间距的谱，所以它成了所有振动、光场、声子的通用模型。</p>
+<p class="exp-p"><b>代数解法：</b>定义 $a=\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{ip}{m\omega}\right)$ 及其共轭 $a^\dagger$。它们像电梯：$a$ 下一层、$a^\dagger$ 上一层，每层高 $\hbar\omega$。$a|0\rangle=0$ 表示“再往下就是地板”。</p>
+<p class="exp-p">$n=0$ 时仍有 $\frac12\hbar\omega$ 的零点能，位置不确定度不为零。“抖动”是态本身的性质，不是测量误差。</p>`,
+sym:[['ω','角频率 √(k/m)'],['a / a†','降算符 / 升算符'],['n','量子数（声子数）']],
+book:'Griffiths §2.3；曾谨言 第 2 章 §2.4',
+warn:'$a|0\rangle=0$ 是“落到地板”，不是“粒子消失”。别把它读成湮灭。'},
+
+{h:'隧道效应：穿墙的概率',
+lead:R`经典小球撞墙必反弹；量子粒子有一定概率直接出现在墙那边。`,
+body:R`<p class="exp-p">墙内 $E<V_0$ 时，波函数不是振荡而是指数衰减 $e^{-\kappa x}$，其中 $\kappa=\sqrt{2m(V_0-E)}/\hbar$。只要墙不够厚，衰减没到零，墙外就能接上一段向外传播的波——这就是隧穿。</p>
+<p class="exp-p">透射系数大致 $T\sim e^{-2\kappa a}$。指数里同时有质量、墙高、墙厚，所以它对“厚一点点”极其敏感。α 衰变、扫描隧道显微镜、隧道二极管、恒星里的核聚变，全靠这个指数。</p>`,
+sym:[['V₀','势垒高度'],['κ','衰减常数（1/米）'],['a','垒厚'],['T','透射概率']],
+book:'Griffiths §2.6；曾谨言 第 2 章 §2.5',
+warn:'$E>V_0$ 时也会有反射（波动性），别以为“能量够就一定穿过去”。'}
+],
+
+c3:[
+{h:'算符就是一台“提问机”',
+lead:R`每个可测量的量对应一台提问机；本征态是“答案已经确定”的状态。`,
+body:R`<p class="exp-p">位置提问机是乘 $x$，动量提问机是 $-i\hbar\partial/\partial x$，能量提问机是哈密顿算符 $\hat H$。把算符作用到态上一般得到一个新态，不等于原态乘常数——这就是“测量会改变态”的数学写照。</p>
+<p class="exp-p">特例：$\hat A\varphi=a\varphi$。这时 $\varphi$ 叫本征态，$a$ 叫本征值。在本征态上反复问同一个问题，答案永远是 $a$，态也不被改变。</p>
+<p class="exp-p">一般态是若干本征态的叠加，测得某个 $a$ 的概率是展开系数的模方 $|c_n|^2$。量子力学的“概率性”就落在这句话上。</p>`,
+sym:[['Â','算符'],['φ','本征函数'],['a','本征值'],['⟨A⟩','平均值']],
+book:'Griffiths §3.2–3.3；曾谨言 第 3 章 §3.1；周世勋 §3.1',
+warn:'算符必须厄米，本征值才是实数。否则“测出复数能量”毫无物理意义。'},
+
+{h:'对易子：两个提问的先后顺序',
+lead:R`$[\hat A,\hat B]\ne0$ 就是“先问 A 再问 B”和“反过来”结果不同。`,
+body:R`<p class="exp-p">$[\hat x,\hat p]=i\hbar\ne0$：先量位置再量动量，与反过来，对态的扰动不同。定量写成 $\sigma_x\sigma_p\ge\hbar/2$。</p>
+<p class="exp-p">对易 $[\hat A,\hat B]=0$ 时，两者有共同本征态，可以同时确定——例如 $L^2$ 与 $L_z$ 就是一对好朋友。</p>
+<p class="exp-p"><b>关键理解：</b>不确定关系不是“仪器太差”，而是态本身就没有“同时具备精确 x 和 p”这种东西。就像不存在“又完全圆又完全方”的图形。</p>`,
+sym:[['[Â,B̂]','ÂB̂−B̂Â，对易子'],['σ','标准差，即不确定度']],
+book:'Griffiths §3.5；曾谨言 第 3 章 §3.2',
+warn:'算 $[x,p^2]$ 这类复合对易式要用乘积法则 $[A,BC]=[A,B]C+B[A,C]$，不能直接写 0。'},
+
+{h:'表象：换一套记账单位',
+lead:R`同一件事可以用位置记账，也可以用动量记账；换账本不改变事实。`,
+body:R`<p class="exp-p">选定一组完备基后，态变成列向量，算符变成矩阵。位置表象里是 $\psi(x)$，动量表象里是 $\varphi(p)$，两者由傅里叶变换联系。</p>
+<p class="exp-p">于是求本征值变成矩阵对角化。考研计算题的标准套路就是：写出 $\hat H$ 的矩阵 → 解久期方程 → 得能级 → 回代得本征矢。</p>`,
+sym:[['A_mn','⟨m|Â|n⟩，矩阵元'],['δ_mn','1（m=n）或 0（m≠n）']],
+book:'Griffiths §3.6（狄拉克符号）；曾谨言 第 5 章',
+warn:'表象变换是幺正变换，本征值、迹、行列式都不变。算错了多半是基没有正交归一。'}
+],
+
+c4:[
+{h:'为什么能拆成 R(r) 和 Y(θ,φ)',
+lead:R`中心力场只跟距离有关，所以“转动的部分”和“径向的部分”可以分开算。`,
+body:R`<p class="exp-p">$V=V(r)$ 时，哈密顿量对旋转不变，于是 $L^2$、$L_z$ 与 $\hat H$ 两两对易，可以同时确定。取球坐标后，方程分裂成角向与径向两半。</p>
+<p class="exp-p">角向解是球谐函数 $Y_{lm}$，只由 $l,m$ 决定，<b>与具体是什么势无关</b>——这是普适部分。所有中心力场的个性都塞进径向函数 $R_{nl}$。</p>
+<p class="exp-p"><b>类比：</b>地球表面用经纬度定位，纬度（距离）和经度（角度）本来就是两套独立坐标，可以分开处理。</p>`,
+sym:[['r','径向距离'],['θ','极角'],['φ','方位角'],['Y_lm','球谐函数']],
+book:'Griffiths §4.1；曾谨言 第 4 章 §4.1；周世勋 §4.1',
+warn:'角向部分普适，所以“$\Delta l=\pm1$ 的选择定则”对任何中心势都成立，不只对氢原子。'},
+
+{h:'离心势：角动量筑起的一堵墙',
+lead:R`有角动量的粒子会被“甩”离中心，等效于一堵向外的墙。`,
+body:R`<p class="exp-p">径向方程里多出一项 $\dfrac{\hbar^2l(l+1)}{2mr^2}$，叫离心势。$l\ne0$ 时它像 $1/r^2$ 的排斥墙，把粒子推离 $r=0$。</p>
+<p class="exp-p"><b>图像：</b>角动量守恒，越靠近中心转得越快，需要的“向心预算”越大，于是被挡在外面。$l=0$ 的 s 态没有这堵墙，可以出现在原子核处——这正是电子俘获只发生在 s 态的原因。</p>`,
+sym:[['l(l+1)ℏ²','L² 的本征值'],['1/r²','离心项的形状']],
+book:'Griffiths §4.1 式 (4.35)；曾谨言 第 4 章',
+warn:'离心项不是真实势能，是“角向动能”被折算进径向方程的产物。'},
+
+{h:'氢原子：−13.6/n² 与 n² 重简并',
+lead:R`库仑势的特殊性让能量只依赖 n，l 和 m 都“免费”简并。`,
+body:R`<p class="exp-p">解径向方程得 $E_n=-\dfrac{13.6\,\mathrm{eV}}{n^2}$。负号代表束缚，$n\to\infty$ 时趋于 0（电离阈值）。</p>
+<p class="exp-p">给定 $n$，$l$ 可取 $0\sim n-1$，每个 $l$ 有 $2l+1$ 个 $m$，总数 $\sum(2l+1)=n^2$——这就是 $n^2$ 重简并。它是“偶然简并”，根源是库仑势的 $1/r$ 特殊对称性，并非所有中心势都有。</p>
+<p class="exp-p"><b>尺度：</b>$a_0=0.529\,\text{Å}$。基态径向概率峰在 $r=a_0$，但平均半径 $\langle r\rangle=1.5a_0$——两者不是一回事。</p>`,
+sym:[['n','主量子数'],['l','角量子数 0…n−1'],['m','磁量子数 −l…l'],['a₀','玻尔半径']],
+book:'Griffiths §4.2；曾谨言 第 4 章 §4.2；周世勋 §4.2',
+warn:'把 $\langle r\rangle$ 当成“轨道半径”是经典思维。氢原子没有轨道，只有概率云。'}
+],
+
+c5:[
+{h:'角动量只能取某些朝向',
+lead:R`角动量矢量不能随便指，它只能在一个锥面上进动。`,
+body:R`<p class="exp-p">$L^2$ 的本征值是 $\hbar^2l(l+1)$，$L_z$ 的本征值是 $m\hbar$，且 $|m|\le l$。“总长度”$\sqrt{l(l+1)}\hbar$ 大于最大投影 $l\hbar$，所以矢量永远无法完全对齐 z 轴。</p>
+<p class="exp-p">$L_x,L_y$ 与 $L_z$ 不对易：知道 $L_z$ 就不知道另外两个。几何图像就是矢量绕 z 轴进动，方位角完全不确定。</p>
+<p class="exp-p">轨道 $l$ 只能取整数（波函数单值要求）；半整数来自自旋，是另一套自由度。</p>`,
+sym:[['l','轨道量子数'],['m','磁量子数'],['ℏ','角动量自然单位']],
+book:'Griffiths §4.3；曾谨言 第 6 章 §6.1',
+warn:'“长度 √(l(l+1))ℏ 大于最大投影 lℏ”不是矛盾，是量子化的必然，别当成算错。'},
+
+{h:'自旋不是小球在转',
+lead:R`电子自旋 1/2 是内禀自由度，没有经典对应；硬想成“小球自转”会算出表面速度超光速。`,
+body:R`<p class="exp-p">斯特恩–盖拉赫实验：银原子束穿过非均匀磁场分裂成两束，说明磁矩只能取两个值——空间量子化。基态 $l=0$ 无法解释，只能引入 $s=1/2$。</p>
+<p class="exp-p">自旋态是二分量旋量，$S_z$ 本征值 $\pm\hbar/2$。沿任意方向 $\mathbf n$ 测量，结果也只能是 $\pm\hbar/2$，概率由态在两个分量上的分配决定。</p>
+<p class="exp-p">泡利矩阵是“操作自旋的把手”：$\sigma_z$ 对角、$\sigma_x$ 全非对角。所以 z 方向确定时，x 方向完全不确定。</p>`,
+sym:[['s','自旋量子数 1/2'],['m_s','±1/2'],['σ','泡利矩阵'],['旋量','两分量列向量']],
+book:'Griffiths §4.4；曾谨言 第 6 章 §6.2',
+warn:'不要用“自旋转速”算磁矩。$g\approx2$ 是相对论（狄拉克）效应，经典模型给不出来。'},
+
+{h:'角动量相加与全同粒子',
+lead:R`两个角动量合成，总 j 是一串离散值；两个全同粒子交换，波函数只能对称或反对称。`,
+body:R`<p class="exp-p">$j$ 从 $|j_1-j_2|$ 到 $j_1+j_2$ 逐个取。例：两个 $s=1/2$ 合成 $j=0$（单态）与 $j=1$（三重态），$1+3=4$ 个态正好分完。</p>
+<p class="exp-p">全同粒子不可分辨，交换算符本征值只有 $\pm1$：玻色子取 $+$，费米子取 $-$。费米子的反对称要求直接推出泡利原理。</p>`,
+sym:[['CG 系数','耦合基与乘积基之间的变换系数'],['j','总角动量量子数']],
+book:'Griffiths §4.4.3 与第 5 章；曾谨言 第 6 章 §6.3、第 10 章',
+warn:'忽略全同对称性会多算态或少算态，这是原子物理和统计物理最常踩的坑。'}
+],
+
+c6:[
+{h:'微扰就是“轻轻地推一下”',
+lead:R`精确解不出来的体系，拆成“能解的部分 + 小扰动”，按扰动强度逐级修正。`,
+body:R`<p class="exp-p">$\hat H=\hat H_0+\hat H'$，$\hat H_0$ 的谱已知。把 $E$ 和 $|n\rangle$ 展开成 $\hat H'$ 的幂级数，代回本征方程，逐阶比较系数。</p>
+<p class="exp-p">一级能量就是扰动的对角元 $\langle n|H'|n\rangle$——“平均来看这堵墙把地板抬了多高”。二级能量来自“借道”其他态：$\sum_{m\ne n}\dfrac{|\langle m|H'|n\rangle|^2}{E_n^0-E_m^0}$。</p>
+<p class="exp-p"><b>一个很漂亮的结论：</b>基态的分母恒为负，所以二级修正必为负。能级之间互相“排斥”，这就是到处可见的能级反交叉。</p>`,
+sym:[['H′','微扰哈密顿量'],['E_n⁰','零级（未扰）能量'],['⟨m|H′|n⟩','微扰矩阵元']],
+book:'Griffiths §6.1；曾谨言 第 7 章 §7.1；周世勋 §7.1',
+warn:'微扰级数不是万能近似。必须满足 $|H^{\prime}|\ll$ 能隙，否则级数发散，算出来的数没有意义。'},
+
+{h:'简并微扰：先“站队”再修正',
+lead:R`两个房间一样高时，“谁是哪间”没有定义，必须先选一组好的基。`,
+body:R`<p class="exp-p">简并时 $E_n^0-E_m^0=0$，非简并公式的分母爆炸。正确做法：只在简并子空间内把 $H'$ 对角化，解 $\det(H'-\lambda I)=0$。</p>
+<p class="exp-p">得到的本征值就是一级分裂，对应的本征矢就是“正确的零级态”。物理上：微扰会挑出某个特定组合，把简并撕开。</p>
+<p class="exp-p"><b>例子：</b>二维无限深方阱加一个斜势场，二重简并分裂成两条，间距正比于扰动强度。</p>`,
+sym:[['λ','一级能量修正'],['久期方程','det(H′−λI)=0']],
+book:'Griffiths §6.2；曾谨言 第 7 章 §7.2',
+warn:'直接套非简并公式会得到“除以零”。考场上这是硬性扣分点。'},
+
+{h:'变分法：猜一个波函数，求能量上界',
+lead:R`不会解就猜，猜得越像能量越低，而且永远不低于真基态。`,
+body:R`<p class="exp-p">对任意归一化试探函数，$\langle\psi|\hat H|\psi\rangle\ge E_0$。把含参数 $\alpha$ 的试探函数代进去，对 $\alpha$ 求极小，就得到 $E_0$ 的最好上界。</p>
+<p class="exp-p">试探函数必须满足边界条件和对称性；参数越多越贴近真值，也越难算。氦原子基态就是靠这个拿到 $-2.85$ a.u.（实验 $-2.90$）。</p>`,
+sym:[['α','变分参数'],['⟨H⟩','能量期望值（上界）']],
+book:'Griffiths 第 7 章；曾谨言 第 11 章',
+warn:'变分只给上界。激发态要逐个加正交约束，否则会掉回基态。'}
+],
+
+c7:[
+{h:'含时微扰：推秋千的艺术',
+lead:R`只有推的频率对上秋千的固有频率，才能越推越高——这就是共振跃迁。`,
+body:R`<p class="exp-p">设初态 $c_1\approx1$，一阶修正为 $c_2^{(1)}(t)=\dfrac{1}{i\hbar}\int_0^t\langle2|H'(t')|1\rangle e^{i\omega_{21}t'}dt'$。核心是“扰动矩阵元”乘一个快速振荡的相位。</p>
+<p class="exp-p">对简谐扰动，积分给出 $\dfrac{\sin^2[(\omega_{21}-\omega)t/2]}{(\omega_{21}-\omega)^2}$。$t$ 小时 $\propto t^2$（相干积累）；偏离共振时被 $(\Delta)^2$ 压掉。</p>
+<p class="exp-p">这解释了谱线为什么有宽度：作用时间有限 → 频率不必严格相等 → 线型是 sinc²。</p>`,
+sym:[['ω₂₁','(E₂−E₁)/ℏ，跃迁频率'],['c₂','末态振幅'],['|c₂|²','跃迁概率']],
+book:'Griffiths §9.1；曾谨言 第 8 章 §8.1；周世勋 §7.2',
+warn:'一阶微扰要求 $|c_2|^2\ll1$。概率接近 1 时必须用精确解（如拉比振荡）。'},
+
+{h:'费米黄金规则：连续谱的稳定跃迁率',
+lead:R`跃迁到一大堆连续末态时，“每秒跳多少”是常数，不再随时间涨。`,
+body:R`<p class="exp-p">$w=\dfrac{2\pi}{\hbar}|H'_{fi}|^2\rho(E_f)$。三个因子：耦合强度平方、末态密度、$2\pi/\hbar$。</p>
+<p class="exp-p"><b>直观：</b>末态是一条“连续的高速公路”，粒子一旦上路就不回来（不可逆），于是概率随时间线性增长，斜率就是 $w$。</p>
+<p class="exp-p">光电效应截面、β 衰变、原子电离、半导体光吸收，全靠它。</p>`,
+sym:[['ρ(E_f)','末态密度（每单位能量的态数）'],['w','跃迁速率（1/秒）']],
+book:'Griffiths §9.2；曾谨言 第 8 章',
+warn:'离散末态不能用黄金规则，那仍是 $\sin^2$ 振荡。两者别混用。'},
+
+{h:'选择定则：为什么有些跃迁“看不见”',
+lead:R`算符的对称性直接判死刑：积分为零，跃迁概率严格为零。`,
+body:R`<p class="exp-p">偶极跃迁矩阵元 $\langle f|\mathbf r|i\rangle$。$\mathbf r$ 是奇函数（宇称 −1），只有初末态宇称相反时积分才不为零。</p>
+<p class="exp-p">角向部分给出 $\Delta l=\pm1$、$\Delta m=0,\pm1$。所以氢原子 $2s\to1s$ 是禁戒的（两态都偶宇称），只能双光子衰变，寿命长达 0.12 秒——这正是 21 cm 天文观测能用的原因之一。</p>
+<p class="exp-p">谐振子：$x\propto(a+a^\dagger)$ 只连接相邻能级，所以 $\Delta n=\pm1$。</p>`,
+sym:[['宇称','ψ(−r)=±ψ(r)'],['er','偶极算符（奇宇称）']],
+book:'Griffiths §9.3；曾谨言 第 8 章 §8.3',
+warn:'“禁戒”不是绝对不发生，只是高阶（磁偶极、电四极）过程，速率小几个数量级。'}
+],
+
+c8:[
+{h:'截面：靶子的“有效面积”',
+lead:R`截面不是几何面积，是“被打中的概率”折算出来的等效面积。`,
+body:R`<p class="exp-p">入射束流 $I_0$，探测器在 $\theta$ 方向单位时间收到 $dN$，则 $\dfrac{d\sigma}{d\Omega}=\dfrac{dN}{I_0\,d\Omega}$，量纲是面积/球面度。</p>
+<p class="exp-p">量子力学的任务是算散射振幅 $f(\theta)$，$\dfrac{d\sigma}{d\Omega}=|f|^2$。$f$ 是出射球面波的系数，包含势的全部信息。</p>
+<p class="exp-p"><b>类比：</b>往雾里打手电，不同角度看到的光强分布就是微分截面；把所有方向加起来就是总截面。</p>`,
+sym:[['σ','截面（m²）'],['dΩ','立体角元'],['f(θ)','散射振幅（长度）']],
+book:'Griffiths §11.1；曾谨言 第 9 章 §9.1；周世勋 §8.1',
+warn:'动量转移是 $q=2k\sin(\theta/2)$，不是 $k\theta$。这个因子在玻恩近似里到处出现。'},
+
+{h:'分波法：低能只看 s 波',
+lead:R`低能粒子波长很长，“看不清”靶子细节，只感受到球对称的那部分。`,
+body:R`<p class="exp-p">把入射平面波按球谐展开，每一项是一个分波 $l$。$l$ 越大离心势越高，低能粒子进不去，所以只剩 $l=0$（s 波）有贡献。</p>
+<p class="exp-p">每个分波只差一个相移 $\delta_l$：$f=\dfrac1k\sum(2l+1)e^{i\delta_l}\sin\delta_l P_l(\cos\theta)$。相移就是“这个势把该分波的相位推迟或提前了多少”。</p>
+<p class="exp-p"><b>类比：</b>声波波长比障碍物大时会绕过去（衍射），细节被抹平。量子低能散射同理。</p>`,
+sym:[['δ_l','第 l 分波的相移'],['P_l','勒让德多项式'],['k','波数']],
+book:'Griffiths §11.2；曾谨言 第 9 章 §9.2',
+warn:'弹性散射的相移必须是实数。出现复数，说明有吸收或非弹性通道。'},
+
+{h:'玻恩近似：拍一张势的“频谱照片”',
+lead:R`高能或弱势时，散射振幅就是势能的傅里叶变换——你在用粒子给靶子拍频谱照片。`,
+body:R`<p class="exp-p">$f_B(\theta)=-\dfrac{m}{2\pi\hbar^2}\int e^{-i\mathbf q\cdot\mathbf r}V(\mathbf r)\,d^3r$，$\mathbf q$ 是动量转移。这就是三维傅里叶变换。</p>
+<p class="exp-p">推论很直观：势越“陡”，大角度散射越多；势越“平缓”，散射越集中在小角度。汤川势给 $1/(q^2+\mu^2)$；库仑势取 $\mu\to0$ 就退化成卢瑟福公式。</p>`,
+sym:[['q','动量转移矢量'],['μ','屏蔽质量（汤川势）']],
+book:'Griffiths §11.4；曾谨言 第 9 章 §9.3',
+warn:'适用条件是 $|mV_0|/\hbar^2k\ll1$。库仑势直接代入会发散，必须先加屏蔽再取极限。'}
+],
+
+c9:[
+{h:'全同粒子：交换之后什么都没变',
+lead:R`两个电子完全一样，把它们互换，世界不该有任何可观测的区别。`,
+body:R`<p class="exp-p">交换算符 $P_{12}$ 作用后物理结果不变，故 $P_{12}\psi=\lambda\psi$；再作用一次回到原态，$\lambda^2=1$，所以 $\lambda=\pm1$。</p>
+<p class="exp-p">$\lambda=+1$ 是玻色子（光子、声子、⁴He），$\lambda=-1$ 是费米子（电子、质子、³He）。这与自旋挂钩：整数自旋为玻色，半整数自旋为费米。</p>
+<p class="exp-p"><b>类比：</b>两枚完全相同的硬币，说“左边那枚”没有意义；只有“一正一反”这种整体构型才有意义。</p>`,
+sym:[['P₁₂','交换算符'],['λ=±1','对称 / 反对称']],
+book:'Griffiths 第 5 章 §5.1；曾谨言 第 10 章；周世勋 §9.1',
+warn:'全同 ≠ 相似。宏观小球即使一模一样也可分辨（有位置标签），微观粒子没有。'},
+
+{h:'泡利原理：原子世界的座位表',
+lead:R`费米子每个量子态只能坐一个人，于是原子才有壳层、化学才有周期表。`,
+body:R`<p class="exp-p">反对称波函数在两个粒子占同一单态时自动为零（Slater 行列式两行相同）。这就是泡利不相容原理。</p>
+<p class="exp-p">后果：电子从 1s 开始往上填，填满一层再开一层——元素周期性、金属费米面、白矮星不塌缩（电子简并压）都源于此。</p>
+<p class="exp-p">玻色子相反：可以无限挤进同一态 → 玻色–爱因斯坦凝聚、激光、超流。</p>`,
+sym:[['Slater 行列式','反对称化的多粒子波函数'],['简并压','泡利原理撑起的“压力”']],
+book:'Griffiths 第 5 章 §5.1–5.2；曾谨言 第 10 章',
+warn:'泡利原理只约束费米子。把“电子不能同态”套到光子上是错的。'},
+
+{h:'自由电子气：费米球与费米能',
+lead:R`金属里的电子在 T=0 时并不都挤在最低能级，而是从低到高填满一个球。`,
+body:R`<p class="exp-p">态在 k 空间均匀分布，泡利原理要求从 $k=0$ 填到 $k_F$：$N=2\cdot\dfrac{V}{(2\pi)^3}\cdot\dfrac{4\pi}{3}k_F^3$，于是 $k_F=(3\pi^2\rho)^{1/3}$，其中 $\rho=N/V$。</p>
+<p class="exp-p">费米能 $E_F=\hbar^2k_F^2/2m$，典型金属 2–10 eV，对应温度 $10^4$–$10^5$ K。所以室温下电子气几乎完全简并，只有费米面附近约 $kT$ 厚的薄层参与热激发。</p>
+<p class="exp-p">这解释了为什么金属电子比热远小于经典预测——绝大多数电子被泡利原理“冻住”了。</p>`,
+sym:[['k_F','费米波矢'],['E_F','费米能'],['ρ','数密度 N/V（1/m³）']],
+book:'Griffiths 第 5 章 §5.3.1；曾谨言 第 10 章 §10.2',
+warn:'数密度是 $\rho=N/V$，单位 1/m³。写成 $Nq/V$（q 是电荷）量纲就错了。'}
+]
+};
+
 function chapHTML(){
-  const open=ui.chapOpen||{};
+  const open=ui.chapOpen||{}, eopen=ui.expOpen||{};
   const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
+  const nex=CHAPS.reduce((n,c)=>n+((CHAPEXP[c.id]||[]).length),0);
   const cards=CHAPS.map(function(c){
     const isOpen=open[c.id]!==false;
+    const exps=(CHAPEXP[c.id]||[]).map(function(e,i){
+      const key=c.id+'-'+i, on=eopen[key]===true;
+      const syms=(e.sym||[]).map(function(s){return `<div class="symrow"><span class="symk">${s[0]}</span><span class="symv">${s[1]}</span></div>`;}).join('');
+      return `<div class="expcard ${on?'on':''}">
+        <button class="exphead" data-act="exp" data-id="${key}">
+          <span class="expidx">${String(i+1).padStart(2,'0')}</span>
+          <span class="expwrap2"><span class="exptt">${e.h}</span><span class="expsub">${e.lead}</span></span>
+          <span class="expar">${on?'⌃':'⌄'}</span>
+        </button>
+        <div class="expbody ${on?'open':''}">
+          ${e.body}
+          ${syms?`<div class="symbox"><div class="symttl">符号翻译</div>${syms}</div>`:''}
+          <div class="book">📚 课本依据　${e.book}</div>
+          ${e.warn?`<div class="warnb">⚠ ${e.warn}</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
     const list=c.items.map(function(it){
       return `<div class="krow">
         <div class="khead"><span class="kname">${it.t}</span><span class="kf">${it.f}</span></div>
@@ -1334,17 +1633,22 @@ function chapHTML(){
         <div class="chap-count">${c.items.length} 条</div>
         <div class="chap-ar">${isOpen?'⌃':'⌄'}</div>
       </button>
-      <div class="chap-body ${isOpen?'open':''}">${list}</div>
+      <div class="chap-body ${isOpen?'open':''}">
+        <div class="expbar">零基础精讲 <small>点标题逐段展开 · 共 ${(CHAPEXP[c.id]||[]).length} 讲</small></div>
+        ${exps}
+        <div class="expbar" style="margin-top:18px">公式速查 <small>背这一版就够</small></div>
+        ${list}
+      </div>
     </div>`;
   }).join('');
   return `<div class="wrap">
     <div class="hero" style="padding-bottom:4px">
-      <div class="kicker">Syllabus · 考研 140+ 知识体系</div>
+      <div class="kicker">Textbook · 零基础到 140+</div>
       <h1>章节<em>知识点</em></h1>
-      <p class="sub">九章，${total} 条概念：定义、核心公式、技术细节与易错点。先通读建立体系，再回「练习」刷对应题目。</p>
+      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查。每讲先说人话、再给课本依据、最后标考场坑位；看不懂就点开「符号翻译」逐个符号对。</p>
     </div>
     ${cards}
-    <div class="foot">背法：先记每章“核心公式”，再理解“概念解释”；⚠ 条是考场最容易丢分的细节，最后扫一遍。</div>
+    <div class="foot">精讲按“类比 → 逻辑 → 公式 → 依据 → 易错”五段式写；速查表只留能直接抄的结论。</div>
   </div>`;
 }
 
@@ -1989,6 +2293,12 @@ document.addEventListener('click',function(e){
   if(!el) return;
   const act=el.dataset.act;
   if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='exp'){
+    ui.expOpen=ui.expOpen||{};
+    const k=el.dataset.id;
+    ui.expOpen[k]=ui.expOpen[k]!==true;
+    render(); return;
+  }
   if(act==='chap'){
     ui.chapOpen=ui.chapOpen||{};
     const id=el.dataset.id;
