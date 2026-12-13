@@ -116,6 +116,26 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 
 .memo::after{content:"必背";position:absolute;right:12px;top:-9px;font-size:10px;letter-spacing:2px;color:#1B1406;background:linear-gradient(120deg,var(--gold2),#F3E3B6);border-radius:5px;padding:1px 8px;font-weight:700;font-family:"Noto Sans SC",sans-serif}
 .memof{font-size:15px;color:#F8F0DC;line-height:1.9;overflow-x:auto;overflow-y:hidden}
 .memot{margin-top:6px;font-size:12px;color:#C9B889;line-height:1.75;letter-spacing:.2px}
+.qzbox{margin-top:20px;border-top:1px solid rgba(255,255,255,.075);padding-top:15px}
+.qzhead{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+.qztt{font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;color:#F0E4CC}
+.qztt::before{content:"✎";color:var(--gold2);margin-right:7px;font-size:12px}
+.qzmeta{margin-left:auto;font-size:11.5px;color:var(--ink3);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:2px 9px}
+.qzintro{font-size:12.2px;color:#8091A9;line-height:1.8;margin-bottom:10px}
+.qzcard{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 13px;margin-bottom:9px;background:rgba(255,255,255,.022)}
+.qzq{font-size:13px;color:#DCE6F5;line-height:1.85;margin-bottom:9px}
+.qzq b{color:var(--gold2);margin-right:7px;font-family:"Noto Serif SC",serif}
+.qzo{display:flex;flex-direction:column;gap:6px}
+.qzopt{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.085);border-radius:9px;padding:8px 10px;color:#B7C5DA;font-family:inherit;font-size:12.6px;line-height:1.7;cursor:pointer;transition:.15s}
+.qzopt:hover{border-color:rgba(201,162,74,.4);color:#F0E4CC}
+.qzopt:disabled{cursor:default}
+.qzl{flex:none;font-weight:700;color:var(--gold2);font-size:11.5px;border:1px solid rgba(201,162,74,.32);border-radius:4px;padding:0 5px;line-height:1.55}
+.qzopt.ok{border-color:rgba(74,222,128,.55);background:rgba(74,222,128,.1);color:#C8F5D8}
+.qzopt.ok .qzl{border-color:rgba(74,222,128,.5);color:#7BEBA0}
+.qzopt.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.09);color:#F8CBCB}
+.qzopt.bad .qzl{border-color:rgba(248,113,113,.5);color:#F79A9A}
+.qze{margin-top:9px;font-size:12.2px;color:#9FB0C8;line-height:1.85;border-left:2px solid rgba(201,162,74,.42);padding-left:9px}
+.qzscore{margin-top:8px;font-size:12.4px;color:#C9B889;line-height:1.8}
 
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
 .frow:last-child{border-bottom:0}
@@ -1631,6 +1651,95 @@ warn:'数密度是 $\rho=N/V$，单位 1/m³。写成 $Nq/V$（q 是电荷）量
 ]
 };
 
+const QUIZ={
+c1:[
+{q:R`波函数 $\psi(x,t)$ 的物理意义是`,o:[R`粒子在空间中的运动轨迹`,R`概率幅，其模方 $|\psi|^{2}$ 是概率密度`,R`空间中的电场强度`,R`粒子的质量分布`],a:1,e:R`波函数本身是复数概率幅，不直接对应可观测轨迹；测量位置的分布由 $|\psi|^{2}$ 给出。`},
+{q:R`定态 $\psi=\varphi(x)e^{-iEt/\hbar}$ 中，下列哪个量不随时间变化？`,o:[R`$\psi$ 本身`,R`相位的朝向`,R`$|\psi|^{2}$`,R`复数的实部`],a:2,e:R`定态只转相位不改模，故概率密度 $|\psi|^{2}=|\varphi|^{2}$ 恒定；波函数本体的实部、虚部都在变。`},
+{q:R`归一化条件 $\int|\psi|^{2}dx=1$ 的含义是`,o:[R`粒子能量为 1`,R`全空间找到粒子的总概率为 1`,R`波函数处处小于 1`,R`粒子只有一个`],a:1,e:R`这是概率守恒的要求：粒子一定在某处，所有位置概率相加必须等于 1。`},
+{q:R`势能有限处，波函数必须满足`,o:[R`只有 $\psi$ 连续`,R`只有 $\psi'$ 连续`,R`$\psi$ 与 $\psi'$ 都连续`,R`$\psi$ 必须为实函数`],a:2,e:R`由二阶薛定谔方程解的存在性要求；只有 $\delta$ 势这种奇点处 $\psi'$ 才允许跃变。`},
+{q:R`含时薛定谔方程对时间是几阶微分方程？`,o:[R`一阶`,R`二阶`,R`三阶`,R`不含时间导数`],a:0,e:R`$i\hbar\partial_t\psi=\hat H\psi$ 只含一阶时间导数，所以给定初态即可唯一确定之后全部演化。`}
+],
+c2:[
+{q:R`无限深方势阱宽 $a$，基态能量 $E_1=\pi^{2}\hbar^{2}/2ma^{2}$。若盒宽加倍，$E_1$ 变为原来的`,o:[R`$1/2$`,R`$1/4$`,R`$2$ 倍`,R`$4$ 倍`],a:1,e:R`$E_1\propto 1/a^{2}$，宽度加倍则能量除以 4——盒子越大，零点能越低。`},
+{q:R`一维谐振子的零点能是`,o:[R`$0$`,R`$\frac12\hbar\omega$`,R`$\hbar\omega$`,R`$\frac32\hbar\omega$`],a:1,e:R`$E_n=(n+\frac12)\hbar\omega$，$n=0$ 时仍有 $\frac12\hbar\omega$，来自不确定性原理。`},
+{q:R`一维谐振子相邻能级的间距是`,o:[R`随 $n$ 增大而增大`,R`恒为 $\hbar\omega$`,R`恒为 $\frac12\hbar\omega$`,R`随 $n$ 增大而减小`],a:1,e:R`$E_n$ 对 $n$ 是线性的，间距恒为 $\hbar\omega$，这是谐振子独有的“等间距谱”。`},
+{q:R`方势垒厚度加倍，透射系数 $T$ 大致变为原来的`,o:[R`$1/2$`,R`$1/4$`,R`平方`,R`不变`],a:2,e:R`$T\sim e^{-2\kappa a}$，$a\to2a$ 时指数翻倍，所以 $T$ 变为原来的平方（且通常已小到可忽略）。`},
+{q:R`一维 $\delta$ 势阱 $V=-\alpha\delta(x)$ 有几个束缚态？`,o:[R`0 个`,R`1 个`,R`2 个`,R`无穷多个`],a:1,e:R`$\delta$ 阱无论多浅都恰好有一个偶宇称束缚态，$E=-m\alpha^{2}/2\hbar^{2}$。`}
+],
+c3:[
+{q:R`厄米算符的本征值一定是`,o:[R`纯虚数`,R`实数`,R`复数`,R`整数`],a:1,e:R`这是厄米性的直接推论，否则“测出复数能量”没有物理意义。`},
+{q:R`$[\hat x,\hat p]=i\hbar$ 的直接后果是`,o:[R`$\sigma_x\sigma_p\ge\hbar/2$`,R`能量守恒`,R`$\hat x$ 有连续谱`,R`$\hat p$ 不是厄米算符`],a:0,e:R`不对易量不能同时确定，其不确定度之积有下界 $\frac12|\langle[\hat x,\hat p]\rangle|=\hbar/2$。`},
+{q:R`两个算符对易意味着`,o:[R`它们一定相等`,R`存在完备共同本征态，可同时确定`,R`它们都是厄米的`,R`它们都没有本征值`],a:1,e:R`对易 $\Rightarrow$ 有共同本征态组，因而两个力学量能同时取确定值（如 $L^{2}$ 与 $L_z$）。`},
+{q:R`在态 $\psi=\sum c_n\varphi_n$ 上测量力学量 $A$，得到本征值 $a_n$ 的概率是`,o:[R`$|c_n|$`,R`$|c_n|^{2}$`,R`$c_n$`,R`$1/n$`],a:1,e:R`这是广义统计诠释：概率等于展开系数模方，全部概率之和 $\sum|c_n|^{2}=1$。`},
+{q:R`表象变换（换一组完备基）不改变`,o:[R`波函数的具体形式`,R`算符矩阵的具体元素`,R`本征值与迹`,R`基矢的个数`],a:2,e:R`表象变换是幺正变换，本征值、迹、行列式都是不变量，改变的只是“记账方式”。`}
+],
+c4:[
+{q:R`中心力场中，与哈密顿量对易的力学量是`,o:[R`$L_x$ 与 $L_y$`,R`$L^{2}$ 与 $L_z$`,R`$p_x$ 与 $p_y$`,R`$x$ 与 $y$`],a:1,e:R`球对称势下 $L^{2}$、$L_z$ 与 $\hat H$ 两两对易，所以可用 $n,l,m$ 三个量子数标记定态。`},
+{q:R`离心势 $\hbar^{2}l(l+1)/2mr^{2}$ 的作用是`,o:[R`把粒子吸向原点`,R`把 $l\ne0$ 的粒子推离原点`,R`只对 $l=0$ 起作用`,R`与角动量无关`],a:1,e:R`它等效于角向动能折算出的排斥墙，$l\ne0$ 时粒子难以到达 $r=0$；$l=0$ 无此墙。`},
+{q:R`氢原子能级 $E_n$ 依赖于`,o:[R`只依赖 $n$`,R`只依赖 $l$`,R`依赖 $n$ 与 $l$`,R`依赖 $m$`],a:0,e:R`库仑势的特殊对称性使能量只由主量子数决定，$l,m$ 都简并——这是“偶然简并”。`},
+{q:R`$n=2$ 的氢原子态（不计自旋）简并度是`,o:[R`$2$`,R`$3$`,R`$4$`,R`$8$`],a:2,e:R`简并度 $n^{2}=4$：$2s$ 一个 + $2p$ 三个（$m=-1,0,1$）。`},
+{q:R`氢原子基态的平均半径 $\langle r\rangle$ 是`,o:[R`$a_0$`,R`$1.5a_0$`,R`$3a_0$`,R`$0.5a_0$`],a:1,e:R`径向概率峰在 $r=a_0$，但平均值 $\langle r\rangle=1.5a_0$，两者不是同一个概念。`}
+],
+c5:[
+{q:R`角动量量子数为 $l$ 时，$L_z$ 的最大值是`,o:[R`$l\hbar$`,R`$\sqrt{l(l+1)}\hbar$`,R`$(l+1)\hbar$`,R`$l^{2}\hbar$`],a:0,e:R`$m$ 最大取 $l$，故 $L_z^{\max}=l\hbar$；而总长度是 $\sqrt{l(l+1)}\hbar$，永远大于投影。`},
+{q:R`电子的自旋量子数是`,o:[R`$0$`,R`$1/2$`,R`$1$`,R`$3/2$`],a:1,e:R`电子是自旋 $1/2$ 的费米子，$S_z$ 只能取 $\pm\hbar/2$ 两个值。`},
+{q:R`沿任意方向测量电子自旋，可能得到的结果是`,o:[R`$0$ 或 $\hbar$`,R`$\pm\hbar/2$`,R`任意连续值`,R`$\pm\hbar$`],a:1,e:R`自旋 $1/2$ 的空间量子化：任何方向都只有两个投影值，这正是斯特恩–盖拉赫实验看到的两束。`},
+{q:R`两个 $s=1/2$ 的角动量耦合，总角动量量子数 $j$ 可取`,o:[R`只有 $1$`,R`只有 $0$`,R`$0$ 与 $1$`,R`$1/2$ 与 $3/2$`],a:2,e:R`$j$ 从 $|j_1-j_2|=0$ 到 $j_1+j_2=1$，对应单态（1 个）与三重态（3 个），共 4 个态。`},
+{q:R`泡利矩阵 $\sigma_z$ 的本征值是`,o:[R`$\pm1$`,R`$\pm\hbar/2$`,R`$0,1$`,R`$\pm i$`],a:0,e:R`$\sigma_z=\mathrm{diag}(1,-1)$，本征值 $\pm1$；物理自旋 $S_z=\frac{\hbar}{2}\sigma_z$ 的本征值才是 $\pm\hbar/2$。`}
+],
+c6:[
+{q:R`非简并定态微扰的一级能量修正是`,o:[R`$\langle n|H'|n\rangle$`,R`$\sum_{m\ne n}\frac{|\langle m|H'|n\rangle|^{2}}{E_n^{0}-E_m^{0}}$`,R`$\langle n|H_0|n\rangle$`,R`$0$`],a:0,e:R`一级只看扰动在对角元上的平均值；求和那项是二级修正。`},
+{q:R`基态的二级能量修正符号是`,o:[R`恒为正`,R`恒为负`,R`可正可负`,R`恒为零`],a:1,e:R`基态与所有激发态的能隙 $E_0^{0}-E_m^{0}<0$，每一项分母为负、分子非负，故总和为负——能级互相排斥。`},
+{q:R`简并微扰的关键步骤是`,o:[R`直接用非简并公式`,R`在简并子空间内把 $H'$ 对角化`,R`把简并态丢掉一个`,R`先做变分`],a:1,e:R`简并时分母为零，必须先解久期方程 $\det(H'-\lambda I)=0$，选出“正确的零级态”。`},
+{q:R`变分法给出的能量是`,o:[R`基态能量的下界`,R`基态能量的上界`,R`精确值`,R`激发态能量`],a:1,e:R`对任意归一化试探函数 $\langle H\rangle\ge E_0$，所以变分结果只会偏高，越低越接近真值。`},
+{q:R`定态微扰展开适用的条件是`,o:[R`$|H'|$ 远小于能级间隔`,R`$H'$ 必须为零`,R`任意强度都行`,R`只要求 $H'$ 为负`],a:0,e:R`微扰是幂级数展开，只有扰动远小于能隙时级数才收敛，否则要改用精确解或强耦合方法。`}
+],
+c7:[
+{q:R`周期扰动的共振条件是`,o:[R`$\hbar\omega=|E_2-E_1|$`,R`$\omega=0$`,R`$\hbar\omega\gg|E_2-E_1|$`,R`$\omega$ 任意`],a:0,e:R`只有扰动频率与跃迁频率匹配时，振幅才能持续同相叠加，跃迁概率显著增大。`},
+{q:R`共振时，短时间内的跃迁概率随时间的增长近似为`,o:[R`$\propto t$`,R`$\propto t^{2}$`,R`$\propto\sqrt{t}$`,R`与 $t$ 无关`],a:1,e:R`短时 $\sin^{2}(\Delta t/2)\approx(\Delta t/2)^{2}$，故 $P\propto t^{2}$；时间很长且末态连续时才转为线性增长。`},
+{q:R`费米黄金规则适用于`,o:[R`离散末态、短时间`,R`连续末态、长时间`,R`只有二能级系统`,R`只有束缚态`],a:1,e:R`末态连续且过程不可逆时，跃迁概率随时间线性增长，斜率 $w=\frac{2\pi}{\hbar}|H'_{fi}|^{2}\rho(E_f)$ 恒定。`},
+{q:R`电偶极跃迁的角量子数选择定则是`,o:[R`$\Delta l=0$`,R`$\Delta l=\pm1$`,R`$\Delta l=\pm2$`,R`$\Delta l$ 任意`],a:1,e:R`偶极算符是矢量（秩 1 张量），角向积分给出 $\Delta l=\pm1$、$\Delta m=0,\pm1$，且初末态宇称必须相反。`},
+{q:R`氢原子 $2s\to1s$ 是禁戒跃迁，原因是`,o:[R`能量不匹配`,R`两态宇称相同`,R`自旋不匹配`,R`$2s$ 不存在`],a:1,e:R`$2s$ 与 $1s$ 都是偶宇称，偶极算符为奇，积分为零，只能通过双光子等高阶过程衰变。`}
+],
+c8:[
+{q:R`微分截面与散射振幅的关系是`,o:[R`$d\sigma/d\Omega=|f(\theta)|$`,R`$d\sigma/d\Omega=|f(\theta)|^{2}$`,R`$d\sigma/d\Omega=f(\theta)$`,R`$d\sigma/d\Omega=1/|f|^{2}$`],a:1,e:R`散射振幅是概率幅，截面是概率，故取模方。`},
+{q:R`低能粒子被球对称势散射时，主要贡献来自`,o:[R`$l=0$ 的 s 波`,R`$l=1$ 的 p 波`,R`所有分波等权`,R`$l\to\infty$ 的分波`],a:0,e:R`低能时波长长，离心势把 $l\ne0$ 的分波挡在外面，只有 s 波能深入势场区域。`},
+{q:R`玻恩近似的适用条件是`,o:[R`低能、强耦合`,R`高能或弱势`,R`只适用于库仑势`,R`只适用于球方势阱`],a:1,e:R`要求 $|mV_0|/\hbar^{2}k\ll1$；低能强耦合必须用分波法。`},
+{q:R`动量转移 $q$ 与散射角 $\theta$ 的关系是`,o:[R`$q=k\theta$`,R`$q=2k\sin(\theta/2)$`,R`$q=k\sin\theta$`,R`$q=k(1-\cos\theta)$`],a:1,e:R`弹性散射中 $|\mathbf k'-\mathbf k|=2k\sin(\theta/2)$，这个因子在玻恩近似的傅里叶积分里反复出现。`},
+{q:R`库仑势散射的经典结果是`,o:[R`各向同性`,R`卢瑟福公式 $\propto1/\sin^{4}(\theta/2)$`,R`指数衰减`,R`只有前向散射`],a:1,e:R`库仑散射截面在小角发散，这正是卢瑟福公式的特征；量子结果与经典一致。`}
+],
+c9:[
+{q:R`两个费米子交换后，波函数`,o:[R`不变`,R`变号`,R`变为零`,R`变成复数`],a:1,e:R`费米子波函数反对称，交换算符本征值 $-1$；玻色子才是 $+1$。`},
+{q:R`玻色子的自旋是`,o:[R`整数`,R`半整数`,R`只能是 $1/2$`,R`只能是 $0$`],a:0,e:R`自旋–统计定理：整数自旋为玻色子（光子、声子），半整数自旋为费米子（电子、质子）。`},
+{q:R`泡利不相容原理适用于`,o:[R`所有粒子`,R`只适用于费米子`,R`只适用于玻色子`,R`只适用于光子`],a:1,e:R`反对称波函数在两个粒子占同一单态时自动为零，这只对费米子成立；玻色子可以无限聚集在同一态。`},
+{q:R`绝对零度下自由电子气的填充方式是`,o:[R`全部在最低能级`,R`从低到高填满一个费米球`,R`均匀分布在所有能级`,R`只填满最高能级`],a:1,e:R`受泡利原理约束，电子从 $k=0$ 一直填到 $k_F$，球内全满、球外全空。`},
+{q:R`自由电子气中，数密度 $\rho$ 增大时费米波矢 $k_F$`,o:[R`增大`,R`减小`,R`不变`,R`先增后减`],a:0,e:R`$k_F=(3\pi^{2}\rho)^{1/3}$，密度越大费米球越大，费米能也越高。`}
+]
+};
+
+function qzBoxHTML(c){
+  const qs=QUIZ[c.id]||[];
+  if(!qs.length) return '';
+  let best=0;
+  try{ const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}'); best=(m[c.id]&&m[c.id].best)||0; }catch(e){}
+  const cards=qs.map(function(it,i){
+    const opts=it.o.map(function(o,j){
+      return `<button class="qzopt" data-act="qz" data-key="${c.id}-${i}" data-i="${j}"><span class="qzl">${'ABCD'[j]}</span><span class="qzt">${o}</span></button>`;
+    }).join('');
+    return `<div class="qzcard" data-key="${c.id}-${i}">
+      <div class="qzq"><b>${i+1}</b>${it.q}</div>
+      <div class="qzo">${opts}</div>
+      <div class="qze" hidden>${it.e}</div>
+    </div>`;
+  }).join('');
+  return `<div class="qzbox" data-c="${c.id}">
+    <div class="qzhead"><span class="qztt">章节小测 · ${qs.length} 题</span><span class="qzmeta">${best?('上次 '+best+'/'+qs.length):'还没测过'}</span></div>
+    <div class="qzintro">学完这章先别急着走：点选项立刻判对错，错题会给出为什么。</div>
+    <div class="qzlist" hidden>${cards}<div class="qzscore">已答 0 / ${qs.length} · 正确 0</div></div>
+    <button class="btn ghost" data-act="qzstart" data-c="${c.id}" style="width:100%;margin-top:2px">开始小测</button>
+  </div>`;
+}
+
 function chapHTML(){
   const open=ui.chapOpen||{}, eopen=ui.expOpen||{};
   const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
@@ -1674,6 +1783,7 @@ function chapHTML(){
         ${exps}
         <div class="expbar" style="margin-top:18px">公式速查 <small>背这一版就够</small></div>
         ${list}
+        ${qzBoxHTML(c)}
       </div>
     </div>`;
   }).join('');
@@ -2329,6 +2439,48 @@ document.addEventListener('click',function(e){
   if(!el) return;
   const act=el.dataset.act;
   if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act==='qzstart'){
+    const box=el.closest('.qzbox'), l=box.querySelector('.qzlist');
+    l.hidden=false; el.style.display='none';
+    math(l);
+    return;
+  }
+  if(act==='qz'){
+    const card=el.closest('.qzcard');
+    if(card.dataset.done==='1') return;
+    const key=el.dataset.key, i=+el.dataset.i;
+    const cid=key.split('-')[0], idx=+key.split('-')[1];
+    const it=QUIZ[cid][idx];
+    card.dataset.done='1';
+    card.querySelectorAll('.qzopt').forEach(function(b,j){
+      b.disabled=true;
+      if(j===it.a) b.classList.add('ok');
+    });
+    if(i!==it.a) el.classList.add('bad');
+    else card.dataset.ok='1';
+    card.querySelector('.qze').hidden=false;
+    const list=card.closest('.qzbox').querySelector('.qzlist');
+    const qs=QUIZ[cid];
+    const done=list.querySelectorAll('.qzcard[data-done="1"]').length;
+    const okN=list.querySelectorAll('.qzcard[data-ok="1"]').length;
+    const sc=list.querySelector('.qzscore');
+    if(done<qs.length){
+      sc.textContent='已答 '+done+' / '+qs.length+' · 正确 '+okN;
+    }else{
+      let msg = okN===qs.length ? '全对，这一章可以过，去下一章。' : (okN>=qs.length-1 ? '很不错，错的那题点回上面精讲重看一遍。' : (okN>=qs.length-2 ? '刚过及格线，建议把本章精讲再过一遍。' : '先回去把本章精讲通读一遍，再来重测。'));
+      sc.innerHTML='<b style="color:#F0E4CC">'+okN+' / '+qs.length+'</b> · '+msg;
+      try{
+        const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}');
+        const prev=m[cid]||{best:0};
+        if(okN>prev.best) prev.best=okN;
+        m[cid]=prev;
+        localStorage.setItem('qm_quiz_v1',JSON.stringify(m));
+        const meta=card.closest('.qzbox').querySelector('.qzmeta');
+        if(meta) meta.textContent='最高 '+prev.best+'/'+qs.length;
+      }catch(e){}
+    }
+    return;
+  }
   if(act==='exp'){
     ui.expOpen=ui.expOpen||{};
     const k=el.dataset.id;
