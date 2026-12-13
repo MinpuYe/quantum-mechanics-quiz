@@ -1726,6 +1726,16 @@ c9:[
 ]
 };
 
+function qzCredit(ok){
+  try{
+    const k=todayStr();
+    const d=S.days[k]||{n:0,ok:0};
+    d.n=(d.n||0)+1;
+    if(ok) d.ok=(d.ok||0)+1;
+    S.days[k]=d;
+    save();
+  }catch(e){}
+}
 function qzRec(cid){
   let rec={best:0,tries:0,hist:[]};
   try{
@@ -1761,7 +1771,7 @@ function qzBoxHTML(c){
   const meta = rec.tries ? ('最高 '+rec.best+'/'+n+' · 已测 '+rec.tries+' 次') : '还没测过';
   return `<div class="qzbox" data-c="${c.id}" data-n="${n}">
     <div class="qzhead"><span class="qztt">章节小测 · ${n} 题</span><span class="qzmeta">${meta}</span></div>
-    <div class="qzintro">学完这章先别急着走：点选项立刻判对错，错题会给出为什么；可以反复测，每次都记分。</div>
+    <div class="qzintro">学完这章先别急着走：点选项立刻判对错，错题会给出为什么；可以反复测，每次都记分，作答也会计入首页热力图。</div>
     <div class="qzrec">${qzChips(rec.hist,n,6)}</div>
     <div class="qzlist" hidden>${cards}<div class="qzscore">已答 0 / ${n} · 正确 0</div><div class="qzbtnrow" hidden><button class="qzretry" data-act="qzretry" data-c="${c.id}">再测一次 · 打乱选项</button></div></div>
     <button class="btn ghost" data-act="qzstart" data-c="${c.id}" style="width:100%;margin-top:2px">开始小测</button>
@@ -2294,8 +2304,8 @@ function heatmapHTML(weeks){
   const best=cells.reduce((a,c)=>Math.max(a,c.n),0);
   const gap=4;
   const cols=Math.ceil(cells.length/7);
-  const avail=Math.min(880, Math.max(200,(window.innerWidth||900)-96));
-  const size=Math.max(4, Math.min(28, Math.floor((avail-(cols-1)*gap)/cols)));
+  const avail=Math.min(800, Math.max(180,(window.innerWidth||900)-96));
+  const size=Math.max(4, Math.min(23, Math.floor((avail-14-(cols-1)*gap)/cols)));
   let months='', last=-1;
   for(let c=0;c<cols;c++){
     const cell=cells[c*7];
@@ -2386,7 +2396,7 @@ function fitHeat(){
     const w=box? box.clientWidth : 0;
     if(!w) continue;
     const gap=4;
-    const size=Math.max(4, Math.min(30, Math.floor((w-(cols-1)*gap)/cols)));
+    const size=Math.max(4, Math.min(23, Math.floor((w-14-(cols-1)*gap)/cols)));
     g.style.gridAutoColumns=size+'px';
     g.style.gridTemplateRows='repeat(7,'+size+'px)';
     const m=box.querySelector('.hm-months');
@@ -2489,6 +2499,7 @@ document.addEventListener('click',function(e){
     });
     if(oi!==it.a) el.classList.add('bad');
     else card.dataset.ok='1';
+    qzCredit(card.dataset.ok==='1');
     card.querySelector('.qze').hidden=false;
     const done=list.querySelectorAll('.qzcard[data-done="1"]').length;
     const okN=list.querySelectorAll('.qzcard[data-ok="1"]').length;
