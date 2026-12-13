@@ -136,6 +136,15 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#fff 10%,var(--gold2) 
 .qzopt.bad .qzl{border-color:rgba(248,113,113,.5);color:#F79A9A}
 .qze{margin-top:9px;font-size:12.2px;color:#9FB0C8;line-height:1.85;border-left:2px solid rgba(201,162,74,.42);padding-left:9px}
 .qzscore{margin-top:8px;font-size:12.4px;color:#C9B889;line-height:1.8}
+.qzrec{margin:9px 0 2px;display:flex;flex-wrap:wrap;gap:6px}
+.qzrec:empty{display:none}
+.qchip{font-size:11.3px;color:#8FA2BC;border:1px solid rgba(255,255,255,.11);border-radius:7px;padding:3px 8px;line-height:1.5;background:rgba(255,255,255,.022)}
+.qchip.good{border-color:rgba(74,222,128,.4);color:#A8E8BF}
+.qchip.mid{border-color:rgba(201,162,74,.4);color:#DCC28C}
+.qchip.bad{border-color:rgba(248,113,113,.38);color:#EFAFAF}
+.qzbtnrow{margin-top:10px;display:flex;gap:8px}
+.qzretry{flex:1;background:rgba(201,162,74,.12);border:1px solid rgba(201,162,74,.45);border-radius:9px;color:#EBD9A8;font-family:inherit;font-size:12.6px;padding:9px 0;cursor:pointer;transition:.18s}
+.qzretry:hover{background:rgba(201,162,74,.2);color:#FFF3D8}
 
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
 .frow:last-child{border-bottom:0}
@@ -1717,14 +1726,31 @@ c9:[
 ]
 };
 
+function qzRec(cid){
+  let rec={best:0,tries:0,hist:[]};
+  try{
+    const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}');
+    const r=m[cid]||{};
+    rec.best=r.best||0;
+    rec.hist=Array.isArray(r.hist)?r.hist:[];
+    rec.tries=(r.tries!=null)?r.tries:rec.hist.length;
+  }catch(e){}
+  return rec;
+}
+function qzChips(hist,n,limit){
+  const h=(hist||[]).slice(-(limit||6)).reverse();
+  return h.map(function(a){
+    const cls=a.ok===n?'good':(a.ok>=n-1?'mid':'bad');
+    return `<span class="qzchip ${cls}">${a.d} · ${a.ok}/${n}</span>`;
+  }).join('');
+}
 function qzBoxHTML(c){
   const qs=QUIZ[c.id]||[];
   if(!qs.length) return '';
-  let best=0;
-  try{ const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}'); best=(m[c.id]&&m[c.id].best)||0; }catch(e){}
+  const n=qs.length, rec=qzRec(c.id);
   const cards=qs.map(function(it,i){
     const opts=it.o.map(function(o,j){
-      return `<button class="qzopt" data-act="qz" data-key="${c.id}-${i}" data-i="${j}"><span class="qzl">${'ABCD'[j]}</span><span class="qzt">${o}</span></button>`;
+      return `<button class="qzopt" data-act="qz" data-key="${c.id}-${i}" data-oi="${j}" data-i="${j}"><span class="qzl">${'ABCD'[j]}</span><span class="qzt">${o}</span></button>`;
     }).join('');
     return `<div class="qzcard" data-key="${c.id}-${i}">
       <div class="qzq"><b>${i+1}</b>${it.q}</div>
@@ -1732,10 +1758,12 @@ function qzBoxHTML(c){
       <div class="qze" hidden>${it.e}</div>
     </div>`;
   }).join('');
-  return `<div class="qzbox" data-c="${c.id}">
-    <div class="qzhead"><span class="qztt">章节小测 · ${qs.length} 题</span><span class="qzmeta">${best?('上次 '+best+'/'+qs.length):'还没测过'}</span></div>
-    <div class="qzintro">学完这章先别急着走：点选项立刻判对错，错题会给出为什么。</div>
-    <div class="qzlist" hidden>${cards}<div class="qzscore">已答 0 / ${qs.length} · 正确 0</div></div>
+  const meta = rec.tries ? ('最高 '+rec.best+'/'+n+' · 已测 '+rec.tries+' 次') : '还没测过';
+  return `<div class="qzbox" data-c="${c.id}" data-n="${n}">
+    <div class="qzhead"><span class="qztt">章节小测 · ${n} 题</span><span class="qzmeta">${meta}</span></div>
+    <div class="qzintro">学完这章先别急着走：点选项立刻判对错，错题会给出为什么；可以反复测，每次都记分。</div>
+    <div class="qzrec">${qzChips(rec.hist,n,6)}</div>
+    <div class="qzlist" hidden>${cards}<div class="qzscore">已答 0 / ${n} · 正确 0</div><div class="qzbtnrow" hidden><button class="qzretry" data-act="qzretry" data-c="${c.id}">再测一次 · 打乱选项</button></div></div>
     <button class="btn ghost" data-act="qzstart" data-c="${c.id}" style="width:100%;margin-top:2px">开始小测</button>
   </div>`;
 }
@@ -2448,37 +2476,75 @@ document.addEventListener('click',function(e){
   if(act==='qz'){
     const card=el.closest('.qzcard');
     if(card.dataset.done==='1') return;
-    const key=el.dataset.key, i=+el.dataset.i;
-    const cid=key.split('-')[0], idx=+key.split('-')[1];
+    const box=card.closest('.qzbox');
+    const list=box.querySelector('.qzlist');
+    const key=el.dataset.key, oi=+el.dataset.oi;
+    const cid=box.dataset.c, idx=+key.split('-')[1];
     const it=QUIZ[cid][idx];
+    const n=QUIZ[cid].length;
     card.dataset.done='1';
-    card.querySelectorAll('.qzopt').forEach(function(b,j){
+    card.querySelectorAll('.qzopt').forEach(function(b){
       b.disabled=true;
-      if(j===it.a) b.classList.add('ok');
+      if(+b.dataset.oi===it.a) b.classList.add('ok');
     });
-    if(i!==it.a) el.classList.add('bad');
+    if(oi!==it.a) el.classList.add('bad');
     else card.dataset.ok='1';
     card.querySelector('.qze').hidden=false;
-    const list=card.closest('.qzbox').querySelector('.qzlist');
-    const qs=QUIZ[cid];
     const done=list.querySelectorAll('.qzcard[data-done="1"]').length;
     const okN=list.querySelectorAll('.qzcard[data-ok="1"]').length;
     const sc=list.querySelector('.qzscore');
-    if(done<qs.length){
-      sc.textContent='已答 '+done+' / '+qs.length+' · 正确 '+okN;
+    if(done<n){
+      sc.textContent='已答 '+done+' / '+n+' · 正确 '+okN;
     }else{
-      let msg = okN===qs.length ? '全对，这一章可以过，去下一章。' : (okN>=qs.length-1 ? '很不错，错的那题点回上面精讲重看一遍。' : (okN>=qs.length-2 ? '刚过及格线，建议把本章精讲再过一遍。' : '先回去把本章精讲通读一遍，再来重测。'));
-      sc.innerHTML='<b style="color:#F0E4CC">'+okN+' / '+qs.length+'</b> · '+msg;
+      let msg = okN===n ? '全对，这一章可以过，去下一章。' : (okN>=n-1 ? '很不错，错的那题点回上面精讲重看一遍。' : (okN>=n-2 ? '刚过及格线，建议把本章精讲再过一遍。' : '先回去把本章精讲通读一遍，再来重测。'));
+      sc.innerHTML='<b style="color:#F0E4CC">'+okN+' / '+n+'</b> · '+msg;
+      const btnrow=list.querySelector('.qzbtnrow');
+      if(btnrow){ btnrow.hidden=false; math(btnrow); }
       try{
+        const d=new Date();
+        const stamp=(d.getMonth()+1)+'-'+d.getDate()+' '+(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
         const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}');
-        const prev=m[cid]||{best:0};
+        const prev=m[cid]||{best:0,tries:0,hist:[]};
+        prev.hist=Array.isArray(prev.hist)?prev.hist:[];
+        prev.hist.push({d:stamp, ok:okN});
+        if(prev.hist.length>40) prev.hist=prev.hist.slice(-40);
+        prev.tries=(prev.tries||prev.hist.length-1)+1;
         if(okN>prev.best) prev.best=okN;
         m[cid]=prev;
         localStorage.setItem('qm_quiz_v1',JSON.stringify(m));
-        const meta=card.closest('.qzbox').querySelector('.qzmeta');
-        if(meta) meta.textContent='最高 '+prev.best+'/'+qs.length;
+        const meta=box.querySelector('.qzmeta');
+        if(meta) meta.textContent='最高 '+prev.best+'/'+n+' · 已测 '+prev.tries+' 次';
+        const rc=box.querySelector('.qzrec');
+        if(rc) rc.innerHTML=qzChips(prev.hist,n,6);
       }catch(e){}
     }
+    return;
+  }
+  if(act==='qzretry'){
+    const box=el.closest('.qzbox');
+    const list=box.querySelector('.qzlist');
+    list.querySelectorAll('.qzcard').forEach(function(card){
+      delete card.dataset.done;
+      delete card.dataset.ok;
+      card.querySelector('.qze').hidden=true;
+      const qzo=card.querySelector('.qzo');
+      const opts=[].slice.call(qzo.querySelectorAll('.qzopt'));
+      opts.forEach(function(b){ b.disabled=false; b.classList.remove('ok','bad'); });
+      // 打乱顺序（保留 data-oi 映射，判分不受影响）
+      for(let i=opts.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        const t=opts[i]; opts[i]=opts[j]; opts[j]=t;
+      }
+      opts.forEach(function(b){ qzo.appendChild(b); });
+      // 字母标签按新位置重排，保证 A/B/C/D 与选项框一致
+      [].slice.call(qzo.querySelectorAll('.qzopt')).forEach(function(b,k){
+        const lb=b.querySelector('.qzl'); if(lb) lb.textContent='ABCD'[k];
+      });
+    });
+    const sc=list.querySelector('.qzscore');
+    sc.textContent='已答 0 / '+box.dataset.n+' · 正确 0';
+    const btnrow=list.querySelector('.qzbtnrow');
+    if(btnrow) btnrow.hidden=true;
     return;
   }
   if(act==='exp'){
