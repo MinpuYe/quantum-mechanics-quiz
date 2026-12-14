@@ -627,6 +627,39 @@ body.fxoff .rv{opacity:1!important;transform:none!important;filter:none!importan
 .maphint{margin-left:auto;opacity:.62}
 @media (max-width:760px){.mapwrap{height:470px}.maphint{display:none}}
 @media print{.mapwrap{height:420px}}
+
+/* ===== 大题五步法 ===== */
+.mpanel{padding:26px 30px 20px}
+.msteps{display:flex;flex-direction:column}
+.mstep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid rgba(150,140,255,.10)}
+.mstep:first-child{border-top:0;padding-top:4px}
+.mstep:last-child{padding-bottom:4px}
+.msn{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:31px;line-height:1.05;color:transparent;-webkit-text-stroke:1px rgba(196,178,255,.55);text-align:right;padding-top:2px}
+.mstep h4{margin:0 0 9px;font-size:15.4px;line-height:1.5;font-weight:600;color:#EDE9FF;letter-spacing:.01em}
+.mstep p{margin:0;font-size:13.3px;line-height:1.95;color:var(--ink3)}
+.mstep p b{color:var(--gold2);font-weight:600}
+.mf{margin-top:13px;padding:11px 15px;border-left:2px solid rgba(140,121,255,.42);background:linear-gradient(90deg,rgba(120,100,255,.07),rgba(120,100,255,0));border-radius:0 10px 10px 0;overflow-x:auto}
+.mf .katex-display{margin:.15em 0}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.mg{padding:13px 15px;border:1px solid rgba(150,140,255,.12);border-radius:12px;background:rgba(255,255,255,.018)}
+.mg b{display:block;font-size:12.9px;font-weight:600;color:#D9D0FF;margin-bottom:5px;letter-spacing:.01em}
+.mg .mt{display:block;font-size:12.5px;line-height:1.85;color:var(--ink3)}
+.mtxt p{margin:0 0 10px;font-size:13.4px;line-height:1.95;color:var(--ink2)}
+.mtxt p b{color:var(--gold2);font-weight:600;font-family:"Noto Serif SC",Georgia,serif}
+.mtxt p.mtip{margin-top:14px;margin-bottom:0;padding-top:12px;border-top:1px dashed rgba(150,140,255,.16);font-size:12.4px;line-height:1.9;color:var(--ink3)}
+.mvar{margin-top:6px}
+.mvar li{display:flex;gap:12px;padding:13px 0;border-top:1px solid rgba(150,140,255,.09);font-size:13.2px;line-height:1.85;color:var(--ink3)}
+.mvar li:first-child{border-top:0}
+.mvar li i{flex:0 0 22px;height:22px;border-radius:7px;border:1px solid rgba(140,121,255,.4);color:var(--gold2);font-size:11.5px;font-style:normal;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.mvar li b{color:#E4DEFF;font-weight:600}
+@media (max-width:760px){
+  .mpanel{padding:20px 17px 14px}
+  .mstep{grid-template-columns:34px minmax(0,1fr);gap:11px;padding:18px 0}
+  .msn{font-size:23px}
+  .mgrid{grid-template-columns:1fr}
+  .mf{padding:10px 11px}
+  .mf .katex{font-size:.86em}
+}
 </style>
 </head>
 <body>
@@ -1521,6 +1554,7 @@ function tabsHTML(){
   return `<div class="tabs">
     <button class="tab ${t==='home'?'on':''}" data-act="tab" data-v="home">练习</button>
     <button class="tab ${t==='chap'?'on':''}" data-act="tab" data-v="chap">章节</button>
+    <button class="tab ${t==='met'?'on':''}" data-act="tab" data-v="met">模板</button>
     <button class="tab ${t==='map'?'on':''}" data-act="tab" data-v="map">星图</button>
     <button class="tab ${t==='lab'?'on':''}" data-act="tab" data-v="lab">模型</button>
     <button class="tab ${t==='papers'?'on':''}" data-act="tab" data-v="papers">真题卷</button>
@@ -2742,6 +2776,7 @@ function render(){
   else if(ui.tab==='papers') body = papersHTML();
   else if(ui.tab==='mats') body = matsHTML();
   else if(ui.tab==='chap') body = chapHTML();
+  else if(ui.tab==='met') body = methodHTML();
   else if(ui.tab==='map') body = mapHTML();
   else if(ui.tab==='lab') body = labHTML();
   else if(ui.tab==='hw') body = hwHTML();
@@ -3599,6 +3634,81 @@ const LAB = [
     note:'一次只放一个粒子，落点是随机的；累积上千个之后，干涉条纹自己浮现。单个粒子不“干涉”，是概率幅在干涉。',
     opts:[] }
 ];
+/* ================== 大题五步法 ================== */
+function methodHTML(){
+  const steps = [
+    {n:'①', t:'先定“势能长什么样”',
+     p:R`别急着写方程。先把 $V(x)$ 画出来，把 $E$ 的水平线叠上去：交点就是经典折返点，允许区里解是振荡的，禁区里解是指数的。这一步决定了后面每一步长什么样。`,
+     f:R`$$\hat H=-\frac{\hbar^{2}}{2m}\frac{d^{2}}{dx^{2}}+V(x),\qquad \hat H\psi=E\psi$$`},
+    {n:'②', t:'分区写通解，该扔的项立刻扔',
+     p:R`按 $V$ 的分段把 $x$ 轴切开，每段写一个通解。$E\gt V$ 用 $e^{\pm ikx}$（或 $\sin$、$\cos$），$E\lt V$ 用 $e^{\pm\kappa x}$，并且当场丢掉会让 $\psi$ 发散的那一项——波函数必须有限，这句话要写在卷子上。`,
+     f:R`$$k=\frac{\sqrt{2m(E-V)}}{\hbar},\qquad \kappa=\frac{\sqrt{2m(V-E)}}{\hbar}$$`},
+    {n:'③', t:'边界条件 → 量子化',
+     p:R`把每段接起来：$\psi$ 连续；$V$ 有限处 $\psi^{\prime}$ 也连续；无限高墙直接 $\psi=0$；只有 $\delta$ 势会让 $\psi^{\prime}$ 跳一步。方程个数刚好等于未知系数个数，令行列式为零，量子化条件就出来了。`,
+     f:R`$$\psi(a^{+})=\psi(a^{-}),\qquad \psi^{\prime}(a^{+})-\psi^{\prime}(a^{-})=\frac{2m\alpha}{\hbar^{2}}\psi(a)$$`},
+    {n:'④', t:'解出能级，再把常数归一化',
+     p:R`由超越方程解出 $k_n$ 或 $\kappa$，代回得 $E_n$；再用归一化定常数。评分点常常就压在这两行上：能级表达式和归一化系数，写不全就扣分。`,
+     f:R`$$\int_{-\infty}^{\infty}|\psi|^{2}dx=1,\qquad E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}$$`},
+    {n:'⑤', t:'算一个可观测量，说一句物理',
+     p:R`$\langle x\rangle$、$\langle p\rangle$、$\Delta x$、某区间概率、跃迁矩阵元，任选一个算出来。最后一句回答“为什么”：节点数随 $n$ 增加、$n\to\infty$ 回到经典、概率能漏进禁区——130 与 140 的差别往往就在这一句。`,
+     f:R`$$\langle A\rangle=\int \psi^{*}\hat A\psi\,dx,\qquad \Delta x\,\Delta p\ge\frac{\hbar}{2}$$`}
+  ];
+  const appr = [
+    [R`非相对论`, R`$v\ll c$，忽略精细结构与自旋–轨道耦合。考纲范围内的哈密顿量就是 $\frac{p^{2}}{2m}+V$。`],
+    [R`单粒子 · 外场固定`, R`不处理多体关联，也不考虑场被原子反作用改变；氢原子只解一个电子在库仑场里的运动。`],
+    [R`定态`, R`$V$ 不显含 $t$，取 $\psi=\varphi(x)e^{-iEt/\hbar}$。含时题不适用，要回到完整的含时方程。`],
+    [R`微扰小量`, R`$|\langle m|H^{\prime}|n\rangle|\ll|E_m-E_n|$。判据不是“$V^{\prime}$ 很小”，而是“矩阵元远小于能隙”。`],
+    [R`变分`, R`$E[\varphi]=\frac{\langle\varphi|H|\varphi\rangle}{\langle\varphi|\varphi\rangle}\ge E_0$；试探函数必须先满足边界条件，否则上下界不成立。`],
+    [R`WKB / 玻恩`, R`WKB 要求波长缓变，$|d\lambda/dx|\ll1$；玻恩要求散射波远小于入射波，即弱散射。`]
+  ];
+  const vars = [
+    [R`A`, R`一维束缚态（方阱 · 谐振子 · $\delta$ 势）`, R`骨架一字不改，只换 $V(x)$ 与边界。谐振子用代数法（$a$、$a^{\dagger}$）比解微分方程快得多，考场上优先。`],
+    [R`B`, R`微扰与变分`, R`把 $H$ 拆成 $H_0+H^{\prime}$，一阶能修 $E_n^{(1)}=\langle n|H^{\prime}|n\rangle$；变分则对参数求极小，用 $\partial E/\partial\lambda=0$。`],
+    [R`C`, R`中心力场 / 氢原子`, R`分离变量 $\psi=R(r)Y_{lm}$，令 $u=rR$ 把径向方程化成一维；边界在 $r\to0$ 与 $r\to\infty$ 两处，别只写一个。`]
+  ];
+  let s = '';
+  for(let i=0;i<steps.length;i++){
+    s += '<div class="mstep"><div class="msn">' + steps[i].n + '</div><div>'
+      + '<h4>' + steps[i].t + '</h4><p>' + steps[i].p + '</p>'
+      + '<div class="mf">' + steps[i].f + '</div></div></div>';
+  }
+  let a = '';
+  for(let i=0;i<appr.length;i++){
+    a += '<div class="mg"><b>' + appr[i][0] + '</b><div class="mt">' + appr[i][1] + '</div></div>';
+  }
+  let v = '';
+  for(let i=0;i<vars.length;i++){
+    v += '<li><i>' + vars[i][0] + '</i><span><b>' + vars[i][1] + '</b>　' + vars[i][2] + '</span></li>';
+  }
+  const skel = [
+    R`建坐标、画势能、写出 $\hat H$ 与定态方程，声明用的是哪几个近似。`,
+    R`分区写通解，明确写出“舍去哪一项、为什么舍”。`,
+    R`列边界条件，写成方程组，令系数行列式为零。`,
+    R`解量子化条件得能级，归一化定系数。`,
+    R`算一个期望值或概率，末句写物理意义。`
+  ];
+  let k = '';
+  for(let i=0;i<skel.length;i++){
+    k += '<p><b>（' + (i+1) + '）</b>' + skel[i] + '</p>';
+  }
+  return '<div class="wrap">'
+    + '<div class="hero"><div class="kicker">TEMPLATE · 一条链套所有大题</div>'
+    + '<h1>大题<em>五步法</em></h1>'
+    + '<p class="sub">量子力学的计算大题，八成是同一条链的变体：定势能 → 分区写解 → 边界定量子化 → 归一化 → 算期望值再说物理。把这条链背到能默写，考场上先写标题句，步骤分就跑不掉。</p></div>'
+    + '<div class="panel mpanel"><div class="msteps">' + s + '</div></div>'
+    + '<div class="panel"><div class="ptitle">每一步站在哪个近似上</div><div class="mgrid">' + a + '</div></div>'
+    + '<div class="panel"><div class="ptitle">考场答题骨架 <small>可直接抄，先写标题句</small></div>'
+      + '<div class="mtxt">' + k
+      + '<p class="mtip">评分点通常藏在五段的标题句里：先写“① 定势能”“② 分区”，再往里填公式，比堆一屏式子更容易拿分。</p>'
+      + '</div></div>'
+    + '<div class="panel"><div class="ptitle">三个变体，骨架不变</div><ul class="list mvar">' + v + '</ul></div>'
+    + '<div class="panel"><div class="ptitle">这一页怎么用三遍</div><div class="mtxt">'
+      + '<p><b>第一遍 · 照着抄</b>　拿一道无限深势阱的题，对着五步一格一格填，不准跳步。</p>'
+      + '<p><b>第二遍 · 遮住写</b>　把公式全遮住，只留五个标题，自己把每一步的式子写出来。</p>'
+      + '<p><b>第三遍 · 掐表</b>　15 分钟默写整条链加六个近似，写不出的那一格就是今晚要补的。</p>'
+      + '</div></div>'
+    + '</div>';
+}
 
 function labHTML(){
   let out = '';
