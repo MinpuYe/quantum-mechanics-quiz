@@ -660,6 +660,23 @@ body.fxoff .rv{opacity:1!important;transform:none!important;filter:none!importan
   .mf{padding:10px 11px}
   .mf .katex{font-size:.86em}
 }
+
+/* ===== 章节位置 + 踩过的坑 ===== */
+.posbox{position:relative;margin:2px 0 16px;padding:10px 14px 10px 15px;border-left:2px solid rgba(140,121,255,.55);border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(120,100,255,.075),rgba(120,100,255,0));font-size:13.2px;line-height:1.95;color:var(--ink2)}
+.poslb{margin-bottom:5px;font-size:11px;letter-spacing:.12em;color:var(--gold2);opacity:.85}
+.pitbox{margin-top:6px;border-top:1px solid rgba(150,140,255,.08)}
+.pitrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;padding:10px 2px;border-bottom:1px solid rgba(150,140,255,.07)}
+.pitrow:last-child{border-bottom:0}
+.pitrow>div{display:flex;gap:8px;font-size:12.9px;line-height:1.85}
+.pitrow i{flex:0 0 auto;font-style:normal;font-size:12px;line-height:1.9;opacity:.9}
+.pw{color:#C99AA6}
+.pw i{color:#E0778A}
+.pr{color:var(--ink2)}
+.pr i{color:#7ED3A6}
+@media (max-width:760px){
+  .pitrow{grid-template-columns:1fr;gap:4px;padding:11px 2px}
+  .posbox{font-size:12.7px;padding:9px 12px 9px 13px}
+}
 </style>
 </head>
 <body>
@@ -2143,10 +2160,103 @@ function qzBoxHTML(c){
   </div>`;
 }
 
+
+/* ===== 每章位置 + 踩过的坑 ===== */
+const CHPOS={
+c1:R`全书的语法层。后面每一章都在解这同一个方程，只是换势能、换坐标、换近似；这里含糊，后面全是背公式。`,
+c2:R`第一个能完整求解的战场。它把 c1 的语言变成能算的能级与波函数，同时充当微扰、散射、隧穿的零级模型。`,
+c3:R`从“解方程”转向“问问题”的枢纽。算符与对易关系决定哪些量能同时确定，角动量、微扰、测量问题全建在这一层。`,
+c4:R`三维版的 c2，也是原子物理的入口。球对称把它拆成径向方程加球谐函数，氢原子能级是整本书的标尺。`,
+c5:R`把旋转对称性变成代数。角动量量子化加自旋，是光谱、磁共振、全同粒子三条线的共同底座。`,
+c6:R`解不动的时候怎么办。九成真题的势能都没有解析解，微扰与变分是把 c2、c4 的结果推到真实系统的桥。`,
+c7:R`从“能级在哪”转向“怎么跳过去”。谱线强度、选择定则、激光与跃迁速率，全部落在这一章。`,
+c8:R`从束缚态走进连续谱。它回答“打进去会怎样”，是核物理与粒子物理唯一通用的实验语言。`,
+c9:R`多粒子世界的门票。交换对称性一进来，泡利原理、周期表、白矮星压力就都能算了。`
+};
+
+const PITFALLS={
+c1:[
+[R`ψ 必须处处光滑可导。`,R`ψ 连续；ψ′ 只在 $V$ 有限处连续，无限高墙与 δ 势处它会跳，可导不是公理。`],
+[R`归一化会把 ψ 变成无量纲的数。`,R`一维 ψ 仍带 $L^{-1/2}$ 的量纲，归一化只保证总概率为 1。`],
+[R`定态就是“什么都不随时间变”。`,R`ψ 带 $e^{-iEt/\hbar}$，相位一直在转；恒定的只是 $|\psi|^{2}$。`],
+[R`波函数摊开，说明粒子被拉成了一团云。`,R`摊开的是概率幅；每次测量仍得到一个点，重复测量才显出分布。`],
+[R`薛定谔方程能从经典波动方程推出来。`,R`它是基本假设：de Broglie 关系加算符替换构造，对错只由实验裁决。`]
+],
+c2:[
+[R`无限深阱的基态能量为零。`,R`$E_{1}=\pi^{2}\hbar^{2}/2ma^{2}>0$，零点能是不确定关系的直接后果。`],
+[R`阱宽加倍，能级减半。`,R`$E\propto 1/a^{2}$，阱宽加倍，能级降到四分之一。`],
+[R`谐振子基态 $E=0$，可以停在阱底。`,R`$E_{0}=\hbar\omega/2$，永远停不下去。`],
+[R`垒宽加倍，透射率减半。`,R`$T\propto e^{-2\kappa a}$ 是指数，垒宽加倍是数量级下跌，不是折半。`],
+[R`隧穿时粒子“借”了能量，垒内动能变负。`,R`能量守恒；垒内“动能项为负”只说明经典图像失效，不是真借了能量。`]
+],
+c3:[
+[R`厄米算符的本征值可以是复数。`,R`必为实数，且不同本征值的本征函数彼此正交。`],
+[R`两个厄米算符一定能同时确定。`,R`必须对易；$[A,B]\neq 0$ 时不存在共同本征态。`],
+[R`$[x,p]=0$，位置和动量互不干扰。`,R`$[x,p]=i\hbar$，这正是 $\Delta x\Delta p\ge\hbar/2$ 的来源。`],
+[R`不确定关系是仪器精度不够造成的。`,R`它是同一态上的统计散布，与仪器无关；理想仪器也破不了。`],
+[R`期望值就是某次测量一定会得到的值。`,R`单次测量只能得到某个本征值，期望值只是大量重复的平均。`]
+],
+c4:[
+[R`氢原子基态是 $l=1$ 的态。`,R`基态是 1s：$n=1,\ l=0,\ m=0$。`],
+[R`径向函数 $R(r)$ 在原点必须为零。`,R`有限即可；真正在原点为零的是 $u=rR$。`],
+[R`任何中心力场都有 $l$ 简并。`,R`只有纯库仑 $1/r$ 才有偶然简并，屏蔽或非 $1/r$ 一律解除。`],
+[R`角动量的大小可以取 $l\hbar$。`,R`$|L|=\sqrt{l(l+1)}\hbar$；$L_{z}$ 最大只能取 $l\hbar$。`],
+[R`电子在原子里有确定的圆形轨道。`,R`没有轨道，只有概率云；$\langle L\rangle$ 可以非零，但轨迹不存在。`]
+],
+c5:[
+[R`自旋是电子自己绕轴旋转。`,R`内禀自由度，没有经典对应；按经典转速估算，表面速度会远超光速。`],
+[R`自旋 1/2 的 $S_{z}$ 本征值是 $0$ 和 $\hbar$。`,R`是 $\pm\hbar/2$，两个态，没有零。`],
+[R`$j=l+s$ 只有一种耦合方式。`,R`$j=|l-s|,\dots,l+s$，取值不止一个。`],
+[R`两个自旋 1/2 只能组成三重态。`,R`三重态（对称）加单态（反对称），一共四个态。`],
+[R`全同粒子“分不清”只是实验分辨率的问题。`,R`交换后态必须对称或反对称，是原理性限制，泡利排斥与交换能都由它来。`]
+],
+c6:[
+[R`微扰论对任意强度的扰动都收敛。`,R`它通常是渐近级数，判据是 $|\langle m|H^{\prime}|n\rangle|\ll|E_{m}-E_{n}|$。`],
+[R`一阶修正同时给出能量和波函数。`,R`一阶只改能量；波函数的一阶修正来自求和，能量的二阶项才用到它。`],
+[R`简并时直接套非简并公式。`,R`先在简并子空间里对角化 $H^{\prime}$ 挑“好”基，否则分母为零。`],
+[R`变分得到的能量就是基态能量。`,R`$E[\varphi]\ge E_{0}$ 只是上界；试探函数恰好是基态时才取等号。`],
+[R`一阶修正为零，说明微扰没有影响。`,R`那只说明对角元为零；二阶修正一般不为零，除非有对称性保护。`]
+],
+c7:[
+[R`跃迁概率正比于 $t$。`,R`短时 $\propto t^{2}$；只有进入黄金规则的长时区才 $\propto t$。`],
+[R`黄金规则对任意长的时间都成立。`,R`要求 $t\gg\hbar/\Delta E$ 且远小于寿命；太长会出现回归与饱和。`],
+[R`$\Delta l=\pm 1$ 是绝对的选择定则。`,R`这是电偶极近似下的结论；多极跃迁、强场、禁戒跃迁都能破。`],
+[R`受激吸收和受激辐射的系数不一样。`,R`$B_{12}=B_{21}$，爱因斯坦关系要求它们相等。`],
+[R`突然近似和绝热近似给出同样的结果。`,R`突然（$\tau\ll 1/\omega$）波函数来不及变；绝热（$\tau\gg 1/\omega$）态跟着瞬时本征态走。`]
+],
+c8:[
+[R`微分散射截面与探测器的距离有关。`,R`截面是通量归一化后的等效面积，与距离无关。`],
+[R`分波法在高能区最好用。`,R`低能只需 $l=0$；高能要许多分波，反而该换玻恩近似。`],
+[R`玻恩近似对库仑散射很好用。`,R`库仑是长程势，玻恩失效，要用卢瑟福公式或库仑波函数。`],
+[R`全同粒子散射截面等于两个单粒子截面相加。`,R`要按交换对称把振幅相加或相减再平方，会出现干涉项。`],
+[R`光学定理只是近似关系。`,R`它由概率守恒严格导出：$\sigma_{tot}=(4\pi/k)\,\mathrm{Im}f(0)$。`]
+],
+c9:[
+[R`泡利原理来自电子之间的库仑排斥。`,R`来自波函数对交换的反对称性，与电荷无关。`],
+[R`金属电子在 $T=0$ 时能量全为零。`,R`填满到费米能，量级几个 eV，零点动能极大。`],
+[R`核内质子与中子可区分，不必反对称。`,R`同种核子（p–p、n–n）必须反对称，p–n 才可区分。`],
+[R`交换力是一种新的基本相互作用。`,R`它是交换对称性带来的能量项，不是规范场，没有经典对应。`],
+[R`只要自旋平行，能量就一定更低。`,R`氦基态 $1s^{2}$ 是单态；洪特规则只在同一组态内比较才成立。`]
+]
+};
+
+function pitHTML(c){
+  const arr=PITFALLS[c.id]||[];
+  if(!arr.length) return '';
+  let rows='';
+  for(let i=0;i<arr.length;i++){
+    rows += '<div class="pitrow"><div class="pw"><i>✗</i><span>'+arr[i][0]+'</span></div>'
+          + '<div class="pr"><i>✓</i><span>'+arr[i][1]+'</span></div></div>';
+  }
+  return '<div class="expbar" style="margin-top:18px">④ 踩过的坑 <small>'+arr.length+' 条 · 每条都是扣分点</small></div>'
+       + '<div class="pitbox">'+rows+'</div>';
+}
+
 function chapHTML(){
   const open=ui.chapOpen||{}, eopen=ui.expOpen||{};
   const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
   const nex=CHAPS.reduce((n,c)=>n+((CHAPEXP[c.id]||[]).length),0);
+  const npit=Object.keys(PITFALLS).reduce((n,k)=>n+PITFALLS[k].length,0);
   const cards=CHAPS.map(function(c){
     const isOpen=open[c.id]!==false;
     const exps=(CHAPEXP[c.id]||[]).map(function(e,i){
@@ -2182,10 +2292,12 @@ function chapHTML(){
         <div class="chap-ar">${isOpen?'⌃':'⌄'}</div>
       </button>
       <div class="chap-body ${isOpen?'open':''}">
-        <div class="expbar">零基础精讲 <small>点标题逐段展开 · 共 ${(CHAPEXP[c.id]||[]).length} 讲</small></div>
+        <div class="posbox"><div class="poslb">① 这一章在整本书里的位置</div>${CHPOS[c.id]||''}</div>
+        <div class="expbar">② 零基础精讲 <small>点标题逐段展开 · 共 ${(CHAPEXP[c.id]||[]).length} 讲</small></div>
         ${exps}
-        <div class="expbar" style="margin-top:18px">公式速查 <small>背这一版就够</small></div>
+        <div class="expbar" style="margin-top:18px">③ 公式速查 <small>背这一版就够</small></div>
         ${list}
+        ${pitHTML(c)}
         ${qzBoxHTML(c)}
       </div>
     </div>`;
@@ -2194,7 +2306,7 @@ function chapHTML(){
     <div class="hero" style="padding-bottom:4px">
       <div class="kicker">Textbook · 零基础到 140+</div>
       <h1>章节<em>知识点</em></h1>
-      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查。每讲先说人话、再给课本依据、最后标考场坑位；看不懂就点开「符号翻译」逐个符号对。</p>
+      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查 + ${npit} 条踩过的坑。每章固定五段：位置 → 精讲 → 公式 → 坑 → 小测；看不懂就点开「符号翻译」逐个符号对。</p>
     </div>
     ${cards}
     <div class="foot">精讲按“类比 → 逻辑 → 公式 → 依据 → 易错”五段式写；速查表只留能直接抄的结论。</div>
