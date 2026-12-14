@@ -726,9 +726,11 @@ html{scroll-behavior:auto}
 .mxname{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#EBDCB2}
 .mxname:before{content:"";width:16px;height:1px;background:linear-gradient(90deg,rgba(200,168,94,0),#C8A85E)}
 
-.mgrid .mg b{font-size:15px;letter-spacing:0}
-.mgrid .mg b .katex{font-size:1.22em}
+.mgrid .mg b{font-size:16px;letter-spacing:0}
+.mgrid .mg b .katex{font-size:1.35em}
 .mgrid .mg b .katex .supsub .vlist{font-size:.86em}
+
+.mgrid .mg strong{color:#ffe3a3;font-weight:600}
 </style>
 </head>
 <body>
@@ -4028,13 +4030,16 @@ function methodHTML(){
   }
   const symRows = [
     [R`$\psi$`, R`波函数，也叫概率幅：复数、不可直接测量；$|\psi|^{2}$ 才是概率密度。`],
-    [R`$a$`, R`降算符，<b>光秃秃一个 $a$，右上角没有任何标记</b>。`],
-    [R`$a^{\dagger}$`, R`升算符。$\dagger$ 读作 dagger，意思是“厄米共轭”（转置再取复共轭），<b>不是负号</b>。$a$ 与 $a^{\dagger}$ 是两个不同的算符，不能互相替代。`],
+    [R`$a$`, R`降算符，<strong>光秃秃一个 $a$，右上角没有任何标记</strong>。`],
+    [R`$a^{\dagger}$`, R`升算符。$\dagger$ 读作 dagger，意思是“厄米共轭”（转置再取复共轭），<strong>不是负号</strong>。$a$ 与 $a^{\dagger}$ 是两个不同的算符，不能互相替代。`],
     [R`$\hat A^{\dagger}$`, R`算符的厄米共轭；若 $\hat A^{\dagger}=\hat A$，称 $\hat A$ 为厄米算符，本征值必为实数。`],
     [R`$\pm,\ \mp$`, R`$\pm$ 上下同序（取上就全取上）；$\mp$ 与同式中的 $\pm$ 反向配对。两个符号要成对出现，漏一个就错。`],
     [R`$\langle A\rangle,\ \sigma_A$`, R`$\langle A\rangle$ 是多次测量的平均值；$\sigma_A$ 是标准差（不确定度），不是误差范围。`],
     [R`$H^{\prime}$`, R`微扰项；不要写成 $V^{\prime}$，两者在卷面上是不同意思。`],
-    [R`$\hbar$`, R`约化普朗克常数 $1.055\times10^{-34}$ J·s；遇到 $E$、$\omega$ 要检查 $2\pi$ 有没有被吞掉。`]
+    [R`$\hbar$`, R`约化普朗克常数 $1.055\times10^{-34}$ J·s；遇到 $E$、$\omega$ 要检查 $2\pi$ 有没有被吞掉。`],
+    [R`格里菲斯：$a_-$、$a_+$`, R`<strong>下标</strong>加减号：$a_-$ 降、$a_+$ 升（原书 §2.3.1，式 2.63/2.66）。所以“降算符带减号”这个印象来自这里，减号在<strong>右下角</strong>，不在右上角。`],
+    [R`陈鄂生：$a$、$a^{+}$`, R`降算符就是光秃秃的 $a$，<strong>右上角空着</strong>；升算符写 $a^{+}$，那个上标是<strong>加号</strong>，不是 dagger、更不是减号（《习题与解答》第二章学习要点第 11 条，式 2-20）。书里质量记作 $\mu$。`],
+    [R`本站统一：$a$、$a^{\dagger}$`, R`三者完全等价：$a_-=a$，$a_+=a^{+}=a^{\dagger}$。卷面只选一套用到底；<strong>不存在 $a^{-}$ 这种写法</strong>，也不要给降算符硬加 $\dagger$。`]
   ];
   let sy = '';
   for(let i=0;i<symRows.length;i++){
