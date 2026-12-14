@@ -725,6 +725,10 @@ html{scroll-behavior:auto}
 
 .mxname{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#EBDCB2}
 .mxname:before{content:"";width:16px;height:1px;background:linear-gradient(90deg,rgba(200,168,94,0),#C8A85E)}
+
+.mgrid .mg b{font-size:15px;letter-spacing:0}
+.mgrid .mg b .katex{font-size:1.22em}
+.mgrid .mg b .katex .supsub .vlist{font-size:.86em}
 </style>
 </head>
 <body>
@@ -1740,7 +1744,7 @@ const CHAPS=[
  {t:'无限深方势阱 $(0,a)$',f:R`$E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}},\quad \varphi_n=\sqrt{\frac2a}\sin\frac{n\pi x}{a},\quad n=1,2,\dots$`,d:R`阱内自由、阱外概率为零；能级随 $n^{2}$ 增长，存在零点能 $E_1\ne0$。`,p:R`归一化系数 $\sqrt{2/a}$；正交归一 $\int\varphi_n^{*}\varphi_m=\frac a2\delta_{nm}$；以 $a/2$ 为中心，奇 $n$ 偶宇称、偶 $n$ 奇宇称。`},
  {t:'谐振子（代数解法）',f:R`$E_n=(n+\tfrac12)\hbar\omega_0,\quad n=0,1,2,\dots;\quad x=\sqrt{\frac{\hbar}{2m\omega_0}}(a+a^{\dagger})$`,d:R`升降算符 $a|n\rangle=\sqrt n\,|n-1\rangle$，$a^{\dagger}|n\rangle=\sqrt{n+1}\,|n+1\rangle$；基态满足 $a|0\rangle=0$。`,p:R`零点能 $\tfrac12\hbar\omega_0$；$\langle x\rangle=\langle p\rangle=0$；$\langle x^{2}\rangle=(n+\tfrac12)\hbar/m\omega_0$，$\langle p^{2}\rangle=(n+\tfrac12)m\hbar\omega_0$，位力定理 $\langle T\rangle=\langle V\rangle=E/2$。`},
  {t:'谐振子波函数',f:R`$\varphi_n(x)=N_n H_n(\alpha x)e^{-\alpha^{2}x^{2}/2},\quad \alpha=\sqrt{m\omega_0/\hbar}$`,d:R`$H_n$ 为厄米多项式：$H_0=1,\ H_1=2\xi,\ H_2=4\xi^{2}-2$。`,p:R`节点数为 $n$；波函数奇偶性与 $n$ 奇偶一致；基态是高斯型。`},
- {t:'δ 势阱（束缚态）',f:R`$V=-\alpha\delta(x),\quad E=-\frac{m\alpha^{2}}{2\hbar^{2}},\quad \kappa=\frac{m\alpha}{\hbar},\quad \varphi\propto e^{-\kappa|x|}$`,d:R`只有一个束缚态；阱越浅能级越浅，束缚态宇称为偶。`,p:R`跃变条件 $\varphi'(0^{+})-\varphi'(0^{-})=-\frac{2m\alpha}{\hbar^{2}}\varphi(0)$；δ 势垒的透射系数随能量、α 变化。`},
+ {t:'δ 势阱（束缚态）',f:R`$V=-\alpha\delta(x),\quad E=-\frac{m\alpha^{2}}{2\hbar^{2}},\quad \kappa=\frac{m\alpha}{\hbar^{2}},\quad \varphi\propto e^{-\kappa|x|}$`,d:R`只有一个束缚态；阱越浅能级越浅，束缚态宇称为偶。`,p:R`跃变条件 $\varphi'(0^{+})-\varphi'(0^{-})=-\frac{2m\alpha}{\hbar^{2}}\varphi(0)$；δ 势垒的透射系数随能量、α 变化。`},
  {t:'有限深方势阱',f:R`偶态 $\tan z=\sqrt{z_0^{2}/z^{2}-1}$；奇态 $-\cot z$ 同型`,d:R`阱内振荡、阱外指数衰减；束缚态数目有限，存在出现新束缚态的阈值。`,p:R`至少有一个偶束缚态；阱变浅/变窄时束缚态逐个消失；阱外有波函数穿透（隧穿）。`},
  {t:'方势垒与隧道效应',f:R`$E<V_0$ 时垒内指数衰减，$T\propto e^{-2\kappa a},\quad \kappa=\sqrt{2m(V_0-E)}/\hbar$`,d:R`经典不允许的区域粒子仍有概率穿出，即隧穿；$T$ 对垒高、垒宽、粒子质量指数敏感。`,p:R`$E>V_0$ 时也有反射；垒厚匹配时出现共振透射，$T=1$。`},
  {t:'自由粒子与平面波',f:R`$\varphi=Ae^{ikx},\quad E=\hbar^{2}k^{2}/2m$`,d:R`连续谱，动量本征态；位置完全不确定。`,p:R`平面波不能归一化到 1，用 δ 归一化 $\langle k'|k\rangle=2\pi\delta(k-k')$ 或箱归一化。`}
@@ -1863,7 +1867,9 @@ const MEMOX={
        [R`$\sqrt{2/a}$`,R`归一化系数，保证 $\int|\varphi|^2dx=1$`]],
  use:R`记 $E\propto n^{2}/a^{2}$：阱越窄能级越高——量子点、原子核的入门模型。`},
 'c2-1':{name:'谐振子能级（升降算符）',read:R`谐振子能级像一架梯子，每级间隔一样，而最下面那级也悬在空中。`,
- syms:[[R`$\omega$`,R`圆频率 $\sqrt{k/m}$，弹簧越硬、质量越小，$\omega$ 越大`],
+ syms:[[R`$a$`,R`降算符：<b>没有右上角标</b>。作用是把态往下压一层：$a|n\rangle=\sqrt n\,|n-1\rangle$`],
+       [R`$a^{\dagger}$`,R`升算符：右上角那个 $\dagger$ 是“厄米共轭”，<b>不是负号、不是加号</b>。作用是把态往上抬一层`],
+       [R`$\omega$`,R`圆频率 $\sqrt{k/m}$，弹簧越硬、质量越小，$\omega$ 越大`],
        [R`$n$`,R`能级序号，从 0 开始（跟无限深阱从 1 开始不一样）`],
        [R`$\frac12\hbar\omega$`,R`零点能：温度降到绝对零度也抖不停，不确定性关系不许它静止`],
        [R`$a|0\rangle=0$`,R`降算符打到基态就归零——梯子已经到底了`]],
@@ -4020,6 +4026,20 @@ function methodHTML(){
   for(let i=0;i<appr.length;i++){
     a += '<div class="mg"><b>' + appr[i][0] + '</b><div class="mt">' + appr[i][1] + '</div></div>';
   }
+  const symRows = [
+    [R`$\psi$`, R`波函数，也叫概率幅：复数、不可直接测量；$|\psi|^{2}$ 才是概率密度。`],
+    [R`$a$`, R`降算符，<b>光秃秃一个 $a$，右上角没有任何标记</b>。`],
+    [R`$a^{\dagger}$`, R`升算符。$\dagger$ 读作 dagger，意思是“厄米共轭”（转置再取复共轭），<b>不是负号</b>。$a$ 与 $a^{\dagger}$ 是两个不同的算符，不能互相替代。`],
+    [R`$\hat A^{\dagger}$`, R`算符的厄米共轭；若 $\hat A^{\dagger}=\hat A$，称 $\hat A$ 为厄米算符，本征值必为实数。`],
+    [R`$\pm,\ \mp$`, R`$\pm$ 上下同序（取上就全取上）；$\mp$ 与同式中的 $\pm$ 反向配对。两个符号要成对出现，漏一个就错。`],
+    [R`$\langle A\rangle,\ \sigma_A$`, R`$\langle A\rangle$ 是多次测量的平均值；$\sigma_A$ 是标准差（不确定度），不是误差范围。`],
+    [R`$H^{\prime}$`, R`微扰项；不要写成 $V^{\prime}$，两者在卷面上是不同意思。`],
+    [R`$\hbar$`, R`约化普朗克常数 $1.055\times10^{-34}$ J·s；遇到 $E$、$\omega$ 要检查 $2\pi$ 有没有被吞掉。`]
+  ];
+  let sy = '';
+  for(let i=0;i<symRows.length;i++){
+    sy += '<div class="mg"><b>' + symRows[i][0] + '</b><div class="mt">' + symRows[i][1] + '</div></div>';
+  }
   let v = '';
   for(let i=0;i<vars.length;i++){
     v += '<li><i>' + vars[i][0] + '</i><span><b>' + vars[i][1] + '</b>　' + vars[i][2] + '</span></li>';
@@ -4039,6 +4059,7 @@ function methodHTML(){
     + '<div class="hero"><div class="kicker">TEMPLATE · 一条链套所有大题</div>'
     + '<h1>大题<em>五步法</em></h1>'
     + '<p class="sub">量子力学的计算大题，八成是同一条链的变体：定势能 → 分区写解 → 边界定量子化 → 归一化 → 算期望值再说物理。把这条链背到能默写，考场上先写标题句，步骤分就跑不掉。</p></div>'
+    + '<div class="panel"><div class="ptitle">符号约定 <small>背之前先认标记：† 是厄米共轭，不是负号</small></div><div class="mgrid">' + sy + '</div></div>'
     + '<div class="panel mpanel"><div class="msteps">' + s + '</div></div>'
     + '<div class="panel"><div class="ptitle">每一步站在哪个近似上</div><div class="mgrid">' + a + '</div></div>'
     + '<div class="panel"><div class="ptitle">考场答题骨架 <small>可直接抄，先写标题句</small></div>'
