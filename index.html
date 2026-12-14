@@ -1734,7 +1734,7 @@ const MATS=[
 const CHAPS=[
 {id:'c1',no:'01',title:'波函数与薛定谔方程',tag:'基础诠释 · 概率幅',items:[
  {t:'波函数的统计诠释',f:R`$dP=|\psi(x,t)|^{2}dx$，$\rho=|\psi|^{2}$ 为概率密度`,d:R`波函数是<b>概率幅</b>，本身不直接代表物理量；测量位置时落到某区间的概率由模方决定。叠加态各分量的概率按 $|c_n|^{2}$ 分配。`,p:R`归一化 $\int|\psi|^{2}dx=1$（箱归一化、δ 归一化例外）；整体相位 $e^{i\theta}$ 不改变任何物理结果；$|\psi|^{2}$ 是实数、非负。`},
- {t:'波函数标准条件',f:R`$\psi$ 单值、连续、有限（平方可积）；势能有限时 $\psi$ 与 $\partial\psi/\partial x$ 连续`,d:R`由二阶薛定谔方程的连续性要求导出；只有平方可积的函数才能归一化为概率幅。`,p:R`δ 势处是例外：$\psi$ 连续，而 $\psi'$ 不连续，跃变条件 $\psi'(a^{+})-\psi'(a^{-})=\frac{2m\alpha}{\hbar^{2}}\psi(a)$。`},
+ {t:'波函数标准条件',f:R`$\psi$ 单值、连续、有限（平方可积）；势能有限时 $\psi$ 与 $\partial\psi/\partial x$ 连续`,d:R`由二阶薛定谔方程的连续性要求导出；只有平方可积的函数才能归一化为概率幅。`,p:R`δ 势处是例外：$\psi$ 连续，而 $\psi'$ 不连续，跃变条件 $\psi'(a^{+})-\psi'(a^{-})=-\frac{2m\alpha}{\hbar^{2}}\psi(a)$（取 $V=-\alpha\delta(x)$、$\alpha\gt 0$；写成 $V=+\alpha\delta$ 时右边变号）。`},
  {t:'叠加原理',f:R`若 $\psi_1,\psi_2$ 是态，则 $\psi=c_1\psi_1+c_2\psi_2$ 也是态`,d:R`量子态按复数线性叠加；测量时各本征态概率为 $|c_n|^{2}$，叠加是干涉与概率振荡的来源。`,p:R`概率不是概率幅直接相加，而是<b>先加幅、再取模方</b>；$|c_1\psi_1+c_2\psi_2|^{2}$ 里含交叉干涉项。`},
  {t:'含时薛定谔方程',f:R`$i\hbar\frac{\partial\psi}{\partial t}=\hat H\psi,\qquad \hat H=-\frac{\hbar^{2}}{2m}\nabla^{2}+V$`,d:R`决定波函数随时间的演化；对时间是一阶的，给定初态即可唯一演化；方程线性，演化是幺正的。`,p:R`注意 $i\hbar$ 在左边；定态解可以把时间与空间分离变量。`},
  {t:'定态薛定谔方程',f:R`$\hat H\varphi=E\varphi,\qquad \psi(x,t)=\varphi(x)e^{-iEt/\hbar}$`,d:R`能量取确定值 $E$ 的态；此时概率密度、平均值、概率流都不随时间变化，故称定态。`,p:R`定态≠静止：动量仍有分布，只是能量确定；位置、动量的不确定度并不为零。`},
@@ -3996,8 +3996,8 @@ function methodHTML(){
      p:R`按 $V$ 的分段把 $x$ 轴切开，每段写一个通解。$E\gt V$ 用 $e^{\pm ikx}$（或 $\sin$、$\cos$），$E\lt V$ 用 $e^{\pm\kappa x}$，并且当场丢掉会让 $\psi$ 发散的那一项——波函数必须有限，这句话要写在卷子上。`,
      f:R`$$k=\frac{\sqrt{2m(E-V)}}{\hbar},\qquad \kappa=\frac{\sqrt{2m(V-E)}}{\hbar}$$`},
     {n:'③', t:'边界条件 → 量子化',
-     p:R`把每段接起来：$\psi$ 连续；$V$ 有限处 $\psi^{\prime}$ 也连续；无限高墙直接 $\psi=0$；只有 $\delta$ 势会让 $\psi^{\prime}$ 跳一步。方程个数刚好等于未知系数个数，令行列式为零，量子化条件就出来了。`,
-     f:R`$$\psi(a^{+})=\psi(a^{-}),\qquad \psi^{\prime}(a^{+})-\psi^{\prime}(a^{-})=\frac{2m\alpha}{\hbar^{2}}\psi(a)$$`},
+     p:R`把每段接起来：$\psi$ 连续；$V$ 有限处 $\psi^{\prime}$ 也连续；无限高墙直接 $\psi=0$；只有 $\delta$ 势会让 $\psi^{\prime}$ 跳一步（本网站统一取 $V=-\alpha\delta(x)$、$\alpha\gt 0$，此时右边带负号；若你写成 $V=+\alpha\delta(x)$，右边整体变号，别混）。方程个数刚好等于未知系数个数，令行列式为零，量子化条件就出来了。`,
+     f:R`$$\psi(a^{+})=\psi(a^{-}),\qquad \psi^{\prime}(a^{+})-\psi^{\prime}(a^{-})=-\frac{2m\alpha}{\hbar^{2}}\psi(a),\quad V=-\alpha\delta(x)$$`},
     {n:'④', t:'解出能级，再把常数归一化',
      p:R`由超越方程解出 $k_n$ 或 $\kappa$，代回得 $E_n$；再用归一化定常数。评分点常常就压在这两行上：能级表达式和归一化系数，写不全就扣分。`,
      f:R`$$\int_{-\infty}^{\infty}|\psi|^{2}dx=1,\qquad E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}$$`},
