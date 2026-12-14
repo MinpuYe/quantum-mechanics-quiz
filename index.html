@@ -706,6 +706,22 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion: reduce){
   .panel{content-visibility:visible}
 }
+
+/* ===== 必背公式的逐符号讲透 ===== */
+.mxread{margin-top:12px;padding:10px 13px;border-radius:10px;background:rgba(140,121,255,.07);font-size:13px;line-height:1.9;color:var(--ink2)}
+.mxread b,.mxuse b{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.1em;color:var(--gold2);font-weight:600;opacity:.9}
+.mxsyms{margin-top:10px}
+.mxttl{margin-bottom:4px;font-size:11px;letter-spacing:.1em;color:var(--gold2);opacity:.9}
+.mxsym{display:grid;grid-template-columns:154px minmax(0,1fr);gap:14px;align-items:baseline;padding:7px 2px;border-top:1px dashed rgba(150,140,255,.11)}
+.mxsym:first-of-type{border-top:0}
+.mxk{font-size:12.8px;color:#E6DEFF;text-align:left;padding-left:2px}
+.mxk .katex{font-size:1em}
+.mxv{font-size:12.6px;line-height:1.85;color:var(--ink3)}
+.mxuse{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(150,140,255,.14);font-size:12.7px;line-height:1.9;color:var(--ink2)}
+@media (max-width:760px){
+  .mxsym{grid-template-columns:1fr;gap:2px}
+  .mxk{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -1814,6 +1830,156 @@ const MEMO={
 'c9-2':{f:R`$k_F=(3\pi^{2}\rho)^{1/3},\qquad E_F=\frac{\hbar^{2}k_F^{2}}{2m}$`,t:R`$\rho=N/V$；金属 $E_F\approx2\text{–}10\,\mathrm{eV}$，室温下几乎全简并。`}
 };
 
+
+/* 必背公式的逐符号讲透 */
+const MEMOX={
+'c1-0':{read:R`粒子落在 a 到 b 之间的概率，就是把这段区间里的概率密度一小块一小块加起来。`,
+ syms:[[R`$P(a\le x\le b)$`,R`落在这个区间的概率，0 到 1 的纯数，没有单位`],
+       [R`$\psi(x,t)$`,R`波函数，也叫概率幅：它是复数，本身没有直接的物理意义，取模平方才是概率`],
+       [R`$|\psi|^{2}$`,R`概率密度，单位 1/米：每米长度里有多大概率找到粒子`],
+       [R`$\int_a^b\cdots dx$`,R`积分号＝把 a 到 b 切成小段，逐段累加`],
+       [R`$=1$`,R`归一化：全空间加起来必须正好是 1，因为粒子总得在某处`]],
+ use:R`给了没归一化的 ψ，先用它定常数；问“落在某段的概率”，直接对这段面积分。`},
+'c1-1':{read:R`波函数怎么随时间变，由这条方程说了算——它是量子世界的 $F=ma$。`,
+ syms:[[R`$i$`,R`虚数单位，所以解是复数、带相位；这是量子与经典最根本的差别`],
+       [R`$\hbar$`,R`约化普朗克常数 $1.055\times10^{-34}$ J·s，量子效应的“刻度尺”`],
+       [R`$\partial\psi/\partial t$`,R`波函数随时间的瞬时变化率，方程的左边`],
+       [R`$-\frac{\hbar^{2}}{2m}\partial_x^{2}$`,R`动能项：波函数越弯（曲率越大），动能越大`],
+       [R`$V\psi$`,R`势能项：粒子处在什么环境里（阱、垒、库仑场）`]],
+ use:R`给初始波函数就能推演此后一切；只问能级时令 $\psi=\varphi e^{-iEt/\hbar}$ 化成定态方程。`},
+'c1-2':{read:R`定态就是“形状不动、只有相位在匀速转”的那种解。`,
+ syms:[[R`$\varphi(x)$`,R`空间部分：形状固定，就是那张可能性地图`],
+       [R`$e^{-iEt/\hbar}$`,R`时间部分：模恒为 1，只负责转相位，不改变概率分布`],
+       [R`$E$`,R`能量本征值，实数（厄米算符保证）`],
+       [R`$\hat H\varphi=E\varphi$`,R`定态方程：算符作用上去，只等于“乘一个数”`]],
+ use:R`题目问“能量多少、概率分布变不变”，一律走定态方程，别去解含时的。`},
+'c2-0':{read:R`关在宽度 a 的盒子里，能量只能取一串离散值，波函数是正弦。`,
+ syms:[[R`$n$`,R`主量子数，取 1,2,3…（没有 0，否则波函数恒为零）`],
+       [R`$a$`,R`阱宽`],
+       [R`$\frac{\hbar^{2}}{2m}$`,R`能量单位，由粒子质量定；质量越大能级越密`],
+       [R`$\sqrt{2/a}$`,R`归一化系数，保证 $\int|\varphi|^2dx=1$`]],
+ use:R`记 $E\propto n^{2}/a^{2}$：阱越窄能级越高——量子点、原子核的入门模型。`},
+'c2-1':{read:R`谐振子能级像一架梯子，每级间隔一样，而最下面那级也悬在空中。`,
+ syms:[[R`$\omega$`,R`圆频率 $\sqrt{k/m}$，弹簧越硬、质量越小，$\omega$ 越大`],
+       [R`$n$`,R`能级序号，从 0 开始（跟无限深阱从 1 开始不一样）`],
+       [R`$\frac12\hbar\omega$`,R`零点能：温度降到绝对零度也抖不停，不确定性关系不许它静止`],
+       [R`$a|0\rangle=0$`,R`降算符打到基态就归零——梯子已经到底了`]],
+ use:R`分子振动、电磁场量子化都用它；算升降算符的题，先写这条定基态。`},
+'c2-2':{read:R`墙比粒子能量高，粒子仍有概率穿过去，概率随墙厚指数下跌。`,
+ syms:[[R`$T$`,R`透射系数，0 到 1 之间的纯数`],
+       [R`$\kappa$`,R`墙内的衰减常数，墙越高、粒子越重，$\kappa$ 越大`],
+       [R`$a$`,R`墙的宽度`],
+       [R`$e^{-2\kappa a}$`,R`指数因子：厚度翻倍，概率是平方级暴跌，不是折半`]],
+ use:R`判断“能不能忽略隧穿”，就看 $2\kappa a$ 是不是远大于 1。`},
+'c3-0':{read:R`测量力学量只能得到它的本征值；对一般态，只能给平均值。`,
+ syms:[[R`$\hat A$`,R`力学量算符（厄米），保证本征值是实数`],
+       [R`$\varphi$`,R`本征函数：这个量的答案已经确定的态`],
+       [R`$a$`,R`本征值：单次测量可能得到的那个数`],
+       [R`$\langle A\rangle$`,R`期望值：大量重复测量的平均，不是某一次的结果`]],
+ use:R`问“可能值”→解本征方程；问“平均”→算 $\langle\psi|\hat A|\psi\rangle$。`},
+'c3-1':{read:R`两个算符不对易，就说明在这个态里它们不可能同时精确。`,
+ syms:[[R`$[\hat x,\hat p]$`,R`对易子 $\hat x\hat p-\hat p\hat x$`],
+       [R`$i\hbar$`,R`结果不为零——所有量子反常都从这一行冒出来`],
+       [R`$\sigma_x,\ \sigma_p$`,R`两个量的标准差，也就是“不确定度”`],
+       [R`$\hbar/2$`,R`理论下限，任何态、任何仪器都破不了`]],
+ use:R`判断题问“能否同时确定”，先算对易子；不为零就直接判“不能”。`},
+'c3-2':{read:R`把算符写成一张表：第 m 行 n 列，是它在两个基之间“跳一下”的幅度。`,
+ syms:[[R`$A_{mn}$`,R`矩阵元，一个复数`],
+       [R`$\langle m|n\rangle=\delta_{mn}$`,R`基矢正交归一`],
+       [R`$\delta_{mn}$`,R`克罗内克符号：m=n 取 1，否则 0`]],
+ use:R`表象变换就是换基底：矩阵元会变，本征值和迹不变。`},
+'c4-0':{read:R`中心力场的解一定拆得开：径向管“离多远”，角向管“朝哪个方向”。`,
+ syms:[[R`$R_{nl}(r)$`,R`径向部分，跟具体势有关`],
+       [R`$Y_{lm}(\theta,\varphi)$`,R`球谐函数，所有中心力场通用，不必重解`],
+       [R`$n,l,m$`,R`三个量子数：能量、角动量大小、角动量投影`]],
+ use:R`只要 $V=V(r)$，角向直接抄球谐；把力气全花在径向方程上。`},
+'c4-1':{read:R`角动量会给粒子加一道“虚拟的墙”，把它往外推。`,
+ syms:[[R`$V_{\mathrm{eff}}(r)$`,R`等效一维势：把角向动能折算进势里`],
+       [R`$\frac{\hbar^{2}l(l+1)}{2mr^{2}}$`,R`离心项，$l=0$ 时整项消失，$r\to0$ 时炸得最凶`]],
+ use:R`解释“为什么 $l\ne0$ 的态在原点概率为零”“为什么基态一定是 s 态”。`},
+'c4-2':{read:R`氢原子能级只由 n 决定，n 越大越贴近 0（越接近电离）。`,
+ syms:[[R`$13.6\,\mathrm{eV}$`,R`基态结合能：把氢从基态电离所需的能量`],
+       [R`$n$`,R`主量子数，能级简并度是 $n^{2}$`],
+       [R`$a_0$`,R`玻尔半径 $0.529$ Å，原子尺寸的标尺`]],
+ use:R`算谱线波长、算跃迁能量；记住 $\langle r\rangle_{1s}=1.5a_0$ 这个常考数。`},
+'c5-0':{read:R`角动量的大小和它的投影都是量子化的，而且大小永远大于最大投影。`,
+ syms:[[R`$L^{2}$`,R`角动量平方，本征值 $\hbar^{2}l(l+1)$`],
+       [R`$L_z$`,R`沿 z 轴的投影，本征值 $m\hbar$`],
+       [R`$l$`,R`角量子数 $0,1,2,\dots$`],
+       [R`$m$`,R`磁量子数，$-l$ 到 $+l$ 共 $2l+1$ 个`]],
+ use:R`“为什么矢量指不到 z 轴”就靠 $\sqrt{l(l+1)}>l$；数态数就用 $2l+1$。`},
+'c5-1':{read:R`自旋 1/2 只有两个态，投影只能取 ±ħ/2。`,
+ syms:[[R`$S^{2}$`,R`总自旋平方，本征值 $\frac34\hbar^{2}$`],
+       [R`$S_z$`,R`投影，只有 $\pm\hbar/2$`],
+       [R`$\frac12$`,R`自旋量子数：天生二值，没有中间值`]],
+ use:R`电子、质子、中子都是 1/2；天然二能级，正是量子比特的物理载体。`},
+'c5-2':{read:R`两个角动量加起来，总 j 只能取中间一段等步长的值。`,
+ syms:[[R`$j_1,j_2$`,R`两个分角动量的量子数`],
+       [R`$j$`,R`总角动量量子数`],
+       [R`$|j_1-j_2|$`,R`下限；上限是 $j_1+j_2$，每次加 1`]],
+ use:R`检验算得对不对：$\sum(2j+1)=(2j_1+1)(2j_2+1)$，态数必须守恒。`},
+'c6-0':{read:R`能量修正：一阶看“自己在自己态上的平均”，二阶靠“借道别的态”。`,
+ syms:[[R`$E_n^{0}$`,R`零级能量，没微扰时的那个值`],
+       [R`$\langle n|H^{\prime}|n\rangle$`,R`一阶修正：微扰在 |n⟩ 上的平均`],
+       [R`$\sum_{m\ne n}\frac{|\langle m|H^{\prime}|n\rangle|^{2}}{E_n^{0}-E_m^{0}}$`,R`二阶修正：通过 H′ 借道别的态，分母是能隙`]],
+ use:R`基态的二阶修正恒为负——微扰永远把基态往下压，这是常识也是考点。`},
+'c6-1':{read:R`简并子空间里先解一个小本征方程，解出来的分裂就是一级修正。`,
+ syms:[[R`$H^{\prime}$`,R`微扰矩阵，只在简并子空间里取`],
+       [R`$\lambda$`,R`待求的一级修正，就是分裂后的能移`],
+       [R`$\det(\cdots)=0$`,R`有非零解的条件，也叫久期方程`]],
+ use:R`简并时直接套非简并公式会除以零；先对角化，挑出“好”的零级基。`},
+'c6-2':{read:R`任何试探波函数算出的能量，都不会低于真正的基态能量。`,
+ syms:[[R`$\psi$`,R`试探波函数，带一个可调参数`],
+       [R`$\langle\psi|\hat H|\psi\rangle$`,R`这个试探态的平均能量`],
+       [R`$E_0$`,R`真基态能量，是这条式子给出的下界`]],
+ use:R`求近似基态三步：设试探函数 → 算平均能量 → 对参数求极小。`},
+'c7-0':{read:R`一级跃迁振幅，是把微扰在整个时间段上“带相位地”累加。`,
+ syms:[[R`$c_2^{(1)}(t)$`,R`一级近似下，t 时刻跑到态 2 的振幅`],
+       [R`$H^{\prime}(t^{\prime})$`,R`微扰，比如一束光的电场`],
+       [R`$\omega_{21}$`,R`玻尔频率 $(E_2-E_1)/\hbar$，共振时相位不打架`]],
+ use:R`算跃迁概率先写这个积分；共振时振幅最大，这就是谱线的来源。`},
+'c7-1':{read:R`单位时间的跃迁速率 = 耦合强度的平方 × 末态密度。`,
+ syms:[[R`$w$`,R`跃迁速率，每秒发生多少次`],
+       [R`$|H^{\prime}_{fi}|^{2}$`,R`初末态之间的矩阵元平方，耦合越强越快`],
+       [R`$\rho(E_f)$`,R`末态密度：目标能量附近有多少个可去的态`]],
+ use:R`算寿命、算吸收率；只在“末态连续 + 时间够长”时成立，短脉冲不能用。`},
+'c7-2':{read:R`电偶极跃迁只允许角量子数差 1，磁量子数不变或差 1。`,
+ syms:[[R`$\Delta l=\pm1$`,R`角量子数必须变 1，所以宇称一定改变`],
+       [R`$\Delta m=0,\pm1$`,R`磁量子数只能这三种变化，对应 π、σ± 偏振`]],
+ use:R`判断一条谱线允不允许：$2s\to1s$ 因为 $\Delta l=0$ 而禁戒。`},
+'c8-0':{read:R`微分散射截面＝散射振幅的模方，就是“往这个方向打出去多少”。`,
+ syms:[[R`$\frac{d\sigma}{d\Omega}$`,R`单位立体角的截面，单位面积`],
+       [R`$f(\theta)$`,R`散射振幅，复数，它的模方才是可测的`],
+       [R`$\theta$`,R`散射角；动量转移 $q=2k\sin(\theta/2)$`]],
+ use:R`实验测角分布，理论算 $|f|^{2}$，对得上就说明势猜对了。`},
+'c8-1':{read:R`把散射波按角动量拆成一堆分波，每一份只差一个相移。`,
+ syms:[[R`$\delta_l$`,R`第 l 个分波的相移，是势留下的“指纹”`],
+       [R`$P_l(\cos\theta)$`,R`勒让德多项式，管角分布形状`],
+       [R`$k$`,R`波数，低能时很小`]],
+ use:R`低能只留 $l=0$（s 波散射），高能要留很多项——这是能量决定的工作量。`},
+'c8-2':{read:R`弱势、高能时，散射振幅就是势的三维傅里叶变换。`,
+ syms:[[R`$f_B(\theta)$`,R`玻恩近似下的散射振幅`],
+       [R`$\mathbf q$`,R`动量转移矢量，$|q|=2k\sin(\theta/2)$`],
+       [R`$V(\mathbf r)$`,R`散射势，要平方可积、足够弱`]],
+ use:R`高能或弱势用它；库仑这种长程势不能用，必须换卢瑟福公式。`},
+'c9-0':{read:R`两个全同粒子交换一下，波函数要么不变，要么整体变号。`,
+ syms:[[R`$P_{12}$`,R`交换算符：把粒子 1 和 2 对调`],
+       [R`$+$`,R`玻色子（光子、声子、氦-4），交换后不变`],
+       [R`$-$`,R`费米子（电子、质子、中子），交换后变号`]],
+ use:R`判断某个态允不允许存在，第一件事是看交换对称性。`},
+'c9-1':{read:R`把单粒子态排成行列式，交换两行自动变号，反对称就自动有了。`,
+ syms:[[R`$\frac{1}{\sqrt{N!}}$`,R`归一化因子，N 个粒子全排列的数目`],
+       [R`$\det$`,R`行列式；两行相同就为零——这就是泡利原理`],
+       [R`$\phi_i(x_j)$`,R`第 i 个单粒子态在第 j 个粒子坐标上的取值`]],
+ use:R`写多电子波函数的标准做法；考试写氦原子、锂原子基态都靠它。`},
+'c9-2':{read:R`绝对零度下电子也不停，一层层铺到很高的能量，最高那层叫费米能。`,
+ syms:[[R`$k_F$`,R`费米波矢，只由数密度决定`],
+       [R`$\rho=N/V$`,R`数密度，单位体积多少个电子`],
+       [R`$E_F$`,R`费米能，金属里 2–10 eV`],
+       [R`$m$`,R`电子质量`]],
+ use:R`算金属热容、简并压、白矮星支撑；室温 $kT\approx0.026$ eV $\ll E_F$，所以几乎全简并。`}
+};
+
 const CHAPEXP={
 c1:[
 {h:'ψ 不是"波"，是一张可能性地图',
@@ -1823,7 +1989,7 @@ body:R`<p class="exp-p">量子力学里没有“粒子此刻确切在哪”这�
 <p class="exp-p">这就是统计诠释的全部内容：$P(a\le x\le b)=\int_a^b|\psi|^2dx$。归一化只是把整张地图的“颜料总量”调成 1。</p>`,
 sym:[[R`$\psi(x,t)$`,'波函数，复数'],[R`$|\psi|^2$`,'概率密度（1/米）'],[R`$\int$`,'把区间内的小条累加'],[R`$t$`,'时间，是参数不是算符']],
 book:'Griffiths《Introduction to Quantum Mechanics》2nd ed. §1.2（Born 统计诠释）；曾谨言《量子力学教程》第 1 章；周世勋《量子力学教程》§1.1',
-warn:'最常见的错：把 $|\psi|^2$ 当成“粒子的一部分”。它是概率，不是质量，也不会被切开。'},
+warn:R`最常见的错：把 $|\psi|^{2}$ 当成“粒子的一部分”。它是概率，不是质量，也不会被切开。`},
 
 {h:'方程里为什么长出一个虚数 i',
 lead:R`薛定谔方程不是猜出来的：把经典能量关系 $E=p^2/2m$ 里的量换成算符，硬翻译出来。`,
@@ -2269,6 +2435,23 @@ c9:[
 ]
 };
 
+
+function memoBox(key,memo){
+  const x=MEMOX[key];
+  if(!x) return '<div class="memo"><div class="memof">'+memo.f+'</div><div class="memot">'+memo.t+'</div></div>';
+  let rows='';
+  for(let i=0;i<x.syms.length;i++){
+    rows += '<div class="mxsym"><div class="mxk">'+x.syms[i][0]+'</div><div class="mxv">'+x.syms[i][1]+'</div></div>';
+  }
+  return '<div class="memo">'
+    + '<div class="memof">'+memo.f+'</div>'
+    + '<div class="memot">'+memo.t+'</div>'
+    + '<div class="mxread"><b>这句话在说什么</b>'+x.read+'</div>'
+    + '<div class="mxsyms"><div class="mxttl">逐个符号</div>'+rows+'</div>'
+    + '<div class="mxuse"><b>怎么用</b>'+x.use+'</div>'
+    + '</div>';
+}
+
 function pitHTML(c){
   const arr=PITFALLS[c.id]||[];
   if(!arr.length) return '';
@@ -2303,8 +2486,8 @@ function chapHTML(){
         </button>
         <div class="expbody ${on?'open':''}">
           ${e.body}
-          ${memo?`<div class="memo"><div class="memof">${memo.f}</div><div class="memot">${memo.t}</div></div>`:''}
-          ${syms?`<div class="symbox"><div class="symttl">符号翻译</div>${syms}</div>`:''}
+          ${memo?memoBox(key,memo):''}
+          ${(!memo&&syms)?`<div class="symbox"><div class="symttl">符号翻译</div>${syms}</div>`:''}
           <div class="book">📚 课本依据　${e.book}</div>
           ${e.warn?`<div class="warnb">⚠ ${e.warn}</div>`:''}
         </div>
@@ -2339,7 +2522,7 @@ function chapHTML(){
     <div class="hero" style="padding-bottom:4px">
       <div class="kicker">Textbook · 零基础到 140+</div>
       <h1>章节<em>知识点</em></h1>
-      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查 + ${npit} 条踩过的坑。每章固定五段：位置 → 精讲 → 公式 → 坑 → 小测；看不懂就点开「符号翻译」逐个符号对。</p>
+      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查 + ${npit} 条踩过的坑。每章固定五段：位置 → 精讲 → 公式 → 坑 → 小测；每个必背框里面都拆了三层：一句话读法 → 逐个符号 → 怎么用。</p>
       <div class="chap-tools"><button data-act="chapall" data-v="1">展开全部</button><button data-act="chapall" data-v="0">全部收起</button></div>
     </div>
     ${cards}
