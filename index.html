@@ -1542,6 +1542,10 @@ const AN={
 function fmt(x){ return String(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
 
 const KEY='qm_concept_v1';
+const KEY_BAK='qm_concept_v1_bak';
+const KEY_TS='qm_concept_v1_saved_at';
+const KEY_BKTS='qm_concept_v1_backup_at';
+const LEGACY_KEYS=['qm_concept','qm_concept_v0','qm_v1','qm_data'];
 const IV=[1,2,4,7,15];
 const QMAP={}; BANK.forEach(q=>QMAP[q.id]=q);
 
@@ -1551,15 +1555,63 @@ function todayStr(d){
 }
 function shiftDay(n){ const d=new Date(); d.setDate(d.getDate()+n); return todayStr(d); }
 function blank(){ return {rec:{},days:{},ch:{}}; }
-function load(){
+let ST={ok:true,from:'main',err:'',savedAt:0};
+function shapify(o){ return {rec:(o&&o.rec)||{},days:(o&&o.days)||{},ch:(o&&o.ch)||{}}; }
+function weigh(s){ let n=0; try{ n=Object.keys(s.rec).length*100 + Object.values(s.days).reduce((a,d)=>a+((d&&d.n)||0),0); }catch(e){} return n; }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ ST.ok=false; ST.err=e.message||String(e); return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ ST.ok=false; ST.err=e.message||String(e); return false; } }
+function readS(k){
   try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(!raw) return blank();
-    return {rec:raw.rec||{},days:raw.days||{},ch:raw.ch||{}};
-  }catch(e){ return blank(); }
+    const r=lsGet(k);
+    if(!r) return null;
+    const o=JSON.parse(r);
+    if(!o||typeof o!=='object') return null;
+    if(!o.rec&&!o.days&&!o.ch) return null;
+    return shapify(o);
+  }catch(e){ return null; }
+}
+function load(){
+  const cands=[];
+  const m=readS(KEY); if(m) cands.push({s:m,from:'main'});
+  const b=readS(KEY_BAK); if(b) cands.push({s:b,from:'bak'});
+  for(const k of LEGACY_KEYS){ const l=readS(k); if(l) cands.push({s:l,from:k}); }
+  ST.savedAt=Number(lsGet(KEY_TS)||0)||0;
+  if(!cands.length) return blank();
+  cands.sort((x,y)=>weigh(y.s)-weigh(x.s));
+  ST.from=cands[0].from;
+  return cands[0].s;
 }
 let S=load();
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function save(){
+  const j=JSON.stringify(S);
+  const ok=lsSet(KEY,j);
+  lsSet(KEY_BAK,j);
+  if(ok){ ST.ok=true; ST.savedAt=Date.now(); lsSet(KEY_TS,String(ST.savedAt)); }
+  return ok;
+}
+
+function toast(msg){
+  try{
+    const d=document.createElement('div');
+    d.textContent=msg;
+    d.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);max-width:min(680px,90vw);background:#151233;border:1px solid #4B3FA8;color:#E6E9F5;padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.7;z-index:99999;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    document.body.appendChild(d);
+    setTimeout(function(){ d.style.transition='opacity .5s'; d.style.opacity='0'; setTimeout(function(){ try{d.remove();}catch(e){} },700); }, 6500);
+  }catch(e){}
+}
+function autoBackup(){
+  try{
+    let sum=0; Object.values(S.days).forEach(function(d){ sum+=((d&&d.n)||0); });
+    if(!sum||sum%10!==0) return;
+    const last=Number(lsGet('qm_concept_v1_auto_bak_at')||0);
+    if(Date.now()-last<86400000) return;
+    lsSet('qm_concept_v1_auto_bak_at',String(Date.now()));
+    lsSet(KEY_BKTS,String(Date.now()));
+    const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    try{ navigator.clipboard&&navigator.clipboard.writeText(code); }catch(e){}
+    toast('已自动生成备份码（'+code.length+' 字符）并尝试复制到剪贴板。粘到微信备忘录存着，换设备/换浏览器点「用备份码恢复」就能搬回来。');
+  }catch(e){}
+}
 
 let ui={tab:'home', chs:[1,2,3,4,5,6,7,8], n:10, hmWeeks:(window.innerWidth<760?13:26), types:['single','multi','tf','formula','calc'], basicOnly:false};
 let QG=null;
@@ -3072,21 +3124,47 @@ function statsHTML(){
       <div class="week">${week}</div>
     </div>
     <div class="panel">
-      <div class="ptitle">数据管理</div>
+      <div class="ptitle">数据管理 <small>记录存在这台设备的浏览器里，跟网址绑定</small></div>
+      ${diagBox()}
       <div style="font-size:13px;color:var(--ink2);line-height:1.9;margin-bottom:12px">
-        <b>记录存在这台设备的浏览器里</b>（localStorage），换个手机／换浏览器打开就是空的，不是丢了。想在手机和电脑之间搬，用下面的备份码：电脑上生成一串码 → 存到微信备忘录 → 手机上粘回来点恢复。
+        <b>换设备 / 换浏览器 / 换网址 = 一份新记录</b>，不是丢了。搬运用两种方式：① <b>备份码</b>（一长串字母数字，粘到微信备忘录带走）；② <b>导出 .json 文件</b>，到新设备点「从 .json 导入」。
       </div>
       <textarea id="bak" placeholder="备份码粘在这里（一长串字母数字），点下面「用备份码恢复」" style="width:100%;min-height:76px;background:#0D0B24;color:#D8DEE9;border:1px solid #2A2650;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;resize:vertical"></textarea>
       <div class="chips" style="margin-top:10px">
         <button class="chip" data-act="bak-exp">生成备份码（复制走）</button>
         <button class="chip" data-act="bak-imp">用备份码恢复</button>
+        <button class="chip" data-act="exp-file">导出 .json 文件</button>
+        <button class="chip" data-act="imp-file">从 .json 导入</button>
         <button class="chip" data-act="reset">清空全部记录</button>
       </div>
+      <input type="file" id="impf" accept=".json,application/json" style="display:none">
       <div style="font-size:12px;color:#6F7C95;margin-top:10px;line-height:1.7">清空后错题本、打卡与统计都会归零，不可恢复。恢复会把当前记录整份替换成备份里那份，先确认哪份更新。</div>
     </div>
   </div>`;
 }
 
+function fmtTime(v){ if(!v) return '—'; try{ const d=new Date(+v); const p=(n)=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }catch(e){ return '—'; } }
+function diagBox(){
+  let cnt=0, sum=0;
+  try{ cnt=Object.keys(S.rec).length; Object.values(S.days).forEach(d=>{ sum+=((d&&d.n)||0); }); }catch(e){}
+  const hasMain=!!lsGet(KEY), hasBak=!!lsGet(KEY_BAK);
+  const bk=lsGet(KEY_BKTS);
+  const where=(location&&location.origin)?location.origin:'—';
+  const row=(k,v,color)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #221F45"><span style="color:#8B93A8">'+k+'</span><span style="color:'+(color||'#DCE3F2')+';font-weight:600;word-break:break-all;text-align:right">'+v+'</span></div>';
+  let h='<div style="background:#0D0B24;border:1px solid #2A2650;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;line-height:1.7">';
+  h+='<div style="color:#C9D3E6;font-weight:700;margin-bottom:4px">记录体检 <span style="color:#6F7C95;font-weight:400">· 记录消失先看这里</span></div>';
+  h+=row('网址（记录跟它绑定）', where);
+  h+=row('主记录', hasMain?('在 · '+cnt+' 条题目记录'):'<span style="color:#ff8a8a">不存在（这份浏览器从没存进去过）</span>');
+  h+=row('自动备份副本', hasBak?'在':'不在', hasBak?'#A8E6A1':'#ffcf7a');
+  h+=row('最后一次写入', fmtTime(ST.savedAt));
+  h+=row('累计做题', sum+' 道');
+  h+=row('上次手动备份', bk?fmtTime(bk):'<span style="color:#ffcf7a">还没备份过</span>', bk?'#DCE3F2':'#ffcf7a');
+  h+='</div>';
+  if(!ST.ok){
+    h+='<div style="background:#2A1220;border:1px solid #7A2244;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;line-height:1.8;color:#ffb3c6"><b>⚠ 这个浏览器不让本站写本地存储</b>（无痕模式 / 隐私模式 / 沙盒 WebView / 禁用了 Cookie 与站点数据）。做多少题都存不住，请每次做完点「生成备份码」存到备忘录。</div>';
+  }
+  return h;
+}
 function fitZoom(){
   var w=window.innerWidth||document.documentElement.clientWidth||960;
   var z=w/1040;
@@ -3167,6 +3245,7 @@ function record(q, ok){
   r.last=d;
   S.rec[q.id]=r;
   save();
+  autoBackup();
 }
 function submit(){
   const q=QG.list[QG.i];
@@ -3383,10 +3462,29 @@ document.addEventListener('click',function(e){
   if(act==='bak-exp'){
     try{
       const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+      lsSet(KEY_BKTS,String(Date.now()));
       const ta=document.getElementById('bak'); if(ta){ ta.value=code; ta.select&&ta.select(); }
       try{ navigator.clipboard&&navigator.clipboard.writeText(code); }catch(e){}
       alert('备份码已生成（'+code.length+' 字符），已尝试复制。请长按输入框全选复制，存到备忘录／微信收藏，别丢。');
     }catch(e){ alert('生成失败：'+e.message); }
+    return;
+  }
+  if(act==='exp-file'){
+    try{
+      const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url; a.download='量子力学记录-'+todayStr()+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(e){} },3000);
+      lsSet(KEY_BKTS,String(Date.now()));
+      alert('已导出到浏览器下载目录。换设备后点「从 .json 导入」选中它即可。');
+    }catch(e){ alert('导出失败：'+e.message); }
+    return;
+  }
+  if(act==='imp-file'){
+    const inp=document.getElementById('impf');
+    if(inp){ inp.value=''; inp.click(); }
     return;
   }
   if(act==='bak-imp'){
@@ -3411,6 +3509,28 @@ document.addEventListener('click',function(e){
   }
 });
 
+
+/* ===== 记录保险：文件导入 + 离开页面自动写盘 ===== */
+document.addEventListener('change',function(e){
+  const t=e.target;
+  if(!t||t.id!=='impf') return;
+  const f=t.files&&t.files[0];
+  if(!f) return;
+  const rd=new FileReader();
+  rd.onload=function(){
+    try{
+      const o=JSON.parse(rd.result);
+      if(!o||typeof o!=='object'||(!o.rec&&!o.days)){ alert('这不是本站导出的记录文件'); return; }
+      const n=Object.keys(o.rec||{}).length;
+      if(!confirm('文件里有 '+n+' 条题目记录，导入会整份替换当前记录，继续？')) return;
+      S=shapify(o); save(); render();
+      alert('已导入 '+n+' 条记录');
+    }catch(err){ alert('解析失败：'+err.message); }
+  };
+  rd.readAsText(f);
+});
+window.addEventListener('pagehide',function(){ try{ save(); }catch(e){} });
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){ try{ save(); }catch(e){} } });
 
 /* ===== 动效层 ===== */
 let FXOFF = false;
