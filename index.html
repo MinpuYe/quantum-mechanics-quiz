@@ -1243,9 +1243,9 @@ BANK.push(
 {id:'C2-02',ch:2,t:'calc',
  q:R`谐振子处于 $|n\rangle$，用升降算符求 $\langle x^2\rangle$、$\langle p^2\rangle$，并验证不确定关系。`,
  e:R`<h4>参考解答</h4>
- <div class="step"><b>① 展开</b> $x=\sqrt{\dfrac{\hbar}{2m\omega}}(a+a^\dagger)$，$x^2=\dfrac{\hbar}{2m\omega}(a^2+aa^\dagger+a^\dagger a+a^{\dagger2})$。</div>
- <div class="step"><b>② 取对角元</b> 只有 $aa^\dagger,a^\dagger a$ 有贡献，$\langle n|x^2|n\rangle=\dfrac{\hbar}{2m\omega}(2n+1)=\left(n+\tfrac12\right)\dfrac{\hbar}{m\omega}$。</div>
- <div class="step"><b>③ 动量</b> $p=i\sqrt{\dfrac{m\omega\hbar}{2}}(a^\dagger-a)$，得 $\langle p^2\rangle=\left(n+\tfrac12\right)m\omega\hbar$。</div>
+ <div class="step"><b>① 展开</b> $x=\sqrt{\dfrac{\hbar}{2m\omega}}(a_-+a_+)$，$x^2=\dfrac{\hbar}{2m\omega}(a_-^2+a_-a_++a_+a_-+a_{+}^{2})$。</div>
+ <div class="step"><b>② 取对角元</b> 只有 $a_-a_+,\ a_+a_-$ 有贡献，$\langle n|x^2|n\rangle=\dfrac{\hbar}{2m\omega}(2n+1)=\left(n+\tfrac12\right)\dfrac{\hbar}{m\omega}$。</div>
+ <div class="step"><b>③ 动量</b> $p=i\sqrt{\dfrac{m\omega\hbar}{2}}(a_+-a_-)$，得 $\langle p^2\rangle=\left(n+\tfrac12\right)m\omega\hbar$。</div>
  <div class="step"><b>④ 验证</b> $\Delta x\Delta p=\left(n+\tfrac12\right)\hbar\ge\dfrac{\hbar}{2}$，$n=0$ 取等号，即相干态/最小不确定态。</div>`},
 {id:'C3-01',ch:3,t:'calc',
  q:R`证明 $[\hat x,\hat p^2]=2i\hbar\hat p$，并说明它的物理含义。`,
@@ -1483,7 +1483,7 @@ BANK.push(
  e:R`**1）时间演化**：$\psi(x,t)=\frac{1}{\sqrt2}\left[\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right]$，$E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$，$E_2=4E_1$。<br>**2）展开**：$|\psi|^2=\frac12(|\psi_1|^2+|\psi_2|^2)+2\cdot\frac12\mathrm{Re}[\psi_1^*\psi_2e^{i(E_1-E_2)t/\hbar}]$。<br>**3）取矩**：$\langle x\rangle=\frac{a}{2}+\langle1|x|2\rangle\cos\dfrac{(E_2-E_1)t}{\hbar}$，其中 $\langle1|x|2\rangle=-\dfrac{16a}{9\pi^2}$，$E_2-E_1=\dfrac{3\pi^2\hbar^2}{2ma^2}$。<br>**4）结论**：$\langle x\rangle=\dfrac{a}{2}-\dfrac{16a}{9\pi^2}\cos\dfrac{3\pi^2\hbar t}{2ma^2}$，即以 $a/2$ 为中心振荡，振幅 $0.180a$。<br>**5）能量**：$\langle E\rangle=\frac12(E_1+E_2)=\dfrac{5\pi^2\hbar^2}{4ma^2}$；$P(E_1)=|c_1|^2=\frac12$（与时间无关）。<br>**易错**：漏掉交叉项就得不到振荡；$\langle x\rangle$ 振荡周期 $T=\dfrac{2\pi\hbar}{\Delta E}$。`},
 {id:'S-03',ch:2,t:'calc',
  q:R`一维谐振子（质量 $m$、频率 $\omega$）初态为 $\dfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$，求 $\langle x\rangle(t)$ 与 $\langle p\rangle(t)$。`,
- hint:R`用 $x=\sqrt{\dfrac{\hbar}{2m\omega}}(a+a^\dagger)$，只需 $\langle0|x|1\rangle=\sqrt{\hbar/2m\omega}$，其余矩阵元为零。`,
+ hint:R`用 $x=\sqrt{\dfrac{\hbar}{2m\omega}}(a_-+a_+)$，只需 $\langle0|x|1\rangle=\sqrt{\hbar/2m\omega}$，其余矩阵元为零。`,
  e:R`**1）演化**：$|\psi(t)\rangle=\frac{1}{\sqrt2}(|0\rangle e^{-i\omega t/2}+|1\rangle e^{-3i\omega t/2})$，相对相位 $e^{-i\omega t}$。<br>**2）求 ⟨x⟩**：$\langle x\rangle=2\mathrm{Re}[c_0^*c_1\langle0|x|1\rangle]=\sqrt{\dfrac{\hbar}{2m\omega}}\cos\omega t$。<br>**3）求 ⟨p⟩**：可用 $i$ 倍（$\langle0|p|1\rangle=i\sqrt{m\hbar\omega/2}$），或直接用 $\langle p\rangle=m\dfrac{d\langle x\rangle}{dt}$，得 $\langle p\rangle=-\sqrt{\dfrac{m\hbar\omega}{2}}\sin\omega t$。<br>**4）检验**：$\langle x\rangle,\langle p\rangle$ 正是经典振子的解， Ehrenfest 定理成立；能量 $\langle E\rangle=\frac12(\frac{\hbar\omega}{2}+\frac{3\hbar\omega}{2})=\hbar\omega$ 守恒。<br>**要点**：只有相邻能级的相干叠加才会产生“来回振荡”的中心；若叠加 $|0\rangle,|2\rangle$ 则 $\langle x\rangle$ 恒为零。`},
 {id:'S-04',ch:2,t:'calc',
  q:R`证明 $[\hat x,\hat p^{\,n}]=i\hbar n\hat p^{\,n-1}$，并求 $[\hat x,[\hat x,\hat H]]$。`,
@@ -1499,8 +1499,8 @@ BANK.push(
  e:R`**1）⟨r⟩**：$\langle r\rangle=\dfrac{4}{a_0^3}\int_0^\infty r^3e^{-2r/a_0}dr=\dfrac{4}{a_0^3}\cdot\dfrac{3!}{(2/a_0)^4}=\dfrac{3a_0}{2}$。<br>**2）⟨1/r⟩**：$\langle\frac1r\rangle=\dfrac{4}{a_0^3}\int_0^\infty r\,e^{-2r/a_0}dr=\dfrac{1}{a_0}$。<br>**3）⟨V⟩**：$\langle V\rangle=-\dfrac{e^2}{4\pi\varepsilon_0}\left\langle\dfrac1r\right\rangle=-\dfrac{e^2}{4\pi\varepsilon_0a_0}=-27.2\,\mathrm{eV}$。<br>**4）⟨T⟩**：位力定理 $2\langle T\rangle=-\langle V\rangle\Rightarrow\langle T\rangle=+13.6\,\mathrm{eV}$。<br>**5）验证**：$\langle E\rangle=13.6-27.2=-13.6\,\mathrm{eV}$，与 $E_1=-13.6\,\mathrm{eV}$ 一致。<br>**要点**：$\langle r\rangle\neq a_0$（$a_0$ 是径向概率峰，$\langle r\rangle=1.5a_0$），这是最常被扣分的点；负号千万别丢。`},
 {id:'S-07',ch:5,t:'calc',
  q:R`一维谐振子受微扰 $\hat H'=\lambda \hat x^2$。求 $E_n$ 的一阶修正；说明二阶修正来自哪些态；与精确解比较。`,
- hint:R`一阶就是 $\lambda\langle n|x^2|n\rangle$，把 $x^2=\dfrac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2N+1)$ 代入。`,
- e:R`**1）算 x²**：$x^2=\dfrac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2\hat N+1)$，故 $\langle n|x^2|n\rangle=\dfrac{\hbar}{m\omega}\left(n+\dfrac12\right)$。<br>**2）一阶**：$E_n^{(1)}=\lambda\dfrac{\hbar}{m\omega}\left(n+\dfrac12\right)$。<br>**3）二阶来源**：$x^2$ 只连接 $\Delta n=0,\pm2$，$\Delta n=0$ 部分已被一阶吸收，故二阶只来自 $n\pm2$：$E_n^{(2)}=\lambda^2\left[\dfrac{|\langle n+2|x^2|n\rangle|^2}{-2\hbar\omega}+\dfrac{|\langle n-2|x^2|n\rangle|^2}{2\hbar\omega}\right]$，结果为 $E_n^{(2)}=-\dfrac{\lambda^2\hbar}{2m^2\omega^3}\left(n+\dfrac12\right)$。<br>**4）精确对照**：$H=\dfrac{p^2}{2m}+\left(\dfrac12m\omega^2+\lambda\right)x^2$，等效 $\omega'=\omega\sqrt{1+\dfrac{2\lambda}{m\omega^2}}\approx\omega\left(1+\dfrac{\lambda}{m\omega^2}-\dfrac{\lambda^2}{2m^2\omega^4}\right)$，展开后与一、二阶完全吻合。<br>**要点**：微扰法只有在 $\lambda\ll m\omega^2$ 时可信；不对称微扰（如 $\lambda x$）才会连到 $n\pm1$ 并产生一阶移动。`},
+ hint:R`一阶就是 $\lambda\langle n|x^2|n\rangle$，把 $x^2=\dfrac{\hbar}{2m\omega}(a_-^2+a_{+}^{2}+2N+1)$ 代入。`,
+ e:R`**1）算 x²**：$x^2=\dfrac{\hbar}{2m\omega}(a_-^2+a_{+}^{2}+2\hat N+1)$，故 $\langle n|x^2|n\rangle=\dfrac{\hbar}{m\omega}\left(n+\dfrac12\right)$。<br>**2）一阶**：$E_n^{(1)}=\lambda\dfrac{\hbar}{m\omega}\left(n+\dfrac12\right)$。<br>**3）二阶来源**：$x^2$ 只连接 $\Delta n=0,\pm2$，$\Delta n=0$ 部分已被一阶吸收，故二阶只来自 $n\pm2$：$E_n^{(2)}=\lambda^2\left[\dfrac{|\langle n+2|x^2|n\rangle|^2}{-2\hbar\omega}+\dfrac{|\langle n-2|x^2|n\rangle|^2}{2\hbar\omega}\right]$，结果为 $E_n^{(2)}=-\dfrac{\lambda^2\hbar}{2m^2\omega^3}\left(n+\dfrac12\right)$。<br>**4）精确对照**：$H=\dfrac{p^2}{2m}+\left(\dfrac12m\omega^2+\lambda\right)x^2$，等效 $\omega'=\omega\sqrt{1+\dfrac{2\lambda}{m\omega^2}}\approx\omega\left(1+\dfrac{\lambda}{m\omega^2}-\dfrac{\lambda^2}{2m^2\omega^4}\right)$，展开后与一、二阶完全吻合。<br>**要点**：微扰法只有在 $\lambda\ll m\omega^2$ 时可信；不对称微扰（如 $\lambda x$）才会连到 $n\pm1$ 并产生一阶移动。`},
 {id:'S-08',ch:6,t:'calc',
  q:R`两个电子处于自旋单态。甲沿 $z$ 轴测得电子 1 的自旋为 $+\hbar/2$，问乙再测电子 2 沿 $z$ 轴得 $-\hbar/2$ 的概率；若改成沿 $x$ 轴测量呢？`,
  hint:R`单态 $\dfrac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$ 在任意方向都写成同样形式，先验证旋转不变性。`,
@@ -1517,7 +1517,7 @@ BANK.push(
 
 const AN={
   "C2-01": R`这题表面求 $\langle x\rangle$，实际考三件事：叠加态必须带时间因子、期望值里只有交叉项随时间变、矩阵元 $\langle1|x|2\rangle$ 要会算。看到“给定 $t=0$ 的叠加态、求 $t$ 时刻某量”，一律先写 $\psi(t)=\sum c_n\varphi_n e^{-iE_nt/\hbar}$。**易错**：漏掉 $|\psi|^2$ 的交叉项，或把 $\langle x\rangle$ 当成常数 $a/2$。`,
-  "C2-02": R`考“用算符代数代替积分”。$x=\sqrt{\hbar/2m\omega}(a+a^\dagger)$，平方后只剩 $n$ 与 $n\pm2$，取对角元即得。$\langle p^2\rangle$ 用谐振子动能势能等权（$m^2\omega^2\langle x^2\rangle$）最快。**易错**：漏掉 $2N+1$ 里的那个 1，整体少一个 $\hbar/2m\omega$。`,
+  "C2-02": R`考“用算符代数代替积分”。$x=\sqrt{\hbar/2m\omega}(a_-+a_+)$，平方后只剩 $n$ 与 $n\pm2$，取对角元即得。$\langle p^2\rangle$ 用谐振子动能势能等权（$m^2\omega^2\langle x^2\rangle$）最快。**易错**：漏掉 $2N+1$ 里的那个 1，整体少一个 $\hbar/2m\omega$。`,
   "C3-01": R`考对易子恒等式 $[A,BC]=[A,B]C+B[A,C]$。看到 $p^2$ 就拆成 $p\cdot p$，一步到底。物理含义是位力定理的种子：它把动能与 $x\,dV/dx$ 联系起来。**易错**：结果写成 $i\hbar$ 而不是 $2i\hbar p$。`,
   "C3-02": R`考“量纲 + 极值”这一招，不需求解微分方程。动能取 $\Delta p\sim\hbar/r$，势能用库仑，写出 $E(r)$ 后对 $r$ 求极小。**易错**：动能漏 $1/2m$；求出 $r$ 后忘了回代，答不出 $-13.6\,\mathrm{eV}$。`,
   "C4-01": R`考表象与本征问题，步骤固定：$\det(H-\lambda I)=0$ 得本征值 → 归一化本征矢 → 用本征矢展开初态。**易错**：本征矢不归一（丢掉 $1/\sqrt2$）；把 $a,b$ 在矩阵里的位置看反。`,
@@ -1534,7 +1534,7 @@ const AN={
   "S-04": R`归纳法题，套路固定：$n=1$ 打底 → 用 $[A,BC]$ 递推 → 得 $p^{n-1}$。第二问本质是“两次对易把 $p$ 吃掉”，得到常数 $-\hbar^2/m$，它是位力定理与求和规则的起点。**易错**：指数写错；把第二问结果当成 0。`,
   "S-05": R`与 C4-01 同源，多一步“概率随时间的振荡”。本征值 $E_0\pm V$，初态在本征基下等权，相位差 $2Vt/\hbar$，于是 $\cos^2$。**易错**：写成 $\sin^2$（取决于初态选的是 $|1\rangle$ 还是 $|+\rangle$）；漏掉等权的 $1/2$。`,
   "S-06": R`考“径向积分 + 位力定理”的组合。$\langle r\rangle,\langle1/r\rangle$ 用 $\int r^n e^{-2r/a_0}$ 的标准积分；$\langle V\rangle$ 由 $\langle1/r\rangle$ 直接得；$\langle T\rangle$ 用 $2\langle T\rangle=-\langle V\rangle$，比硬算拉普拉斯快十倍。**易错**：把 $\langle r\rangle$ 当 $a_0$（应为 $1.5a_0$）；势能忘记负号。`,
-  "S-07": R`考“一阶只吃对角元、二阶只连 $\Delta n=\pm2$”。先用 $x^2=\frac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2N+1)$ 取对角元，再讨论二阶来源，最后用精确 $\omega'$ 检验。**易错**：二阶写成对所有 $m$ 求和；忘记 $\Delta n=0$ 已被一阶吸收。`,
+  "S-07": R`考“一阶只吃对角元、二阶只连 $\Delta n=\pm2$”。先用 $x^2=\frac{\hbar}{2m\omega}(a_-^2+a_{+}^{2}+2N+1)$ 取对角元，再讨论二阶来源，最后用精确 $\omega'$ 检验。**易错**：二阶写成对所有 $m$ 求和；忘记 $\Delta n=0$ 已被一阶吸收。`,
   "S-08": R`考“单态的各向同性”。证法固定：把 $|\uparrow_z\rangle,|\downarrow_z\rangle$ 用 $|\uparrow_x\rangle,|\downarrow_x\rangle$ 展开代进去，形式不变即证。结论：任意同一方向都完全反相关。**易错**：只验 $z$ 方向就说“沿 $x$ 不一定”；把三重态 $M=0$ 的加号记成减号。`,
   "S-09": R`考“先列可区分组态，再按对称性筛”。基态 $(1,1)$、第一激发 $(1,2)$；费米子在 $(1,1)$ 恒为零，这就是泡利原理。**易错**：把 $(1,2)$ 与 $(2,1)$ 算成两个玻色态（对称化后只有一个）；混淆“无自旋”与“带自旋”的简并度。`,
   "S-10": R`玻恩近似题全是“算势的傅里叶变换”。记住 $\int e^{i\mathbf q\cdot\mathbf r}\frac{e^{-\mu r}}{r}d^3r=\frac{4\pi}{q^2+\mu^2}$，剩下只是系数搬运。最后用 $\mu\to0$ 退化到卢瑟福公式自检。**易错**：$q=2k\sin(\theta/2)$ 写成 $k\theta$；丢掉 $4\pi$ 因子。`
@@ -1796,7 +1796,7 @@ const CHAPS=[
 
 {id:'c2',no:'02',title:'一维定态问题',tag:'阱 · 谐振子 · δ 势 · 隧穿',items:[
  {t:'无限深方势阱 $(0,a)$',f:R`$E_n=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}},\quad \varphi_n=\sqrt{\frac2a}\sin\frac{n\pi x}{a},\quad n=1,2,\dots$`,d:R`阱内自由、阱外概率为零；能级随 $n^{2}$ 增长，存在零点能 $E_1\ne0$。`,p:R`归一化系数 $\sqrt{2/a}$；正交归一 $\int\varphi_n^{*}\varphi_m=\frac a2\delta_{nm}$；以 $a/2$ 为中心，奇 $n$ 偶宇称、偶 $n$ 奇宇称。`},
- {t:'谐振子（代数解法）',f:R`$E_n=(n+\tfrac12)\hbar\omega_0,\quad n=0,1,2,\dots;\quad x=\sqrt{\frac{\hbar}{2m\omega_0}}(a+a^{\dagger})$`,d:R`升降算符 $a|n\rangle=\sqrt n\,|n-1\rangle$，$a^{\dagger}|n\rangle=\sqrt{n+1}\,|n+1\rangle$；基态满足 $a|0\rangle=0$。`,p:R`零点能 $\tfrac12\hbar\omega_0$；$\langle x\rangle=\langle p\rangle=0$；$\langle x^{2}\rangle=(n+\tfrac12)\hbar/m\omega_0$，$\langle p^{2}\rangle=(n+\tfrac12)m\hbar\omega_0$，位力定理 $\langle T\rangle=\langle V\rangle=E/2$。`},
+ {t:'谐振子（代数解法）',f:R`$E_n=(n+\tfrac12)\hbar\omega_0,\quad n=0,1,2,\dots;\quad x=\sqrt{\frac{\hbar}{2m\omega_0}}(a_-+a_{+})$`,d:R`升降算符 $a_-|n\rangle=\sqrt n\,|n-1\rangle$，$a_{+}|n\rangle=\sqrt{n+1}\,|n+1\rangle$；基态满足 $a_-|0\rangle=0$。`,p:R`零点能 $\tfrac12\hbar\omega_0$；$\langle x\rangle=\langle p\rangle=0$；$\langle x^{2}\rangle=(n+\tfrac12)\hbar/m\omega_0$，$\langle p^{2}\rangle=(n+\tfrac12)m\hbar\omega_0$，位力定理 $\langle T\rangle=\langle V\rangle=E/2$。`},
  {t:'谐振子波函数',f:R`$\varphi_n(x)=N_n H_n(\alpha x)e^{-\alpha^{2}x^{2}/2},\quad \alpha=\sqrt{m\omega_0/\hbar}$`,d:R`$H_n$ 为厄米多项式：$H_0=1,\ H_1=2\xi,\ H_2=4\xi^{2}-2$。`,p:R`节点数为 $n$；波函数奇偶性与 $n$ 奇偶一致；基态是高斯型。`},
  {t:'δ 势阱（束缚态）',f:R`$V=-\alpha\delta(x),\quad E=-\frac{m\alpha^{2}}{2\hbar^{2}},\quad \kappa=\frac{m\alpha}{\hbar^{2}},\quad \varphi\propto e^{-\kappa|x|}$`,d:R`只有一个束缚态；阱越浅能级越浅，束缚态宇称为偶。`,p:R`跃变条件 $\varphi'(0^{+})-\varphi'(0^{-})=-\frac{2m\alpha}{\hbar^{2}}\varphi(0)$；δ 势垒的透射系数随能量、α 变化。`},
  {t:'有限深方势阱',f:R`偶态 $\tan z=\sqrt{z_0^{2}/z^{2}-1}$；奇态 $-\cot z$ 同型`,d:R`阱内振荡、阱外指数衰减；束缚态数目有限，存在出现新束缚态的阈值。`,p:R`至少有一个偶束缚态；阱变浅/变窄时束缚态逐个消失；阱外有波函数穿透（隧穿）。`},
@@ -1866,7 +1866,7 @@ const MEMO={
 'c1-1':{f:R`$i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V\psi$`,t:R`替换规则只有两条：$E\to i\hbar\partial_t$，$p\to -i\hbar\partial_x$。`},
 'c1-2':{f:R`$\psi(x,t)=\varphi(x)e^{-iEt/\hbar},\qquad \hat H\varphi=E\varphi$`,t:R`定态 = 形状不动的空间波 × 匀速旋转的相位，概率分布与时间无关。`},
 'c2-0':{f:R`$E_n=\frac{n^2\pi^2\hbar^2}{2ma^2},\qquad \varphi_n(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a}$`,t:R`$n=1,2,3,\dots$，没有 $n=0$；能级按 $n^2$ 拉开。`},
-'c2-1':{f:R`$E_n=\left(n+\frac12\right)\hbar\omega,\qquad a|0\rangle=0$`,t:R`等间距梯子，层高 $\hbar\omega$；零点能 $\frac12\hbar\omega$ 抹不掉。`},
+'c2-1':{f:R`$E_n=\left(n+\frac12\right)\hbar\omega,\qquad a_-|0\rangle=0$`,t:R`等间距梯子，层高 $\hbar\omega$；零点能 $\frac12\hbar\omega$ 抹不掉。`},
 'c2-2':{f:R`$T\sim e^{-2\kappa a},\qquad \kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$`,t:R`质量、垒高、垒厚全在指数里，所以隧穿对“厚一点”极其敏感。`},
 'c3-0':{f:R`$\hat A\varphi=a\varphi,\qquad \langle A\rangle=\langle\psi|\hat A|\psi\rangle$`,t:R`本征态 = 答案已确定的态；一般态按 $|c_n|^2$ 给概率。`},
 'c3-1':{f:R`$[\hat x,\hat p]=i\hbar\ \Longrightarrow\ \sigma_x\sigma_p\ge\frac{\hbar}{2}$`,t:R`对易 = 可同时确定；不对易 = 态本身不允许两者都精确。`},
@@ -1921,12 +1921,12 @@ const MEMOX={
        [R`$\sqrt{2/a}$`,R`归一化系数，保证 $\int|\varphi|^2dx=1$`]],
  use:R`记 $E\propto n^{2}/a^{2}$：阱越窄能级越高——量子点、原子核的入门模型。`},
 'c2-1':{name:'谐振子能级（升降算符）',read:R`谐振子能级像一架梯子，每级间隔一样，而最下面那级也悬在空中。`,
- syms:[[R`$a$`,R`降算符：<b>没有右上角标</b>。作用是把态往下压一层：$a|n\rangle=\sqrt n\,|n-1\rangle$`],
-       [R`$a^{\dagger}$`,R`升算符：右上角那个 $\dagger$ 是“厄米共轭”，<b>不是负号、不是加号</b>。作用是把态往上抬一层`],
+ syms:[[R`$a_-$`,R`降算符：减号在<b>右下角</b>（格里菲斯的写法）。作用是把态往下压一层：$a_-|n\rangle=\sqrt n\,|n-1\rangle$`],
+       [R`$a_+$`,R`升算符：加号在<b>右下角</b>，把态往上抬一层；有些书写作 $a^{\dagger}$，是同一个算符`],
        [R`$\omega$`,R`圆频率 $\sqrt{k/m}$，弹簧越硬、质量越小，$\omega$ 越大`],
        [R`$n$`,R`能级序号，从 0 开始（跟无限深阱从 1 开始不一样）`],
        [R`$\frac12\hbar\omega$`,R`零点能：温度降到绝对零度也抖不停，不确定性关系不许它静止`],
-       [R`$a|0\rangle=0$`,R`降算符打到基态就归零——梯子已经到底了`]],
+       [R`$a_-|0\rangle=0$`,R`降算符打到基态就归零——梯子已经到底了`]],
  use:R`分子振动、电磁场量子化都用它；算升降算符的题，先写这条定基态。`},
 'c2-2':{name:'势垒隧穿与透射系数',read:R`墙比粒子能量高，粒子仍有概率穿过去，概率随墙厚指数下跌。`,
  syms:[[R`$T$`,R`透射系数，0 到 1 之间的纯数`],
@@ -2086,11 +2086,11 @@ warn:'别把 $n$ 当成“能量份数”：能级按 $n^2$ 增长，不是等�
 {h:'谐振子：量子弹簧与零点抖动',
 lead:R`弹簧振子的量子版，能级变成等间距的梯子，而且永远停不下来。`,
 body:R`<p class="exp-p">势能 $V=\frac12m\omega^2x^2$。解出的谱极其干净：$E_n=(n+\frac12)\hbar\omega$，间距恒为 $\hbar\omega$。这是量子力学里唯一等间距的谱，所以它成了所有振动、光场、声子的通用模型。</p>
-<p class="exp-p"><b>代数解法：</b>定义 $a=\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{ip}{m\omega}\right)$ 及其共轭 $a^\dagger$。它们像电梯：$a$ 下一层、$a^\dagger$ 上一层，每层高 $\hbar\omega$。$a|0\rangle=0$ 表示“再往下就是地板”。</p>
+<p class="exp-p"><b>代数解法：</b>定义 $a_-=\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{ip}{m\omega}\right)$ 及其共轭 $a_+$。它们像电梯：$a_-$ 下一层、$a_+$ 上一层，每层高 $\hbar\omega$。$a_-|0\rangle=0$ 表示“再往下就是地板”。</p>
 <p class="exp-p">$n=0$ 时仍有 $\frac12\hbar\omega$ 的零点能，位置不确定度不为零。“抖动”是态本身的性质，不是测量误差。</p>`,
-sym:[[R`$\omega$`,'角频率 $\\sqrt{k/m}$'],[R`$a\,/\,a^{\dagger}$`,'降算符 / 升算符'],[R`$n$`,'量子数（声子数）']],
+sym:[[R`$\omega$`,'角频率 $\\sqrt{k/m}$'],[R`$a_-\,/\,a_{+}$`,'降算符 / 升算符'],[R`$n$`,'量子数（声子数）']],
 book:'Griffiths §2.3；曾谨言 第 2 章 §2.4',
-warn:'$a|0\\rangle=0$ 是“落到地板”，不是“粒子消失”。别把它读成湮灭。'},
+warn:'$a_-|0\\rangle=0$ 是“落到地板”，不是“粒子消失”。别把它读成湮灭。'},
 
 {h:'隧道效应：穿墙的概率',
 lead:R`经典小球撞墙必反弹；量子粒子有一定概率直接出现在墙那边。`,
@@ -2236,7 +2236,7 @@ warn:'离散末态不能用黄金规则，那仍是 $\\sin^2$ 振荡。两者别
 lead:R`算符的对称性直接判死刑：积分为零，跃迁概率严格为零。`,
 body:R`<p class="exp-p">偶极跃迁矩阵元 $\langle f|\mathbf r|i\rangle$。$\mathbf r$ 是奇函数（宇称 −1），只有初末态宇称相反时积分才不为零。</p>
 <p class="exp-p">角向部分给出 $\Delta l=\pm1$、$\Delta m=0,\pm1$。所以氢原子 $2s\to1s$ 是禁戒的（两态都偶宇称），只能双光子衰变，寿命长达 0.12 秒——这正是 21 cm 天文观测能用的原因之一。</p>
-<p class="exp-p">谐振子：$x\propto(a+a^\dagger)$ 只连接相邻能级，所以 $\Delta n=\pm1$。</p>`,
+<p class="exp-p">谐振子：$x\propto(a_-+a_+)$ 只连接相邻能级，所以 $\Delta n=\pm1$。</p>`,
 sym:[['宇称','$\\psi(-\\mathbf r)=\\pm\\psi(\\mathbf r)$'],[R`$e\mathbf r$`,'偶极算符（奇宇称）']],
 book:'Griffiths §9.3；曾谨言 第 8 章 §8.3',
 warn:'“禁戒”不是绝对不发生，只是高阶（磁偶极、电四极）过程，速率小几个数量级。'}
@@ -2737,7 +2737,7 @@ $$H'(t)=\begin{pmatrix}0&Ae^{-i\omega t}\\A^{*}e^{i\omega t}&0\end{pmatrix}$$`,
  stem:R`求线性谐振子 $H=\dfrac{p^{2}}{2m}+\dfrac{m}{2}\omega_0^{2}x^{2}$ 与光场偶极作用时的跃迁选择定则。其与光场偶极作用能为 $H'(t)=e\varepsilon_0 x\cos(\omega t)$。
 ［提示：可利用占据数表象］`,
  ans:[
-  R`<b>占据数表象</b>：$x=\sqrt{\dfrac{\hbar}{2m\omega_0}}\left(a+a^{\dagger}\right)$，且 $a|n\rangle=\sqrt n\,|n-1\rangle$，$a^{\dagger}|n\rangle=\sqrt{n+1}\,|n+1\rangle$。`,
+  R`<b>占据数表象</b>：$x=\sqrt{\dfrac{\hbar}{2m\omega_0}}\left(a_-+a_{+}\right)$，且 $a_-|n\rangle=\sqrt n\,|n-1\rangle$，$a_{+}|n\rangle=\sqrt{n+1}\,|n+1\rangle$。`,
   R`<b>非零矩阵元</b>：$$\langle n-1|x|n\rangle=\sqrt{\frac{\hbar}{2m\omega_0}}\sqrt n,\qquad \left\langle n+1|x|n\right\rangle=\sqrt{\frac{\hbar}{2m\omega_0}}\sqrt{n+1}$$其余（含 $\langle n|x|n\rangle$）全为零。`,
   R`<b>选择定则</b>：$\langle n'|H'|n\rangle\ne0$ 只当 $n'=n\pm1$，即 $\Delta n=\pm1$；$\Delta n=0,\pm2,\pm3,\dots$ 全部禁戒。`,
   R`<b>能量守恒</b>：$\cos\omega t=\frac12\left(e^{i\omega t}+e^{-i\omega t}\right)$ 只提供 $\pm\hbar\omega$ 两个能量量子。$\Delta n=+1$ 需 $\hbar\omega=\hbar\omega_0$（吸收），$\Delta n=-1$ 需 $\hbar\omega=-\hbar\omega_0$（受激辐射），故 $\omega=\pm\omega_0$。`,
@@ -2756,7 +2756,7 @@ $$H'(t)=\begin{pmatrix}0&Ae^{-i\omega t}\\A^{*}e^{i\omega t}&0\end{pmatrix}$$`,
  ans:[
   R`<b>三者依赖关系</b>：受激辐射速率 $\propto B_{21}\rho(\nu)$，受激吸收速率 $\propto B_{12}\rho(\nu)$，二者都<b>正比于辐射场能量密度</b>；自发辐射速率 $A_{21}$ 与 $\rho(\nu)$ <b>无关</b>。`,
   R`<b>直接原因：吸收必须有光子可吸收</b>。真空态光子数 $n=0$，而吸收速率正比于 $n$，取 $n=0$ 即为零；没有东西可吃，自然谈不上吸收。`,
-  R`<b>算符层面</b>：吸收对应光场的<b>湮灭算符</b> $a$，$a|0\rangle=0$，跃迁矩阵元严格为零；自发辐射对应<b>产生算符</b> $a^{\dagger}$，$a^{\dagger}|0\rangle=|1\rangle\ne0$。速率写成 $$w_{\text{吸收}}\propto n,\qquad w_{\text{发射}}\propto(n+1)$$$n=0$ 时前者归零、后者仍为 1（即自发辐射的 $A$ 系数）。`,
+  R`<b>算符层面</b>：吸收对应光场的<b>湮灭算符</b> $a_-$，$a_-|0\rangle=0$，跃迁矩阵元严格为零；自发辐射对应<b>产生算符</b> $a_{+}$，$a_{+}|0\rangle=|1\rangle\ne0$。速率写成 $$w_{\text{吸收}}\propto n,\qquad w_{\text{发射}}\propto(n+1)$$$n=0$ 时前者归零、后者仍为 1（即自发辐射的 $A$ 系数）。`,
   R`<b>能量与热力学论证</b>：自发吸收意味着基态原子在<b>完全无场</b>时自行吸能升到高能级，能量凭空产生，违反能量守恒；同时原子会不断自发向上爬，等价于<b>第二类永动机</b>，违反热力学第二定律。`
  ],
  notes:[
@@ -4134,7 +4134,7 @@ function methodHTML(){
     [R`WKB / 玻恩`, R`WKB 要求波长缓变，$|d\lambda/dx|\ll1$；玻恩要求散射波远小于入射波，即弱散射。`]
   ];
   const vars = [
-    [R`A`, R`一维束缚态（方阱 · 谐振子 · $\delta$ 势）`, R`骨架一字不改，只换 $V(x)$ 与边界。谐振子用代数法（$a$、$a^{\dagger}$）比解微分方程快得多，考场上优先。`],
+    [R`A`, R`一维束缚态（方阱 · 谐振子 · $\delta$ 势）`, R`骨架一字不改，只换 $V(x)$ 与边界。谐振子用代数法（$a_-$、$a_+$）比解微分方程快得多，考场上优先。`],
     [R`B`, R`微扰与变分`, R`把 $H$ 拆成 $H_0+H^{\prime}$，一阶能修 $E_n^{(1)}=\langle n|H^{\prime}|n\rangle$；变分则对参数求极小，用 $\partial E/\partial\lambda=0$。`],
     [R`C`, R`中心力场 / 氢原子`, R`分离变量 $\psi=R(r)Y_{lm}$，令 $u=rR$ 把径向方程化成一维；边界在 $r\to0$ 与 $r\to\infty$ 两处，别只写一个。`]
   ];
@@ -4150,8 +4150,8 @@ function methodHTML(){
   }
   const symRows = [
     [R`$\psi$`, R`波函数，也叫概率幅：复数、不可直接测量；$|\psi|^{2}$ 才是概率密度。`],
-    [R`$a$`, R`降算符，<strong>光秃秃一个 $a$，右上角没有任何标记</strong>。`],
-    [R`$a^{\dagger}$`, R`升算符。$\dagger$ 读作 dagger，意思是“厄米共轭”（转置再取复共轭），<strong>不是负号</strong>。$a$ 与 $a^{\dagger}$ 是两个不同的算符，不能互相替代。`],
+    [R`$a_-$`, R`降算符：减号在<strong>右下角</strong>，作用像下楼梯，把 $|n\rangle$ 压成 $|n-1\rangle$。`],
+    [R`$a_+$`, R`升算符：加号在<strong>右下角</strong>，把 $|n\rangle$ 抬成 $|n+1\rangle$。陈鄂生写 $a^{+}$、旧课本写 $a^{\dagger}$，都是同一个算符。`],
     [R`$\hat A^{\dagger}$`, R`算符的厄米共轭；若 $\hat A^{\dagger}=\hat A$，称 $\hat A$ 为厄米算符，本征值必为实数。`],
     [R`$\pm,\ \mp$`, R`$\pm$ 上下同序（取上就全取上）；$\mp$ 与同式中的 $\pm$ 反向配对。两个符号要成对出现，漏一个就错。`],
     [R`$\langle A\rangle,\ \sigma_A$`, R`$\langle A\rangle$ 是多次测量的平均值；$\sigma_A$ 是标准差（不确定度），不是误差范围。`],
@@ -4159,7 +4159,7 @@ function methodHTML(){
     [R`$\hbar$`, R`约化普朗克常数 $1.055\times10^{-34}$ J·s；遇到 $E$、$\omega$ 要检查 $2\pi$ 有没有被吞掉。`],
     [R`格里菲斯：$a_-$、$a_+$`, R`<strong>下标</strong>加减号：$a_-$ 降、$a_+$ 升（原书 §2.3.1，式 2.63/2.66）。所以“降算符带减号”这个印象来自这里，减号在<strong>右下角</strong>，不在右上角。`],
     [R`陈鄂生：$a$、$a^{+}$`, R`降算符就是光秃秃的 $a$，<strong>右上角空着</strong>；升算符写 $a^{+}$，那个上标是<strong>加号</strong>，不是 dagger、更不是减号（《习题与解答》第二章学习要点第 11 条，式 2-20）。书里质量记作 $\mu$。`],
-    [R`本站统一：$a$、$a^{\dagger}$`, R`三者完全等价：$a_-=a$，$a_+=a^{+}=a^{\dagger}$。卷面只选一套用到底；<strong>不存在 $a^{-}$ 这种写法</strong>，也不要给降算符硬加 $\dagger$。`]
+    [R`本站统一：$a_-$、$a_+$`, R`按格里菲斯一套用到底：减号在下标是降、加号在下标是升。与陈鄂生等价（$a_-=a$，$a_+=a^{+}$），旧写法 $a^{\dagger}$ 就是 $a_+$。<strong>不存在 $a^{-}$ 这种写法</strong>。`]
   ];
   let sy = '';
   for(let i=0;i<symRows.length;i++){
@@ -4184,7 +4184,7 @@ function methodHTML(){
     + '<div class="hero"><div class="kicker">TEMPLATE · 一条链套所有大题</div>'
     + '<h1>大题<em>五步法</em></h1>'
     + '<p class="sub">量子力学的计算大题，八成是同一条链的变体：定势能 → 分区写解 → 边界定量子化 → 归一化 → 算期望值再说物理。把这条链背到能默写，考场上先写标题句，步骤分就跑不掉。</p></div>'
-    + '<div class="panel"><div class="ptitle">符号约定 <small>背之前先认标记：† 是厄米共轭，不是负号</small></div><div class="mgrid">' + sy + '</div></div>'
+    + '<div class="panel"><div class="ptitle">符号约定 <small>本站按格里菲斯写 a₋（降）、a₊（升），加减号都在右下角</small></div><div class="mgrid">' + sy + '</div></div>'
     + '<div class="panel mpanel"><div class="msteps">' + s + '</div></div>'
     + '<div class="panel"><div class="ptitle">每一步站在哪个近似上</div><div class="mgrid">' + a + '</div></div>'
     + '<div class="panel"><div class="ptitle">考场答题骨架 <small>可直接抄，先写标题句</small></div>'
