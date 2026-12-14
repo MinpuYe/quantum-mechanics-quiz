@@ -511,11 +511,7 @@ h1 em{background-size:230% 100%;animation:qm-grad 11s ease-in-out infinite}
 
 @media print{.rv{opacity:1!important;transform:none!important;filter:none!important}.paurora,.dust,.grain,.sprog{display:none!important}}
 /* 无障碍：尊重系统降低动效 */
-@media (prefers-reduced-motion:reduce){
-  .paurora i,.dust i,h1 em,.memo{animation:none!important}
-  .rv{opacity:1!important;transform:none!important;filter:none!important}
-  .grain{display:none}
-}
+
 
 /* ===== qm-polish ===== */
 html{scroll-behavior:smooth}
@@ -549,7 +545,59 @@ button:focus-visible,.tab:focus-visible,a:focus-visible,.chip:focus-visible,.opt
   .paurora{filter:blur(52px);opacity:.5}
   .dust{display:none}
   .grain{opacity:.03}
-}</style>
+}
+/* ===== qm-fx3 更明显的动画 ===== */
+@keyframes qm-spin{to{transform:rotate(360deg)}}
+@keyframes qm-wave{from{transform:translateX(0)}to{transform:translateX(-48px)}}
+@keyframes qm-pulse{0%,100%{box-shadow:0 10px 24px rgba(104,82,255,.34),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 16px 38px rgba(104,82,255,.62),inset 0 1px 0 rgba(255,255,255,.3)}}
+@keyframes qm-cellpop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes qm-heroin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* 品牌标外圈旋转弧 */
+.mark::before{content:"";position:absolute;inset:-3.5px;border-radius:50%;z-index:0;
+  background:conic-gradient(from 0deg,rgba(196,178,255,0) 0deg,rgba(196,178,255,.95) 70deg,rgba(240,220,174,.95) 120deg,rgba(240,220,174,0) 200deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.4px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.4px));
+  animation:qm-spin 7.5s linear infinite}
+.mark{z-index:1}
+
+/* 侧栏当前项呼吸 */
+.side .tab.on{animation:qm-pulse 3.8s ease-in-out infinite}
+
+/* 角标波形 */
+.hwv{position:absolute;right:-4px;top:4px;width:330px;height:92px;overflow:hidden;pointer-events:none;opacity:.75;z-index:0}
+.hwv svg{display:block;width:100%;height:100%}
+.hwv g{animation:qm-wave 3.4s linear infinite}
+@media (max-width:1200px){.hwv{display:none}}
+
+/* 极光更明显 */
+.paurora{opacity:.78}
+.paurora i:nth-child(1){animation-duration:17s}
+.paurora i:nth-child(2){animation-duration:23s}
+.paurora i:nth-child(3){animation-duration:29s}
+
+/* 入场更明显 */
+.rv{opacity:0;transform:translateY(26px) scale(.994);filter:blur(3px);
+  transition:opacity .7s cubic-bezier(.2,.8,.25,1),transform .7s cubic-bezier(.2,.8,.25,1),filter .7s cubic-bezier(.2,.8,.25,1)}
+
+/* 热力图格子依次冒出 */
+.hm-grid.pop .hm-cell{animation:qm-cellpop .5s cubic-bezier(.3,1.5,.5,1) backwards;
+  animation-delay:calc(var(--ci,0) * 5ms)}
+
+/* 页面切换：整栏轻推 */
+.main.enter{animation:qm-heroin .45s cubic-bezier(.2,.8,.25,1) both}
+
+/* 关闭动效 */
+body.fxoff .paurora,body.fxoff .dust,body.fxoff .hwv,body.fxoff .grain{display:none!important}
+body.fxoff *{animation:none!important;transition:none!important}
+body.fxoff .rv{opacity:1!important;transform:none!important;filter:none!important}
+
+/* 动效开关 */
+.fxtog{margin-top:10px;padding:7px 10px;border-radius:10px;cursor:pointer;font-family:inherit;
+  background:rgba(255,255,255,.04);border:1px solid rgba(150,140,255,.22);color:#9C9FC0;font-size:11.5px;letter-spacing:.5px;transition:.2s}
+.fxtog:hover{border-color:rgba(150,133,255,.55);color:#D6C9FF}
+.fxtog b{color:#C4B2FF;font-weight:600}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1427,6 +1475,7 @@ function sideHTML(){
     <div class="sbrand"><div class="mark"></div><div class="sname">量子力学<span>概念题库</span></div></div>
     ${QG?'':tabsHTML()}
     <div class="sstat"><div class="srow"><span>今日</span><b>${d.n||0}</b></div><div class="srow"><span>累计</span><b>${st.n}</b></div></div>
+    <button class="fxtog" data-act="fxtog">动效 <b>${RM?'关':'开'}</b></button>
   </aside>`;
 }
 function headerHTML(){
@@ -2668,8 +2717,8 @@ function render(){
   const _k = ui.tab + '|' + (QG ? (QG.i + ':' + (QG.finished ? 'f' : 'q')) : '');
   const _fresh = (_k !== RK); RK = _k;
   app.innerHTML = QG
-    ? `<div class="shell solo"><div class="main">` + body + `</div></div>`
-    : `<div class="shell">` + sideHTML() + `<div class="main">` + body + `</div></div>`;
+    ? `<div class="shell solo"><div class="main${_fresh?" enter":""}">` + body + `</div></div>`
+    : `<div class="shell">` + sideHTML() + `<div class="main${_fresh?" enter":""}">` + body + `</div></div>`;
   math(app);
   fitHeat();
   try{ applyFx(app, _fresh); }catch(e){}
@@ -2731,6 +2780,13 @@ document.addEventListener('click',function(e){
   const el=e.target.closest('[data-act]');
   if(!el) return;
   const act=el.dataset.act;
+  if(act==='fxtog'){
+    FXOFF = !document.body.classList.contains('fxoff');
+    document.body.classList.toggle('fxoff', FXOFF);
+    RM = FXOFF;
+    try{ localStorage.setItem('qm_fx', FXOFF?'off':'on'); }catch(e){}
+    render(); return;
+  }
   if(act==='tab'){ QG=null; ui.tab=el.dataset.v; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
   if(act==='qzstart'){
     const box=el.closest('.qzbox'), l=box.querySelector('.qzlist');
@@ -2930,7 +2986,10 @@ document.addEventListener('click',function(e){
 
 
 /* ===== 动效层 ===== */
-const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let FXOFF = false;
+try{ FXOFF = localStorage.getItem('qm_fx') === 'off'; }catch(e){}
+let RM = FXOFF;
+if(FXOFF && document.body) document.body.classList.add('fxoff');
 let RK = '';
 const FXSEL = '.hero, .panel, .hw, .mini, .paper, .qcard';
 function countUp(el){
@@ -2950,6 +3009,20 @@ function countUp(el){
   el.textContent = '0' + suf;
   requestAnimationFrame(step);
 }
+
+/* 角标波形 */
+function heroWave(){
+  return '<div class="hwv"><svg viewBox="0 0 336 96" preserveAspectRatio="none">'
+    + '<defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">'
+    + '<stop offset="0" stop-color="#8C79FF" stop-opacity="0"/>'
+    + '<stop offset=".34" stop-color="#C4B2FF" stop-opacity=".95"/>'
+    + '<stop offset=".68" stop-color="#E8CF97" stop-opacity=".95"/>'
+    + '<stop offset="1" stop-color="#E8CF97" stop-opacity="0"/>'
+    + '</linearGradient></defs>'
+    + '<g><path d="M-48,48c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0c 6,13 18,13 24,0c 6,-13 18,-13 24,0" fill="none" stroke="url(#wg)" stroke-width="1.7" stroke-linecap="round"/></g>'
+    + '</svg></div>';
+}
+
 function applyFx(root, fresh){
   const els = [];
   root.querySelectorAll(FXSEL).forEach(function(e){
@@ -2971,6 +3044,14 @@ function applyFx(root, fresh){
     });
   }
   if(fresh) root.querySelectorAll('.mini b').forEach(countUp);
+  const hero = root.querySelector('.hero');
+  if(hero && !hero.querySelector('.hwv')){ try{ hero.insertAdjacentHTML('beforeend', heroWave()); }catch(e){} }
+  if(fresh && !RM){
+    root.querySelectorAll('.hm-grid').forEach(function(g){
+      g.classList.add('pop');
+      g.querySelectorAll('.hm-cell').forEach(function(c, i){ c.style.setProperty('--ci', i); });
+    });
+  }
 }
 function initFx(){
   const bar = document.querySelector('.sprog i');
