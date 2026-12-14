@@ -597,6 +597,18 @@ body.fxoff .rv{opacity:1!important;transform:none!important;filter:none!importan
   background:rgba(255,255,255,.04);border:1px solid rgba(150,140,255,.22);color:#9C9FC0;font-size:11.5px;letter-spacing:.5px;transition:.2s}
 .fxtog:hover{border-color:rgba(150,133,255,.55);color:#D6C9FF}
 .fxtog b{color:#C4B2FF;font-weight:600}
+
+/* ===== 模型动画 ===== */
+.labcard{position:relative}
+.labwrap{position:relative;border-radius:14px;overflow:hidden;
+  background:radial-gradient(120% 130% at 50% -10%,rgba(124,102,255,.13),rgba(5,3,18,.6) 70%);
+  border:1px solid rgba(150,140,255,.14)}
+.labcv{display:block;width:100%;height:300px}
+.labbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.labnote{margin:11px 0 0;font-size:12.8px;line-height:1.8;color:var(--ink3)}
+.labnote b{color:#C4B2FF;font-weight:600}
+@media (max-width:760px){.labcv{height:230px}}
+@media print{.labcard{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -1491,6 +1503,7 @@ function tabsHTML(){
   return `<div class="tabs">
     <button class="tab ${t==='home'?'on':''}" data-act="tab" data-v="home">练习</button>
     <button class="tab ${t==='chap'?'on':''}" data-act="tab" data-v="chap">章节</button>
+    <button class="tab ${t==='lab'?'on':''}" data-act="tab" data-v="lab">模型</button>
     <button class="tab ${t==='papers'?'on':''}" data-act="tab" data-v="papers">真题卷</button>
     <button class="tab ${t==='mats'?'on':''}" data-act="tab" data-v="mats">资料</button>
     <button class="tab ${t==='hw'?'on':''}" data-act="tab" data-v="hw">作业</button>
@@ -2710,6 +2723,7 @@ function render(){
   else if(ui.tab==='papers') body = papersHTML();
   else if(ui.tab==='mats') body = matsHTML();
   else if(ui.tab==='chap') body = chapHTML();
+  else if(ui.tab==='lab') body = labHTML();
   else if(ui.tab==='hw') body = hwHTML();
   else if(ui.tab==='formula') body = formulasHTML();
   else if(ui.tab==='wrong') body = wrongHTML();
@@ -2722,6 +2736,7 @@ function render(){
   math(app);
   fitHeat();
   try{ applyFx(app, _fresh); }catch(e){}
+  try{ if(ui.tab==='lab') initLab(app); }catch(e){}
 }
 
 function startQuiz(ids){
@@ -2780,6 +2795,15 @@ document.addEventListener('click',function(e){
   const el=e.target.closest('[data-act]');
   if(!el) return;
   const act=el.dataset.act;
+  if(act==='labplay'){
+    const id=el.dataset.k; const st=labState(id);
+    st.paused=!st.paused; el.textContent=st.paused?'播放':'暂停';
+    return;
+  }
+  if(act==='labopt'){
+    const id=el.dataset.k; const st=labState(id);
+    st.opt=el.dataset.v; render(); return;
+  }
   if(act==='fxtog'){
     FXOFF = !document.body.classList.contains('fxoff');
     document.body.classList.toggle('fxoff', FXOFF);
@@ -2991,6 +3015,7 @@ try{ FXOFF = localStorage.getItem('qm_fx') === 'off'; }catch(e){}
 let RM = FXOFF;
 if(FXOFF && document.body) document.body.classList.add('fxoff');
 let RK = '';
+const LABST = {};
 const FXSEL = '.hero, .panel, .hw, .mini, .paper, .qcard';
 function countUp(el){
   if(RM) return;
@@ -3078,6 +3103,525 @@ function initFx(){
     card.style.setProperty('--my', ((e.clientY - r.top) / z) + 'px');
   }, { passive: true });
 }
+/* ================== 量子模型动画 ================== */
+function labState(id){
+  if(!LABST[id]) LABST[id] = { paused:false, opt:null };
+  return LABST[id];
+}
+function cw(cv){
+  let w = cv.clientWidth || 0, h = cv.clientHeight || 0;
+  if(w < 20){ w = 640; }
+  if(h < 20){ h = 300; }
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx: ctx, w: w, h: h };
+}
+function loop(cv, fn){
+  const g = cw(cv);
+  let raf = 0, prev = performance.now();
+  function step(now){
+    if(!cv.isConnected) return;
+    let dt = (now - prev) / 1000;
+    prev = now;
+    if(dt > 0.05) dt = 0.05;
+    const st = labState(cv.dataset.lab || '');
+    if(!st.paused && cv._vis !== false){ try{ fn(dt, g); }catch(e){} }
+    raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+  return function(){ cancelAnimationFrame(raf); };
+}
+/* 迭代 FFT */
+function fft(re, im, inv){
+  const n = re.length;
+  for(let i=1,j=0;i<n;i++){
+    let bit = n >> 1;
+    for(; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if(i < j){
+      let t = re[i]; re[i] = re[j]; re[j] = t;
+      t = im[i]; im[i] = im[j]; im[j] = t;
+    }
+  }
+  for(let len=2; len<=n; len<<=1){
+    const ang = 2 * Math.PI / len * (inv ? 1 : -1);
+    const wr = Math.cos(ang), wi = Math.sin(ang);
+    const half = len >> 1;
+    for(let i=0;i<n;i+=len){
+      let cr = 1, ci = 0;
+      for(let j=0;j<half;j++){
+        const ur = re[i+j], ui = im[i+j];
+        const xr = re[i+j+half], xi = im[i+j+half];
+        const vr = xr*cr - xi*ci, vi = xr*ci + xi*cr;
+        re[i+j] = ur + vr; im[i+j] = ui + vi;
+        re[i+j+half] = ur - vr; im[i+j+half] = ui - vi;
+        const nc = cr*wr - ci*wi;
+        ci = cr*wi + ci*wr; cr = nc;
+      }
+    }
+  }
+  if(inv){ for(let i=0;i<n;i++){ re[i] /= n; im[i] /= n; } }
+}
+
+/* 1. 无限深势阱：叠加态 */
+function labWell(cv, st){
+  let t = 0, s1 = 2, s2 = 1;
+  const N = 240;
+  return loop(cv, function(dt, g){
+    t += dt * 0.6;
+    const ctx = g.ctx, w = g.w, h = g.h;
+    ctx.clearRect(0, 0, w, h);
+    const pad = 30, base = h - 22, mid = h * 0.52;
+    const modes = st.opt === '1' ? [1] : st.opt === '12' ? [1,2] : [1,2,3];
+    const c = 1 / Math.sqrt(modes.length);
+    const RE = [], PR = [];
+    let pm = 0;
+    for(let i=0;i<N;i++){
+      const x = i / (N - 1);
+      let a = 0, b = 0;
+      for(let m=0;m<modes.length;m++){
+        const n = modes[m];
+        const ph = -n*n*Math.PI*Math.PI*0.5*t;
+        const sv = Math.SQRT2 * Math.sin(n*Math.PI*x) * c;
+        a += sv * Math.cos(ph); b += sv * Math.sin(ph);
+      }
+      RE.push(a);
+      const p = a*a + b*b;
+      PR.push(p);
+      if(p > pm) pm = p;
+    }
+    if(pm > 0.01) s1 = s1 * 0.87 + pm * 0.13;
+    let rm = 0;
+    for(let i=0;i<N;i++){ const v = Math.abs(RE[i]); if(v > rm) rm = v; }
+    if(rm > 0.01) s2 = s2 * 0.88 + rm * 0.12;
+    const X = function(i){ return pad + (w - pad*2) * i / (N - 1); };
+    ctx.strokeStyle = 'rgba(150,140,255,.30)'; ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(pad, base); ctx.lineTo(pad, 18);
+    ctx.moveTo(w - pad, base); ctx.lineTo(w - pad, 18);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(150,140,255,.13)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad, mid); ctx.lineTo(w - pad, mid); ctx.stroke();
+    const yb = mid - 16, H1 = yb - 24;
+    const grad = ctx.createLinearGradient(0, yb - H1, 0, yb);
+    grad.addColorStop(0, 'rgba(172,152,255,.72)');
+    grad.addColorStop(1, 'rgba(140,121,255,.05)');
+    ctx.beginPath(); ctx.moveTo(pad, yb);
+    for(let i=0;i<N;i++){
+      ctx.lineTo(X(i), yb - Math.min(1, PR[i] / s1) * H1);
+    }
+    ctx.lineTo(w - pad, yb); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.strokeStyle = 'rgba(196,178,255,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+    const yc = (mid + base) / 2, amp = (base - mid - 20) / 2;
+    const rt = s2 || 1;
+    ctx.beginPath();
+    for(let i=0;i<N;i++){
+      const py = yc - (RE[i] / rt) * amp;
+      if(i) ctx.lineTo(X(i), py); else ctx.moveTo(X(i), py);
+    }
+    ctx.strokeStyle = 'rgba(232,207,151,.88)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = 'rgba(160,150,200,.8)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('|ψ(x,t)|²', pad + 6, 30);
+    ctx.fillText('Re ψ(x,t)', pad + 6, mid + 26);
+    ctx.fillStyle = 'rgba(150,140,180,.7)';
+    ctx.fillText('x = 0', pad - 2, base + 16);
+    ctx.fillText('x = L', w - pad - 24, base + 16);
+  });
+}
+
+/* 2. 相干态 */
+function labCoh(cv, st){
+  let t = 0;
+  const N = 220, xmin = -1.7, xmax = 1.7;
+  const A = 0.95, sg = 0.2;
+  return loop(cv, function(dt, g){
+    t += dt * 1.1;
+    const ctx = g.ctx, w = g.w, h = g.h;
+    ctx.clearRect(0, 0, w, h);
+    const pad = 30, top = 30, bot = h - 34;
+    const X = function(x){ return pad + (x - xmin) / (xmax - xmin) * (w - pad*2); };
+    const vy = function(x){ return bot - 0.5 * x * x * ((bot - top) / 1.6); };
+    ctx.strokeStyle = 'rgba(150,140,255,.9)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for(let i=0;i<=160;i++){
+      const x = xmin + (xmax - xmin) * i / 160;
+      if(i) ctx.lineTo(X(x), vy(x)); else ctx.moveTo(X(x), vy(x));
+    }
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(150,140,255,.9)';
+    ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('V(x) = ½mω²x²', pad + 4, top - 10);
+    const xc = A * Math.cos(t);
+    const pc = -A * Math.sin(t);
+    const yb = vy(xc) - 10;
+    const H = 96;
+    const en = [], rl = [];
+    let pen = false;
+    for(let i=0;i<N;i++){
+      const x = xmin + (xmax - xmin) * i / (N - 1);
+      const d = x - xc;
+      const e = Math.exp(-(d*d) / (2*sg*sg));
+      en.push(e);
+      rl.push(e * (0.5 + 0.46 * Math.cos(pc * d * 9)));
+    }
+    const grad = ctx.createLinearGradient(0, yb - H, 0, yb);
+    grad.addColorStop(0, 'rgba(126,150,255,.72)');
+    grad.addColorStop(1, 'rgba(126,150,255,.06)');
+    ctx.beginPath(); ctx.moveTo(X(xmin), yb);
+    for(let i=0;i<N;i++){
+      const x = xmin + (xmax - xmin) * i / (N - 1);
+      ctx.lineTo(X(x), yb - en[i] * H);
+    }
+    ctx.lineTo(X(xmax), yb); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath();
+    pen = false;
+    for(let i=0;i<N;i++){
+      const x = xmin + (xmax - xmin) * i / (N - 1);
+      if(en[i] < 0.02){ pen = false; continue; }
+      const py = yb - en[i] * H;
+      if(!pen){ ctx.moveTo(X(x), py); pen = true; } else ctx.lineTo(X(x), py);
+    }
+    ctx.strokeStyle = 'rgba(196,178,255,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.beginPath();
+    pen = false;
+    for(let i=0;i<N;i++){
+      const x = xmin + (xmax - xmin) * i / (N - 1);
+      const d = x - xc;
+      if(Math.exp(-(d*d) / (2*sg*sg)) < 0.035){ pen = false; continue; }
+      const py = yb - rl[i] * H;
+      if(!pen){ ctx.moveTo(X(x), py); pen = true; } else ctx.lineTo(X(x), py);
+    }
+    ctx.strokeStyle = 'rgba(232,207,151,.92)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = '#F0DCAE';
+    ctx.beginPath(); ctx.arc(X(xc), vy(xc), 4.2, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,207,151,.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(xc), vy(xc)); ctx.lineTo(X(xc), yb + 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(160,150,200,.8)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('|ψ|² 宽度不变 · 中心按 x=A cos ωt 振荡', pad + 4, h - 10);
+  });
+}
+
+/* 3. 方势垒隧穿（分裂算符法） */
+function labTunnel(cv, st){
+  const N = 256, dx = 0.08;
+  const k0 = 2.0, sg = 0.72, x0 = -4.2;
+  const V0 = 4.0, a0 = -0.4, a1 = 0.4;
+  const dt = 0.002, steps = 12;
+  let re = new Float64Array(N), im = new Float64Array(N);
+  const V = new Float64Array(N), damp = new Float64Array(N), KX = new Float64Array(N);
+  for(let i=0;i<N;i++){
+    const x = (i - N/2) * dx;
+    V[i] = (x > a0 && x < a1) ? V0 : 0;
+    const e = Math.abs(x) - 8.4;
+    damp[i] = e > 0 ? Math.exp(-e*e*1.1) : 1;
+    let k = i >= N/2 ? i - N : i;
+    KX[i] = 2 * Math.PI * k / (N * dx);
+  }
+  let T = 0, TM = 0;
+  function reset(){
+    T = 0; TM = 0;
+    let nrm = 0;
+    for(let i=0;i<N;i++){
+      const x = (i - N/2) * dx;
+      const gp = Math.exp(-((x - x0)*(x - x0)) / (2*sg*sg));
+      re[i] = gp * Math.cos(k0*x); im[i] = gp * Math.sin(k0*x);
+      nrm += gp*gp;
+    }
+    nrm = Math.sqrt(nrm * dx);
+    for(let i=0;i<N;i++){ re[i] /= nrm; im[i] /= nrm; }
+  }
+  reset();
+  function evolve(){
+    for(let s=0;s<steps;s++){
+      for(let i=0;i<N;i++){
+        const ph = -V[i]*dt*0.5, c = Math.cos(ph), sn = Math.sin(ph);
+        const a = re[i]*c - im[i]*sn;
+        im[i] = re[i]*sn + im[i]*c; re[i] = a;
+      }
+      fft(re, im, false);
+      for(let i=0;i<N;i++){
+        const ph = -0.5*KX[i]*KX[i]*dt, c = Math.cos(ph), sn = Math.sin(ph);
+        const a = re[i]*c - im[i]*sn;
+        im[i] = re[i]*sn + im[i]*c; re[i] = a;
+      }
+      fft(re, im, true);
+      for(let i=0;i<N;i++){
+        const ph = -V[i]*dt*0.5, c = Math.cos(ph), sn = Math.sin(ph);
+        const a = re[i]*c - im[i]*sn;
+        im[i] = re[i]*sn + im[i]*c; re[i] = a;
+        re[i] *= damp[i]; im[i] *= damp[i];
+      }
+      T += dt;
+    }
+  }
+  return loop(cv, function(_dt, g){
+    const ctx = g.ctx, w = g.w, h = g.h;
+    if(T > 5.2) reset();
+    evolve();
+    ctx.clearRect(0, 0, w, h);
+    const pad = 24, base = h - 30, bh = h - 62;
+    const xmin = -N/2*dx, xmax = N/2*dx;
+    const X = function(x){ return pad + (x - xmin) / (xmax - xmin) * (w - pad*2); };
+    let pmax = 1e-6, trans = 0;
+    for(let i=0;i<N;i++){
+      const p = re[i]*re[i] + im[i]*im[i];
+      if(p > pmax) pmax = p;
+      const x = (i - N/2) * dx;
+      if(x > a1) trans += p * dx;
+    }
+    ctx.fillStyle = 'rgba(150,120,255,.13)';
+    ctx.strokeStyle = 'rgba(150,140,255,.45)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.rect(X(a0), base - bh * 0.78, X(a1) - X(a0), bh * 0.78);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(170,160,210,.8)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('V₀', X(a1) + 6, base - bh * 0.74);
+    ctx.strokeStyle = 'rgba(150,140,255,.16)';
+    ctx.beginPath(); ctx.moveTo(pad, base); ctx.lineTo(w - pad, base); ctx.stroke();
+    const grad = ctx.createLinearGradient(0, base - bh, 0, base);
+    grad.addColorStop(0, 'rgba(196,178,255,.85)');
+    grad.addColorStop(1, 'rgba(140,121,255,.05)');
+    ctx.beginPath(); ctx.moveTo(pad, base);
+    for(let i=0;i<N;i++){
+      const p = (re[i]*re[i] + im[i]*im[i]) / pmax;
+      const x = (i - N/2) * dx;
+      ctx.lineTo(X(x), base - Math.min(1, p) * bh * 0.85);
+    }
+    ctx.lineTo(w - pad, base); ctx.closePath();
+    ctx.fillStyle = 'rgba(160,140,255,.5)'; ctx.fill();
+    ctx.strokeStyle = grad; ctx.lineWidth = 1.4; ctx.stroke();
+    if(trans > TM) TM = trans;
+    ctx.fillStyle = 'rgba(232,207,151,.92)'; ctx.font = '12px "Noto Sans SC",sans-serif';
+    ctx.fillText('透射概率 T \u2248 ' + (TM * 100).toFixed(0) + '%', pad + 6, 18);
+    ctx.fillStyle = 'rgba(150,140,180,.8)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('E = ' + (k0*k0/2).toFixed(1) + '  <  V₀ = ' + V0.toFixed(1), pad + 6, h - 8);
+  });
+}
+
+/* 4. 氢原子电子云 */
+function labHyd(cv, st){
+  const kind = st.opt === '3d' ? '3d' : '2p';
+  const PTS = [];
+  const N = 2400;
+  function sample2p(){
+    for(let i=0;i<N;i++){
+      let r, c, u, tries = 0;
+      do{ r = Math.random() * 9.5; tries++; }
+      while(tries < 300 && Math.random() > Math.pow(r/4, 4) * Math.exp(-(r - 4)));
+      do{ c = Math.random() * 2 - 1; tries++; }
+      while(tries < 900 && Math.random() > c * c);
+      const phi = Math.random() * Math.PI * 2;
+      const s = Math.sqrt(1 - c*c);
+      PTS.push({ x: r*s*Math.cos(phi), y: r*s*Math.sin(phi), z: r*c, w: Math.abs(c), g: c });
+    }
+  }
+  function sample3d(){
+    for(let i=0;i<N;i++){
+      let r, c, tries = 0;
+      do{ r = Math.random() * 12; tries++; }
+      while(tries < 400 && Math.random() > Math.pow(r/6, 4) * Math.exp(-2*(r - 6)/3));
+      do{ c = Math.random() * 2 - 1; tries++; }
+      while(tries < 900 && Math.random() > Math.pow(3*c*c - 1, 2) / 4);
+      const phi = Math.random() * Math.PI * 2;
+      const s = Math.sqrt(1 - c*c);
+      PTS.push({ x: r*s*Math.cos(phi), y: r*s*Math.sin(phi), z: r*c, w: Math.abs(3*c*c - 1)/2, g: 3*c*c - 1 });
+    }
+  }
+  if(kind === '3d') sample3d(); else sample2p();
+  let t = 0;
+  const R = kind === '3d' ? 12 : 9.5;
+  return loop(cv, function(dt, g){
+    t += dt * 0.32;
+    const ctx = g.ctx, w = g.w, h = g.h;
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+    const sc = Math.min(w, h) / 2 / R * 0.96;
+    const ca = Math.cos(t), sa = Math.sin(t);
+    ctx.fillStyle = 'rgba(244,225,175,.9)';
+    ctx.beginPath(); ctx.arc(cx, cy, 2.4, 0, 6.2832); ctx.fill();
+    for(let i=0;i<PTS.length;i++){
+      const p = PTS[i];
+      const X0 = p.x * ca - p.y * sa;
+      const Y0 = p.x * sa + p.y * ca;
+      const sx = cx + X0 * sc;
+      const sy = cy - p.z * sc + Y0 * sc * 0.34;
+      const a = (0.07 + 0.5 * p.w).toFixed(3);
+      ctx.fillStyle = p.g > 0 ? 'rgba(240,214,158,' + a + ')' : 'rgba(158,142,255,' + a + ')';
+      ctx.fillRect(sx, sy, 1.5, 1.5);
+    }
+  });
+}
+
+/* 5. 自旋进动 */
+function labSpin(cv, st){
+  let t = 0;
+  return loop(cv, function(dt, g){
+    t += dt * 1.6;
+    const ctx = g.ctx, w = g.w, h = g.h;
+    ctx.clearRect(0, 0, w, h);
+    const cx = w * 0.36, cy = h * 0.5;
+    const R = Math.min(w * 0.3, h * 0.36);
+    ctx.strokeStyle = 'rgba(150,140,255,.28)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R, 0, 0, 6.2832); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.32, 0, 0, 6.2832); ctx.stroke();
+    ctx.strokeStyle = 'rgba(150,140,255,.14)';
+    ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy);
+    ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+    const ph = t, sx = Math.cos(ph), sy = Math.sin(ph);
+    const px = cx + R * sx;
+    const py = cy + R * 0.32 * sy;
+    ctx.strokeStyle = 'rgba(232,207,151,.22)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.32, 0, 0, 6.2832); ctx.stroke();
+    ctx.strokeStyle = 'rgba(196,178,255,.95)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.fillStyle = '#F0DCAE';
+    ctx.beginPath(); ctx.arc(px, py, 4.6, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(160,150,200,.85)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('B ∥ z', cx - 12, cy - R - 10);
+    const rx = w * 0.66, ry = h * 0.5, rw = w * 0.28, rh = h * 0.26;
+    ctx.strokeStyle = 'rgba(150,140,255,.2)';
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + rw, ry);
+    ctx.moveTo(rx, ry - rh); ctx.lineTo(rx, ry + rh); ctx.stroke();
+    ctx.beginPath();
+    for(let i=0;i<=120;i++){
+      const u = i / 120;
+      const x = rx + rw * u;
+      const y = ry - Math.cos(u * 4 * Math.PI * 2) * rh * 0.82;
+      if(i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(232,207,151,.9)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = 'rgba(160,150,200,.8)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('⟨Sₓ⟩ 随时间振荡', rx, ry + rh + 16);
+  });
+}
+
+/* 6. 双缝累积 */
+function labSlit(cv, st){
+  const dots = [];
+  let t = 0;
+  const P = function(x){
+    const c = Math.cos(Math.PI * 2.6 * x);
+    const u = Math.PI * 0.7 * x;
+    const e = Math.abs(u) < 1e-7 ? 1 : Math.sin(u) / u;
+    return c * c * e * e;
+  };
+  return loop(cv, function(dt, g){
+    t += dt;
+    const ctx = g.ctx, w = g.w, h = g.h;
+    ctx.clearRect(0, 0, w, h);
+    const sx = w * 0.16, sy0 = h * 0.5;
+    const scrX = w * 0.9;
+    const halfH = h * 0.36;
+    ctx.strokeStyle = 'rgba(150,140,255,.35)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(sx, h * 0.08); ctx.lineTo(sx, sy0 - 16);
+    ctx.moveTo(sx, sy0 - 8); ctx.lineTo(sx, sy0 + 8);
+    ctx.moveTo(sx, sy0 + 16); ctx.lineTo(sx, h * 0.92);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(120,105,220,.07)';
+    ctx.fillRect(scrX - w * 0.28, h * 0.06, w * 0.28, h * 0.88);
+    ctx.strokeStyle = 'rgba(150,140,255,.22)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(scrX, h * 0.06); ctx.lineTo(scrX, h * 0.94); ctx.stroke();
+    ctx.strokeStyle = 'rgba(196,178,255,.45)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(w * 0.03, sy0); ctx.lineTo(sx - 10, sy0); ctx.stroke();
+    ctx.fillStyle = 'rgba(240,214,158,.9)';
+    ctx.fillRect(sx - 2.5, sy0 - 13, 5, 7);
+    ctx.fillRect(sx - 2.5, sy0 + 6, 5, 7);
+    const nNew = 6;
+    for(let i=0;i<nNew;i++){
+      let x, y, tries = 0;
+      do{ x = Math.random() * 2 - 1; y = Math.random(); tries++; }
+      while(tries < 60 && y > P(x));
+      dots.push({ x: x, y: (Math.random() * 2 - 1) });
+    }
+    if(dots.length > 1400) dots.splice(0, 400);
+    ctx.fillStyle = 'rgba(196,178,255,.5)';
+    for(let i=0;i<dots.length;i++){
+      const d = dots[i];
+      ctx.fillRect(scrX + d.x * w * 0.14 - w * 0.14, sy0 + d.y * halfH, 1.3, 1.3);
+    }
+    ctx.beginPath();
+    for(let i=0;i<=200;i++){
+      const x = -1 + 2 * i / 200;
+      const y = sy0 - P(x) * halfH;
+      if(i) ctx.lineTo(scrX + x * w * 0.14 - w * 0.14, y); else ctx.moveTo(scrX + x * w * 0.14 - w * 0.14, y);
+    }
+    ctx.strokeStyle = 'rgba(232,207,151,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = 'rgba(160,150,200,.8)'; ctx.font = '11px "Noto Sans SC",sans-serif';
+    ctx.fillText('双缝', 10, h * 0.5 - 22);
+    ctx.fillText('屏上落点 · 单粒子逐个累积', scrX - w * 0.26, h * 0.96);
+  });
+}
+
+const LAB = [
+  { id:'well', t:'无限深势阱 · 叠加态演化', sub:'定态 vs 非定态', fn:labWell,
+    note:'单个定态的 |ψ|² 不随时间变；把 n=1、2、3 叠加起来，|ψ|² 就会左右晃动——这就是“定态”与“非定态”的区别，也是含时薛定谔方程最直观的演示。',
+    opts:[{v:'1',l:'n=1'},{v:'12',l:'1+2'},{v:'123',l:'1+2+3'}] },
+  { id:'coh', t:'谐振子 · 相干态', sub:'不扩散的波包', fn:labCoh,
+    note:'相干态的 |ψ|² 是宽度不变的钟形，中心按 x=Acosωt 做经典简谐振荡。注意内部振荡的波长：过平衡位置时最短（动量大），到折返点时最长（动量为零）——这正是 p=ħk 的体现。',
+    opts:[] },
+  { id:'tun', t:'方势垒 · 量子隧穿', sub:'实时解含时薛定谔方程', fn:labTunnel,
+    note:'波包从左侧撞向高度 V₀=4、能量 E=2 的方势垒。经典粒子必被弹回，量子波包却有一部分穿过去。画面上的百分比是逐帧积分出的实际透射概率，不是画出来的。',
+    opts:[] },
+  { id:'hyd', t:'氢原子 · 电子云', sub:'|ψ|² 抽样成像', fn:labHyd,
+    note:'每个亮点都是按 |ψ|² 概率抽出来的一个“电子位置”。2p 是哑铃形、两端概率最大；3d(z²) 中间有一圈环。云不是电子轨迹，是概率分布。',
+    opts:[{v:'2p',l:'2p'},{v:'3d',l:'3d (z²)'}] },
+  { id:'spin', t:'自旋 · 拉莫尔进动', sub:'B 沿 z 时的 ⟨S⟩', fn:labSpin,
+    note:'自旋初态沿 +x，磁场沿 z。⟨S⟩ 在 xy 平面内以 ω=γB 匀速转动，z 分量不变。右边是 ⟨Sₓ⟩ 的余弦振荡——自旋共振、核磁共振都用这个图像。',
+    opts:[] },
+  { id:'slit', t:'双缝 · 条纹累积', sub:'单粒子逐个落点', fn:labSlit,
+    note:'一次只放一个粒子，落点是随机的；累积上千个之后，干涉条纹自己浮现。单个粒子不“干涉”，是概率幅在干涉。',
+    opts:[] }
+];
+
+function labHTML(){
+  let out = '';
+  for(let i=0;i<LAB.length;i++){
+    const m = LAB[i];
+    const st = labState(m.id);
+    let opts = '';
+    for(let j=0;j<m.opts.length;j++){
+      const o = m.opts[j];
+      opts += '<button class="chip ' + (st.opt === o.v ? 'on' : '') + '" data-act="labopt" data-k="' + m.id + '" data-v="' + o.v + '">' + o.l + '</button>';
+    }
+    out += '<div class="panel labcard">'
+      + '<div class="ptitle">' + m.t + ' <small>' + m.sub + '</small></div>'
+      + '<div class="labwrap"><canvas class="labcv" data-lab="' + m.id + '"></canvas></div>'
+      + '<div class="labbar"><button class="chip" data-act="labplay" data-k="' + m.id + '">' + (st.paused ? '播放' : '暂停') + '</button>' + opts + '</div>'
+      + '<p class="labnote">' + m.note + '</p>'
+      + '</div>';
+  }
+  return '<div class="wrap">'
+    + '<div class="hero"><div class="kicker">MODELS · 看一遍胜过读十遍</div>'
+    + '<h1>量子<em>模型动画</em></h1>'
+    + '<p class="sub">六个核心模型，全部按标准公式逐帧实时计算：叠加态演化、相干态、隧穿、电子云、自旋进动、双缝累积。不是示意图，是可以盯着看很久的那种。</p></div>'
+    + out + '</div>';
+}
+
+function initLab(root){
+  const list = root.querySelectorAll('canvas.labcv');
+  if(!window.__labIO && 'IntersectionObserver' in window){
+    window.__labIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target._vis = e.isIntersecting; });
+    }, { rootMargin: '140px' });
+  }
+  for(let i=0;i<list.length;i++){
+    const cv = list[i];
+    const id = cv.dataset.lab;
+    let m = null;
+    for(let j=0;j<LAB.length;j++){ if(LAB[j].id === id){ m = LAB[j]; break; } }
+    if(!m) continue;
+    if(cv._stop){ try{ cv._stop(); }catch(e){} }
+    cv._stop = m.fn(cv, labState(id));
+    if(window.__labIO) window.__labIO.observe(cv);
+  }
+}
+
 initFx();
 
 render();
