@@ -16,23 +16,28 @@
   --green:#4ADE80; --red:#F87171; --line:rgba(150,140,255,.13);
   --pgz:1;
 }
+
+body::before{
+  content:"";position:fixed;inset:-25vh -15vw;z-index:-1;pointer-events:none;
+  background-color:#06040F;
+  background-image:
+    radial-gradient(920px 540px at 12% 2%,rgba(124,102,255,.26),transparent 62%),
+    radial-gradient(780px 460px at 90% 6%,rgba(74,124,255,.16),transparent 60%),
+    radial-gradient(620px 400px at 46% 96%,rgba(140,96,255,.12),transparent 66%),
+    linear-gradient(180deg,#0A0820 0%,#050312 55%,#08061C 100%);
+  transform:translateZ(0);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   zoom:var(--pgz,1);
-  background-color:#07061A;
-  background-image:
-    radial-gradient(920px 540px at 10% -12%,rgba(124,102,255,.26),transparent 62%),
-    radial-gradient(780px 460px at 92% 0%,rgba(74,124,255,.16),transparent 60%),
-    radial-gradient(620px 400px at 46% 108%,rgba(140,96,255,.12),transparent 66%),
-    linear-gradient(180deg,#0A0820 0%,#050312 55%,#08061C 100%);
-  background-attachment:fixed;
+  background-color:#06040F;
   color:var(--ink);
   font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   font-size:15.5px;line-height:1.78;min-height:100vh;
 }
 .wrap{max-width:none;margin:0;padding:0 0 80px}
-.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(7,13,28,.88),rgba(7,13,28,.62));border-bottom:1px solid rgba(255,255,255,.055)}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(7,12,26,.97),rgba(7,12,26,.90));border-bottom:1px solid rgba(255,255,255,.055)}
 .top-in{max-width:940px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,rgba(140,121,255,.9),rgba(108,140,255,.65));position:relative;flex:none;box-shadow:0 6px 18px rgba(140,121,255,.22)}
@@ -322,7 +327,7 @@ h1 em{-webkit-text-fill-color:transparent}
 .bname span{color:#C4B2FF}
 .today b{color:#C4B2FF}
 .tab.on{color:#F3EEFF;background:linear-gradient(140deg,#8A74FF,#4F86FF);box-shadow:0 8px 24px rgba(104,82,255,.42),inset 0 1px 0 rgba(255,255,255,.18)}
-.panel{border:1px solid rgba(150,140,255,.15);background:linear-gradient(180deg,rgba(126,110,232,.085),rgba(255,255,255,.015));box-shadow:0 22px 52px rgba(2,1,12,.48),inset 0 1px 0 rgba(255,255,255,.06);border-radius:22px}
+.panel{border:1px solid rgba(150,140,255,.15);background:linear-gradient(180deg,rgba(126,110,232,.085),rgba(255,255,255,.015));box-shadow:0 10px 26px rgba(2,1,12,.40),inset 0 1px 0 rgba(255,255,255,.06);border-radius:22px}
 .panel::before{height:1px;background:linear-gradient(90deg,transparent,rgba(140,121,255,.55) 18%,rgba(224,198,140,.6) 50%,rgba(94,141,255,.5) 82%,transparent)}
 .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(420px 220px at 0% 0%,rgba(140,121,255,.10),transparent 70%),
@@ -400,7 +405,7 @@ h1 em{background:linear-gradient(118deg,#FFFFFF 4%,#D9CCFF 38%,#8E93FF 70%,#E0C6
 /* ===== 左侧竖向导航 ===== */
 .shell{max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;align-items:start}
 .main{min-width:0;padding:18px 0 0}
-.side{min-width:0;position:sticky;top:18px;height:calc(100vh / var(--pgz,1) - 36px);max-height:calc(100vh / var(--pgz,1) - 36px);overflow-y:auto;display:flex;flex-direction:column;padding:18px 14px 14px;border-radius:18px;border:1px solid rgba(150,140,255,.14);background:linear-gradient(180deg,rgba(126,110,232,.085),rgba(255,255,255,.015));box-shadow:0 18px 44px rgba(2,1,12,.42),inset 0 1px 0 rgba(255,255,255,.055);backdrop-filter:blur(12px);scrollbar-width:thin}
+.side{min-width:0;position:sticky;top:18px;height:calc(100vh / var(--pgz,1) - 36px);max-height:calc(100vh / var(--pgz,1) - 36px);overflow-y:auto;display:flex;flex-direction:column;padding:18px 14px 14px;border-radius:18px;border:1px solid rgba(150,140,255,.14);background:linear-gradient(180deg,rgba(126,110,232,.085),rgba(255,255,255,.015));box-shadow:0 10px 24px rgba(2,1,12,.36),inset 0 1px 0 rgba(255,255,255,.05);scrollbar-width:thin}
 .side::-webkit-scrollbar{width:6px}
 .side::-webkit-scrollbar-thumb{background:rgba(140,121,255,.28);border-radius:6px}
 .sbrand{display:flex;align-items:center;gap:10px;padding:2px 4px 6px}
@@ -434,8 +439,8 @@ h1 em{background:linear-gradient(118deg,#FFFFFF 4%,#D9CCFF 38%,#8E93FF 70%,#E0C6
 /* 极光背景 */
 @keyframes qm-drift1{0%{transform:translate3d(-4%,-3%,0) scale(1)}50%{transform:translate3d(5%,4%,0) scale(1.14)}100%{transform:translate3d(-4%,-3%,0) scale(1)}}
 @keyframes qm-drift2{0%{transform:translate3d(3%,2%,0) scale(1.06)}50%{transform:translate3d(-5%,-4%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.06)}}
-.paurora{position:fixed;inset:-18vh -8vw;z-index:0;pointer-events:none;filter:blur(76px);opacity:.62;will-change:transform}
-.paurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen}
+.paurora{position:fixed;inset:-18vh -8vw;z-index:0;pointer-events:none;opacity:.55;contain:strict}
+.paurora i{position:absolute;display:block;border-radius:50%}
 .paurora i:nth-child(1){width:44vw;height:44vw;left:1vw;top:1vh;background:radial-gradient(circle,rgba(126,96,255,.5),rgba(126,96,255,0) 67%);animation:qm-drift1 30s ease-in-out infinite}
 .paurora i:nth-child(2){width:38vw;height:38vw;right:2vw;top:34vh;background:radial-gradient(circle,rgba(72,126,255,.4),rgba(72,126,255,0) 67%);animation:qm-drift2 38s ease-in-out infinite}
 .paurora i:nth-child(3){width:32vw;height:32vw;left:38vw;bottom:-6vh;background:radial-gradient(circle,rgba(186,140,255,.28),rgba(186,140,255,0) 68%);animation:qm-drift1 46s ease-in-out infinite reverse}
@@ -452,7 +457,7 @@ h1 em{background:linear-gradient(118deg,#FFFFFF 4%,#D9CCFF 38%,#8E93FF 70%,#E0C6
 .dust i:nth-child(6){left:93%;animation-delay:8s;animation-duration:29s}
 
 /* 胶片颗粒 */
-.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.045;mix-blend-mode:soft-light;
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.03;contain:strict;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* 阅读进度 */
@@ -461,9 +466,9 @@ h1 em{background:linear-gradient(118deg,#FFFFFF 4%,#D9CCFF 38%,#8E93FF 70%,#E0C6
   background:linear-gradient(90deg,#6E8CFF,#A78BFF 55%,#E8CF97);box-shadow:0 0 12px rgba(167,139,255,.55);transition:transform .12s linear}
 
 /* 入场 / 滚动揭示 */
-.rv{opacity:0;transform:translateY(12px);filter:blur(2px);
-  transition:opacity .5s cubic-bezier(.22,.75,.28,1),transform .5s cubic-bezier(.22,.75,.28,1),filter .5s cubic-bezier(.22,.75,.28,1)}
-.rv.in{opacity:1;transform:none;filter:none}
+.rv{opacity:0;transform:translateY(10px);
+  transition:opacity .3s ease-out,transform .34s cubic-bezier(.22,.75,.28,1)}
+.rv.in{opacity:1;transform:none}
 
 /* 光标跟随光斑 */
 .panel,.mini,.hw,.paper,.qcard{position:relative}
@@ -577,8 +582,8 @@ button:focus-visible,.tab:focus-visible,a:focus-visible,.chip:focus-visible,.opt
 .paurora i:nth-child(3){animation-duration:29s}
 
 /* 入场更明显 */
-.rv{opacity:0;transform:translateY(26px) scale(.994);filter:blur(3px);
-  transition:opacity .7s cubic-bezier(.2,.8,.25,1),transform .7s cubic-bezier(.2,.8,.25,1),filter .7s cubic-bezier(.2,.8,.25,1)}
+.rv{opacity:0;transform:translateY(18px);
+  transition:opacity .34s ease-out,transform .4s cubic-bezier(.2,.8,.25,1)}
 
 /* 热力图格子依次冒出 */
 .hm-grid.pop .hm-cell{animation:qm-cellpop .5s cubic-bezier(.3,1.5,.5,1) backwards;
@@ -676,6 +681,30 @@ body.fxoff .rv{opacity:1!important;transform:none!important;filter:none!importan
 @media (max-width:760px){
   .pitrow{grid-template-columns:1fr;gap:4px;padding:11px 2px}
   .posbox{font-size:12.7px;padding:9px 12px 9px 13px}
+}
+
+/* ===== 滚动性能 ===== */
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){
+  .rv{transition:none!important;opacity:1!important;transform:none!important}
+}
+
+.chap-tools{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.chap-tools button{padding:7px 15px;border-radius:10px;border:1px solid rgba(150,140,255,.22);background:rgba(140,121,255,.075);color:var(--ink2);font-size:12.3px;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chap-tools button:hover{background:rgba(140,121,255,.16);border-color:rgba(150,140,255,.38);color:var(--ink)}
+
+/* ===== 滚动性能 ===== */
+.panel{
+  box-shadow:0 16px 38px rgba(2,1,12,.42),inset 0 1px 0 rgba(255,255,255,.05);
+}
+/* 章节页单页塞了 700+ 个公式，只在这一页跳过屏外渲染；其他页有画布，不能跳 */
+.cvwrap>.panel{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 620px;
+}
+.side,.hd{will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  .panel{content-visibility:visible}
 }
 </style>
 </head>
@@ -2252,14 +2281,18 @@ function pitHTML(c){
        + '<div class="pitbox">'+rows+'</div>';
 }
 
+function chapIsOpen(id){
+  const o=ui.chapOpen||{};
+  return o[id]!==undefined ? !!o[id] : id==='c1';
+}
 function chapHTML(){
   const open=ui.chapOpen||{}, eopen=ui.expOpen||{};
   const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
   const nex=CHAPS.reduce((n,c)=>n+((CHAPEXP[c.id]||[]).length),0);
   const npit=Object.keys(PITFALLS).reduce((n,k)=>n+PITFALLS[k].length,0);
   const cards=CHAPS.map(function(c){
-    const isOpen=open[c.id]!==false;
-    const exps=(CHAPEXP[c.id]||[]).map(function(e,i){
+    const isOpen=chapIsOpen(c.id);
+    const exps=!isOpen?'':(CHAPEXP[c.id]||[]).map(function(e,i){
       const key=c.id+'-'+i, on=eopen[key]===true, memo=MEMO[key];
       const syms=(e.sym||[]).map(function(s){return `<div class="symrow"><span class="symk">${s[0]}</span><span class="symv">${s[1]}</span></div>`;}).join('');
       return `<div class="expcard ${on?'on':''}">
@@ -2277,7 +2310,7 @@ function chapHTML(){
         </div>
       </div>`;
     }).join('');
-    const list=c.items.map(function(it){
+    const list=!isOpen?'':c.items.map(function(it){
       return `<div class="krow">
         <div class="khead"><span class="kname">${it.t}</span><span class="kf">${it.f}</span></div>
         <div class="kd">${it.d}</div>
@@ -2297,16 +2330,17 @@ function chapHTML(){
         ${exps}
         <div class="expbar" style="margin-top:18px">③ 公式速查 <small>背这一版就够</small></div>
         ${list}
-        ${pitHTML(c)}
-        ${qzBoxHTML(c)}
+        ${isOpen?pitHTML(c):''}
+        ${isOpen?qzBoxHTML(c):''}
       </div>
     </div>`;
   }).join('');
-  return `<div class="wrap">
+  return `<div class="wrap cvwrap">
     <div class="hero" style="padding-bottom:4px">
       <div class="kicker">Textbook · 零基础到 140+</div>
       <h1>章节<em>知识点</em></h1>
       <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查 + ${npit} 条踩过的坑。每章固定五段：位置 → 精讲 → 公式 → 坑 → 小测；看不懂就点开「符号翻译」逐个符号对。</p>
+      <div class="chap-tools"><button data-act="chapall" data-v="1">展开全部</button><button data-act="chapall" data-v="0">全部收起</button></div>
     </div>
     ${cards}
     <div class="foot">精讲按“类比 → 逻辑 → 公式 → 依据 → 易错”五段式写；速查表只留能直接抄的结论。</div>
@@ -3070,7 +3104,13 @@ document.addEventListener('click',function(e){
   if(act==='chap'){
     ui.chapOpen=ui.chapOpen||{};
     const id=el.dataset.id;
-    ui.chapOpen[id]=ui.chapOpen[id]===false?true:false;
+    ui.chapOpen[id]=!chapIsOpen(id);
+    render(); return;
+  }
+  if(act==='chapall'){
+    ui.chapOpen=ui.chapOpen||{};
+    const on=el.dataset.v==='1';
+    CHAPS.forEach(function(c){ ui.chapOpen[c.id]=on; });
     render(); return;
   }
   if(act==='hw-set'){
@@ -3254,7 +3294,12 @@ function initFx(){
     const max = h.scrollHeight - h.clientHeight;
     bar.style.transform = 'scaleX(' + (max > 6 ? Math.min(1, h.scrollTop / max) : 0) + ')';
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  let _rafScroll = 0;
+  function onScrollThrottled(){
+    if(_rafScroll) return;
+    _rafScroll = requestAnimationFrame(function(){ _rafScroll = 0; onScroll(); });
+  }
+  window.addEventListener('scroll', onScrollThrottled, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
   if(RM) return;
