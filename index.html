@@ -1234,7 +1234,7 @@ BANK.push(
 /* ========== 考研层 · 计算与证明（自评） ========== */
 BANK.push(
 {id:'C2-01',ch:2,t:'calc',
- q:R`一维无限深势阱（$0<x<a$）中，$t=0$ 时粒子处于 $\psi=\dfrac{1}{\sqrt2}(\varphi_1+\varphi_2)$。求能量期望值、测得 $E_1$ 的概率，以及 $t$ 时刻的波函数。`,
+ q:R`一维无限深势阱（$0\lt x\lt a$）中，$t=0$ 时粒子处于 $\psi=\dfrac{1}{\sqrt2}(\varphi_1+\varphi_2)$。求能量期望值、测得 $E_1$ 的概率，以及 $t$ 时刻的波函数。`,
  e:R`<h4>参考解答</h4>
  <div class="step"><b>① 能级</b> $E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$，$E_1=\dfrac{\pi^2\hbar^2}{2ma^2}$，$E_2=4E_1$。</div>
  <div class="step"><b>② 期望值</b> $\langle E\rangle=\tfrac12E_1+\tfrac12E_2=\tfrac52E_1=\dfrac{5\pi^2\hbar^2}{4ma^2}$。期望值是加权平均，不是某个允许值。</div>
@@ -1435,7 +1435,7 @@ BANK.push(
 {id:'B-08',ch:2,t:'single',b:1,
  q:R`一维无限深势阱基态（$n=1$）在阱内的节点数是`,
  o:[R`$0$`,R`$1$`,R`$2$`,R`$3$`],a:0,
- e:R`基态 $\sin(\pi x/a)$ 在 $0<x<a$ 内不变号，没有节点。节点数 $n-1$ 随能级增加，这是“激发态＝更多节点”的最直观记忆。`},
+ e:R`基态 $\sin(\pi x/a)$ 在 $0\lt x\lt a$ 内不变号，没有节点。节点数 $n-1$ 随能级增加，这是“激发态＝更多节点”的最直观记忆。`},
 {id:'B-09',ch:2,t:'single',b:1,
  q:R`波函数的归一化条件是`,
  o:[R`$\displaystyle\int|\psi|^2dV=1$`,R`$\displaystyle\int\psi\,dV=1$`,R`$\psi(\infty)=1$`,R`$|\psi|^2=1$`],a:0,
@@ -1474,9 +1474,9 @@ BANK.push(
 /* ========== 大题攻坚（带第一步提示） ========== */
 BANK.push(
 {id:'S-01',ch:1,t:'calc',
- q:R`质量为 $m$ 的粒子在 $V(x)=-\alpha\delta(x)$（$\alpha>0$）中运动。求束缚态能级与本征函数，并说明束缚态是否唯一。`,
+ q:R`质量为 $m$ 的粒子在 $V(x)=-\alpha\delta(x)$（$\alpha\gt 0$）中运动。求束缚态能级与本征函数，并说明束缚态是否唯一。`,
  hint:R`除 $x=0$ 外 $V=0$，束缚态必为 $\psi=Ae^{-\kappa|x|}$；在 $x=0$ 用导数跃变条件 $\psi'(0^+)-\psi'(0^-)=-\dfrac{2m\alpha}{\hbar^2}\psi(0)$ 定 $\kappa$。`,
- e:R`**1）分区写解**：$x\neq0$ 时 $\psi''=\kappa^2\psi$，取可归一解 $\psi=Ae^{-\kappa|x|}$（$\kappa>0$）。<br>**2）用跃变条件**：$\psi'(0^+)=-\kappa A$，$\psi'(0^-)=+\kappa A$，差为 $-2\kappa A$，故 $-2\kappa=-\dfrac{2m\alpha}{\hbar^2}$，得 $\kappa=\dfrac{m\alpha}{\hbar^2}$。<br>**3）能级**：$E=-\dfrac{\hbar^2\kappa^2}{2m}=-\dfrac{m\alpha^2}{2\hbar^2}$。<br>**4）归一化**：$\int|\psi|^2dx=A^2/\kappa=1$，$A=\sqrt{\kappa}$，即 $\psi=\sqrt{\kappa}\,e^{-\kappa|x|}$。<br>**5）唯一性**：$\kappa$ 为正才有归一化解，且只解出一个，故束缚态唯一；任意小的 $\alpha$ 都存在束缚态——这是一维 δ 阱的特殊性（三维则需 $\alpha$ 超过阈值）。`},
+ e:R`**1）分区写解**：$x\neq0$ 时 $\psi''=\kappa^2\psi$，取可归一解 $\psi=Ae^{-\kappa|x|}$（$\kappa\gt 0$）。<br>**2）用跃变条件**：$\psi'(0^+)=-\kappa A$，$\psi'(0^-)=+\kappa A$，差为 $-2\kappa A$，故 $-2\kappa=-\dfrac{2m\alpha}{\hbar^2}$，得 $\kappa=\dfrac{m\alpha}{\hbar^2}$。<br>**3）能级**：$E=-\dfrac{\hbar^2\kappa^2}{2m}=-\dfrac{m\alpha^2}{2\hbar^2}$。<br>**4）归一化**：$\int|\psi|^2dx=A^2/\kappa=1$，$A=\sqrt{\kappa}$，即 $\psi=\sqrt{\kappa}\,e^{-\kappa|x|}$。<br>**5）唯一性**：$\kappa$ 为正才有归一化解，且只解出一个，故束缚态唯一；任意小的 $\alpha$ 都存在束缚态——这是一维 δ 阱的特殊性（三维则需 $\alpha$ 超过阈值）。`},
 {id:'S-02',ch:1,t:'calc',
  q:R`宽为 $a$ 的一维无限深势阱，$t=0$ 时 $\psi=\dfrac{1}{\sqrt2}(\psi_1+\psi_2)$。求 $t$ 时刻的 $\langle x\rangle$、能量期望值、测得 $E_1$ 的概率。`,
  hint:R`先加时间因子 $\psi(x,t)=\frac{1}{\sqrt2}(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar})$，再算 $\langle x\rangle=\int x|\psi|^2dx$；交叉项要用 $\langle1|x|2\rangle=-\dfrac{16a}{9\pi^2}$。`,
@@ -1528,7 +1528,7 @@ const AN={
   "C6-02": R`考“在能量本征态下求另一方向分量的概率”。$|\pm x\rangle=(|\uparrow\rangle\pm|\downarrow\rangle)/\sqrt2$，各自带 $e^{\mp i\omega t/2}$，概率是 $\cos^2(\omega t/2)$。**易错**：频率写成 $\omega$ 而不是 $\omega/2$——自旋 $1/2$ 的相位差只有半频。`,
   "C7-01": R`考“空间 × 自旋”的对称性配对：总反对称 = 空间对称⊗自旋单态，或空间反对称⊗自旋三重态。先写行列式形式的反对称空间部分，再讨论配对。**易错**：只写空间部分就宣称“已反对称”，忘了电子还有自旋自由度。`,
   "C8-01": R`考分波法最低阶。$\sigma=(4\pi/k^2)\sin^2\delta_0$，$\delta_0=\pi/2$ 时取到幺正极限 $4\pi/k^2$，是该分波能给出的最大截面。**易错**：把 $4\pi/k^2$ 写成 $4\pi/k$；或以为 $\delta_0$ 越大截面越大（有 $\sin^2$ 封顶）。`,
-  "S-01": R`一维 δ 势是唯一能两三步算完的束缚态题。看到 δ 就想到两件事：除奇点外是自由解 $e^{-\kappa|x|}$，奇点处用导数跃变。先写形式、再定 $\kappa$、最后归一化。**易错**：以为 $\psi'$ 连续（δ 势下必跳）；忘了 $\kappa>0$ 的约束，说不出“任意小 $\alpha$ 都有束缚态”这个结论。`,
+  "S-01": R`一维 δ 势是唯一能两三步算完的束缚态题。看到 δ 就想到两件事：除奇点外是自由解 $e^{-\kappa|x|}$，奇点处用导数跃变。先写形式、再定 $\kappa$、最后归一化。**易错**：以为 $\psi'$ 连续（δ 势下必跳）；忘了 $\kappa\gt 0$ 的约束，说不出“任意小 $\alpha$ 都有束缚态”这个结论。`,
   "S-02": R`与 C2-01 同型，但必须代入具体矩阵元 $\langle1|x|2\rangle=-16a/9\pi^2$。流程：写 $\psi(t)$ → 展开 $|\psi|^2$ → 只留交叉项 → 代矩阵元。**易错**：振幅写成 $a/2$（实际 $0.180a$）；或把角频率写成 $E_1/\hbar$ 而不是 $\Delta E/\hbar$。`,
   "S-03": R`考升降算符“只连相邻态”。$x$ 只连接 $n$ 与 $n\pm1$，所以只有 $\langle0|x|1\rangle$ 存活，$\langle x\rangle$ 是单频振荡。$\langle p\rangle$ 用 $m\,d\langle x\rangle/dt$ 省一半计算。**易错**：以为 $\langle x\rangle=0$（那是定态）；振幅写成 $\sqrt{\hbar/m\omega}$（应为 $\sqrt{\hbar/2m\omega}$）。`,
   "S-04": R`归纳法题，套路固定：$n=1$ 打底 → 用 $[A,BC]$ 递推 → 得 $p^{n-1}$。第二问本质是“两次对易把 $p$ 吃掉”，得到常数 $-\hbar^2/m$，它是位力定理与求和规则的起点。**易错**：指数写错；把第二问结果当成 0。`,
@@ -1748,7 +1748,7 @@ const CHAPS=[
  {t:'谐振子波函数',f:R`$\varphi_n(x)=N_n H_n(\alpha x)e^{-\alpha^{2}x^{2}/2},\quad \alpha=\sqrt{m\omega_0/\hbar}$`,d:R`$H_n$ 为厄米多项式：$H_0=1,\ H_1=2\xi,\ H_2=4\xi^{2}-2$。`,p:R`节点数为 $n$；波函数奇偶性与 $n$ 奇偶一致；基态是高斯型。`},
  {t:'δ 势阱（束缚态）',f:R`$V=-\alpha\delta(x),\quad E=-\frac{m\alpha^{2}}{2\hbar^{2}},\quad \kappa=\frac{m\alpha}{\hbar^{2}},\quad \varphi\propto e^{-\kappa|x|}$`,d:R`只有一个束缚态；阱越浅能级越浅，束缚态宇称为偶。`,p:R`跃变条件 $\varphi'(0^{+})-\varphi'(0^{-})=-\frac{2m\alpha}{\hbar^{2}}\varphi(0)$；δ 势垒的透射系数随能量、α 变化。`},
  {t:'有限深方势阱',f:R`偶态 $\tan z=\sqrt{z_0^{2}/z^{2}-1}$；奇态 $-\cot z$ 同型`,d:R`阱内振荡、阱外指数衰减；束缚态数目有限，存在出现新束缚态的阈值。`,p:R`至少有一个偶束缚态；阱变浅/变窄时束缚态逐个消失；阱外有波函数穿透（隧穿）。`},
- {t:'方势垒与隧道效应',f:R`$E<V_0$ 时垒内指数衰减，$T\propto e^{-2\kappa a},\quad \kappa=\sqrt{2m(V_0-E)}/\hbar$`,d:R`经典不允许的区域粒子仍有概率穿出，即隧穿；$T$ 对垒高、垒宽、粒子质量指数敏感。`,p:R`$E>V_0$ 时也有反射；垒厚匹配时出现共振透射，$T=1$。`},
+ {t:'方势垒与隧道效应',f:R`$E\lt V_0$ 时垒内指数衰减，$T\propto e^{-2\kappa a},\quad \kappa=\sqrt{2m(V_0-E)}/\hbar$`,d:R`经典不允许的区域粒子仍有概率穿出，即隧穿；$T$ 对垒高、垒宽、粒子质量指数敏感。`,p:R`$E\gt V_0$ 时也有反射；垒厚匹配时出现共振透射，$T=1$。`},
  {t:'自由粒子与平面波',f:R`$\varphi=Ae^{ikx},\quad E=\hbar^{2}k^{2}/2m$`,d:R`连续谱，动量本征态；位置完全不确定。`,p:R`平面波不能归一化到 1，用 δ 归一化 $\langle k'|k\rangle=2\pi\delta(k-k')$ 或箱归一化。`}
 ]},
 
@@ -1918,7 +1918,7 @@ const MEMOX={
        [R`$L_z$`,R`沿 z 轴的投影，本征值 $m\hbar$`],
        [R`$l$`,R`角量子数 $0,1,2,\dots$`],
        [R`$m$`,R`磁量子数，$-l$ 到 $+l$ 共 $2l+1$ 个`]],
- use:R`“为什么矢量指不到 z 轴”就靠 $\sqrt{l(l+1)}>l$；数态数就用 $2l+1$。`},
+ use:R`“为什么矢量指不到 z 轴”就靠 $\sqrt{l(l+1)}\gt l$；数态数就用 $2l+1$。`},
 'c5-1':{name:'自旋 1/2 的量子数',read:R`自旋 1/2 只有两个态，投影只能取 ±ħ/2。`,
  syms:[[R`$S^{2}$`,R`总自旋平方，本征值 $\frac34\hbar^{2}$`],
        [R`$S_z$`,R`投影，只有 $\pm\hbar/2$`],
@@ -2042,11 +2042,11 @@ warn:'$a|0\\rangle=0$ 是“落到地板”，不是“粒子消失”。别把�
 
 {h:'隧道效应：穿墙的概率',
 lead:R`经典小球撞墙必反弹；量子粒子有一定概率直接出现在墙那边。`,
-body:R`<p class="exp-p">墙内 $E<V_0$ 时，波函数不是振荡而是指数衰减 $e^{-\kappa x}$，其中 $\kappa=\sqrt{2m(V_0-E)}/\hbar$。只要墙不够厚，衰减没到零，墙外就能接上一段向外传播的波——这就是隧穿。</p>
+body:R`<p class="exp-p">墙内 $E\lt V_0$ 时，波函数不是振荡而是指数衰减 $e^{-\kappa x}$，其中 $\kappa=\sqrt{2m(V_0-E)}/\hbar$。只要墙不够厚，衰减没到零，墙外就能接上一段向外传播的波——这就是隧穿。</p>
 <p class="exp-p">透射系数大致 $T\sim e^{-2\kappa a}$。指数里同时有质量、墙高、墙厚，所以它对“厚一点点”极其敏感。α 衰变、扫描隧道显微镜、隧道二极管、恒星里的核聚变，全靠这个指数。</p>`,
 sym:[[R`$V_0$`,'势垒高度'],[R`$\kappa$`,'衰减常数（$1/\\mathrm{m}$）'],[R`$a$`,'垒厚'],[R`$T$`,'透射概率']],
 book:'Griffiths §2.6；曾谨言 第 2 章 §2.5',
-warn:'$E>V_0$ 时也会有反射（波动性），别以为“能量够就一定穿过去”。'}
+warn:'$E\gt V_0$ 时也会有反射（波动性），别以为“能量够就一定穿过去”。'}
 ],
 
 c3:[
@@ -2286,7 +2286,7 @@ c5:[
 ],
 c6:[
 {q:R`非简并定态微扰的一级能量修正是`,o:[R`$\langle n|H'|n\rangle$`,R`$\sum_{m\ne n}\frac{|\langle m|H'|n\rangle|^{2}}{E_n^{0}-E_m^{0}}$`,R`$\langle n|H_0|n\rangle$`,R`$0$`],a:0,e:R`一级只看扰动在对角元上的平均值；求和那项是二级修正。`},
-{q:R`基态的二级能量修正符号是`,o:[R`恒为正`,R`恒为负`,R`可正可负`,R`恒为零`],a:1,e:R`基态与所有激发态的能隙 $E_0^{0}-E_m^{0}<0$，每一项分母为负、分子非负，故总和为负——能级互相排斥。`},
+{q:R`基态的二级能量修正符号是`,o:[R`恒为正`,R`恒为负`,R`可正可负`,R`恒为零`],a:1,e:R`基态与所有激发态的能隙 $E_0^{0}-E_m^{0}\lt 0$，每一项分母为负、分子非负，故总和为负——能级互相排斥。`},
 {q:R`简并微扰的关键步骤是`,o:[R`直接用非简并公式`,R`在简并子空间内把 $H'$ 对角化`,R`把简并态丢掉一个`,R`先做变分`],a:1,e:R`简并时分母为零，必须先解久期方程 $\det(H'-\lambda I)=0$，选出“正确的零级态”。`},
 {q:R`变分法给出的能量是`,o:[R`基态能量的下界`,R`基态能量的上界`,R`精确值`,R`激发态能量`],a:1,e:R`对任意归一化试探函数 $\langle H\rangle\ge E_0$，所以变分结果只会偏高，越低越接近真值。`},
 {q:R`定态微扰展开适用的条件是`,o:[R`$|H'|$ 远小于能级间隔`,R`$H'$ 必须为零`,R`任意强度都行`,R`只要求 $H'$ 为负`],a:0,e:R`微扰是幂级数展开，只有扰动远小于能隙时级数才收敛，否则要改用精确解或强耦合方法。`}
@@ -2389,7 +2389,7 @@ c1:[
 [R`薛定谔方程能从经典波动方程推出来。`,R`它是基本假设：de Broglie 关系加算符替换构造，对错只由实验裁决。`]
 ],
 c2:[
-[R`无限深阱的基态能量为零。`,R`$E_{1}=\pi^{2}\hbar^{2}/2ma^{2}>0$，零点能是不确定关系的直接后果。`],
+[R`无限深阱的基态能量为零。`,R`$E_{1}=\pi^{2}\hbar^{2}/2ma^{2}\gt 0$，零点能是不确定关系的直接后果。`],
 [R`阱宽加倍，能级减半。`,R`$E\propto 1/a^{2}$，阱宽加倍，能级降到四分之一。`],
 [R`谐振子基态 $E=0$，可以停在阱底。`,R`$E_{0}=\hbar\omega/2$，永远停不下去。`],
 [R`垒宽加倍，透射率减半。`,R`$T\propto e^{-2\kappa a}$ 是指数，垒宽加倍是数量级下跌，不是折半。`],
@@ -2618,7 +2618,7 @@ $$H=\begin{pmatrix}E&0&0\\0&E&0\\0&0&E\end{pmatrix},\qquad H'=\begin{pmatrix}0&\
 {id:'hw3',no:'Q3',tag:'二阶修正 · 基态',name:'基态能量：被扰动压得更低',score:'25 分',opt:false,
  stem:R`已知体系的哈密顿量在某力学量表象中表示为
 $$H=\frac{\Lambda}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}+\varepsilon\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix}$$
-其中 $\Lambda,\varepsilon>0$，$\varepsilon\ll\Lambda$，求解基态能量（准确到二级近似）。`,
+其中 $\Lambda,\varepsilon\gt 0$，$\varepsilon\ll\Lambda$，求解基态能量（准确到二级近似）。`,
  ans:[
   R`<b>零级本征值</b>：$H^{(0)}=\frac{\Lambda}{\sqrt2}A$，$$\det\left(H^{(0)}-EI\right)=0\ \Longrightarrow\ E\left(E^{2}-\Lambda^{2}\right)=0\ \Longrightarrow\ E^{(0)}=-\Lambda,\ 0,\ +\Lambda$$`,
   R`<b>零级本征矢</b>：$$|g\rangle=\frac12\begin{pmatrix}1\\-\sqrt2\\1\end{pmatrix},\qquad |e_0\rangle=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},\qquad |e_+\rangle=\frac12\begin{pmatrix}1\\\sqrt2\\1\end{pmatrix}$$基态 $E_g^{(0)}=-\Lambda$，且无简并。`,
