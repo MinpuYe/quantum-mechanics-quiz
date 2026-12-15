@@ -554,9 +554,13 @@ button:focus-visible,.tab:focus-visible,a:focus-visible,.chip:focus-visible,.opt
 .ghost{white-space:nowrap}
 /* 手机端降负载 */
 @media (max-width:980px){
-  .paurora{filter:blur(52px);opacity:.5}
+  .paurora{filter:none;opacity:.5}
+  .paurora i{animation:none}
   .dust{display:none}
-  .grain{opacity:.03}
+  .grain{display:none}
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .hd,.side{will-change:auto}
+  .side .tabs{flex-wrap:wrap!important;overflow-x:visible!important;overflow-y:visible}
 }
 /* ===== qm-fx3 更明显的动画 ===== */
 @keyframes qm-spin{to{transform:rotate(360deg)}}
@@ -738,6 +742,10 @@ html{scroll-behavior:auto}
 .mgrid .mg b .katex .supsub .vlist{font-size:.86em}
 
 .mgrid .mg strong{color:#ffe3a3;font-weight:600}
+
+/* 触屏/移动端：滚动期间不跑背景动画，减少每帧合成 */
+body.touch .paurora i{animation:none}
+body.touch .rv{opacity:1!important;transform:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -2586,35 +2594,99 @@ function qzChips(hist,n,limit){
     return `<span class="qzchip ${cls}">${a.d} · ${a.ok}/${a.n||n}</span>`;
   }).join('');
 }
+const QZANS={}, QZOPT={};
+function qzOptOrder(cid,i,n){
+  const k=cid+'-'+i;
+  if(!QZOPT[k]){
+    const arr=[]; for(let z=0;z<n;z++) arr.push(z);
+    QZOPT[k]=arr;
+  }
+  return QZOPT[k];
+}
+function qzShuffleOpts(cid){
+  const qs=QUIZ[cid]||[];
+  qs.forEach(function(it,i){
+    const arr=[]; for(let z=0;z<it.o.length;z++) arr.push(z);
+    for(let z=arr.length-1;z>0;z--){ const j=Math.floor(Math.random()*(z+1)); const tm=arr[z]; arr[z]=arr[j]; arr[j]=tm; }
+    QZOPT[cid+'-'+i]=arr;
+  });
+}
+function qzCardHTML(cid,it,i){
+  const ans=(QZANS[cid]||{})[i];
+  const ord=qzOptOrder(cid,i,it.o.length);
+  const opts=ord.map(function(j,pos){
+    let cls='qzopt';
+    if(ans){
+      if(j===it.a) cls+=' ok';
+      else if(j===ans.oi) cls+=' bad';
+    }
+    return `<button class="${cls}"${ans?' disabled':''} data-act="qz" data-key="${cid}-${i}" data-oi="${j}"><span class="qzl">${'ABCD'[pos]}</span><span class="qzt">${it.o[j]}</span></button>`;
+  }).join('');
+  return `<div class="qzcard" data-key="${cid}-${i}"${ans?' data-done="1"':''}${ans&&ans.ok?' data-ok="1"':''}>
+    <div class="qzq"><b>${i+1}</b>${it.g?`<span class="qzkind">${it.g}</span>`:''}${it.q}</div>
+    <div class="qzo">${opts}</div>
+    <div class="qze"${ans?'':' hidden'}>${it.e}</div>
+  </div>`;
+}
+function qzPaint(box,pg){
+  const cid=box.dataset.c, qs=QUIZ[cid]||[], PER=6, np=Math.ceil(qs.length/PER);
+  pg=Math.max(0,Math.min(np-1,pg));
+  box.dataset.pg=pg;
+  const host=box.querySelector('.qzpages');
+  let h=''; const s=pg*PER, e=Math.min(qs.length,s+PER);
+  for(let i=s;i<e;i++) h+=qzCardHTML(cid,qs[i],i);
+  host.innerHTML=h;
+  math(host);
+  try{ fitMath(host); }catch(e2){}
+  const bs=box.querySelectorAll('.qzpgb');
+  if(bs.length){ bs[0].disabled=(pg===0); bs[1].disabled=(pg===np-1); }
+  const pn=box.querySelector('.qzpgn');
+  if(pn) pn.textContent=(pg+1)+' / '+np;
+}
+function qzUpdateScore(box){
+  const cid=box.dataset.c, n=(QUIZ[cid]||[]).length;
+  const ans=QZANS[cid]||{};
+  const keys=Object.keys(ans), done=keys.length;
+  let okN=0; keys.forEach(function(k){ if(ans[k].ok) okN++; });
+  const list=box.querySelector('.qzlist');
+  const sc=list.querySelector('.qzscore');
+  if(done<n){ sc.textContent='已答 '+done+' / '+n+' · 正确 '+okN; return; }
+  let msg = okN===n ? '全对，这一章可以过，去下一章。' : (okN>=n*0.9 ? '很稳了，错的题点回上面精讲重看一遍。' : (okN>=n*0.7 ? '基本盘可以，错题的解析逐条看一遍。' : '先回去把本章精讲通读一遍，再来重测。'));
+  sc.innerHTML='<b style="color:#EEE9FF">'+okN+' / '+n+'</b> · '+msg;
+  const btnrow=list.querySelector('.qzbtnrow');
+  if(btnrow){ btnrow.hidden=false; math(btnrow); }
+  try{
+    const d=new Date();
+    const stamp=(d.getMonth()+1)+'-'+d.getDate()+' '+(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
+    const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}');
+    const prev=m[cid]||{best:0,tries:0,hist:[]};
+    prev.hist=Array.isArray(prev.hist)?prev.hist:[];
+    prev.hist.push({d:stamp, ok:okN, n:n});
+    if(prev.hist.length>40) prev.hist=prev.hist.slice(-40);
+    prev.tries=(prev.tries||prev.hist.length-1)+1;
+    if(okN>prev.best) prev.best=okN;
+    m[cid]=prev;
+    localStorage.setItem('qm_quiz_v1',JSON.stringify(m));
+    const meta=box.querySelector('.qzmeta');
+    if(meta) meta.textContent='最高 '+prev.best+'/'+n+' · 已测 '+prev.tries+' 次';
+    const rc=box.querySelector('.qzrec');
+    if(rc) rc.innerHTML=qzChips(prev.hist,n,6);
+  }catch(e){}
+}
 function qzBoxHTML(c){
   const qs=QUIZ[c.id]||[];
   if(!qs.length) return '';
   const n=qs.length, rec=qzRec(c.id);
   const PER=6, NP=Math.ceil(n/PER);
-  function cardHTML(it,i){
-    const opts=it.o.map(function(o,j){
-      return `<button class="qzopt" data-act="qz" data-key="${c.id}-${i}" data-oi="${j}" data-i="${j}"><span class="qzl">${'ABCD'[j]}</span><span class="qzt">${o}</span></button>`;
-    }).join('');
-    return `<div class="qzcard" data-key="${c.id}-${i}">
-      <div class="qzq"><b>${i+1}</b>${it.g?`<span class="qzkind">${it.g}</span>`:''}${it.q}</div>
-      <div class="qzo">${opts}</div>
-      <div class="qze" hidden>${it.e}</div>
-    </div>`;
-  }
-  let pages='';
-  for(let p=0;p<NP;p++){
-    const inner=qs.slice(p*PER,p*PER+PER).map(function(it,k){ return cardHTML(it,p*PER+k); }).join('');
-    pages+=`<div class="qzpage" data-pg="${p}"${p?' hidden':''}>${inner}</div>`;
-  }
   const bar = NP>1
     ? `<div class="qzpgbar"><button class="qzpgb" data-act="qzpage" data-d="-1" disabled>← 上一页</button><span class="qzpgn">1 / ${NP}</span><button class="qzpgb" data-act="qzpage" data-d="1">下一页 →</button></div>`
     : '';
   const meta = rec.tries ? ('最高 '+rec.best+'/'+n+' · 已测 '+rec.tries+' 次') : '还没测过';
-  return `<div class="qzbox" data-c="${c.id}" data-n="${n}" data-np="${NP}">
+  return `<div class="qzbox" data-c="${c.id}" data-n="${n}" data-np="${NP}" data-pg="0">
     <div class="qzhead"><span class="qztt">章节小测 · ${n} 题</span><span class="qzmeta">${meta}</span></div>
     <div class="qzintro">本章每个概念、每条公式、每个坑各出一题，标签标明「概念 / 公式 / 坑」。${NP>1?('共 '+NP+' 页、每页 '+PER+' 题，'):''}点选项立刻判对错，错了当场给理由；可反复测，每次都记分。</div>
     <div class="qzrec">${qzChips(rec.hist,n,6)}</div>
-    <div class="qzlist" hidden>${pages}<div class="qzscore">已答 0 / ${n} · 正确 0</div>${bar}<div class="qzbtnrow" hidden><button class="qzretry" data-act="qzretry" data-c="${c.id}">再测一次 · 打乱选项</button></div></div>
+    <div class="qzlist" hidden><div class="qzpages"></div><div class="qzscore">已答 0 / ${n} · 正确 0</div>${bar}<div class="qzbtnrow" hidden><button class="qzretry" data-act="qzretry" data-c="${c.id}">再测一次 · 打乱选项</button></div></div>
     <button class="btn ghost" data-act="qzstart" data-c="${c.id}" style="width:100%;margin-top:2px">开始小测</button>
   </div>`;
 }
@@ -3524,103 +3596,45 @@ document.addEventListener('click',function(e){
   if(act==='qzstart'){
     const box=el.closest('.qzbox'), l=box.querySelector('.qzlist');
     l.hidden=false; el.style.display='none';
-    math(l);
-    try{ fitMath(l); }catch(e){}
+    qzPaint(box, 0);
     return;
   }
   if(act==='qzpage'){
-    const box=el.closest('.qzbox'), list=box.querySelector('.qzlist');
-    const ps=[].slice.call(list.querySelectorAll('.qzpage'));
-    const cur=ps.findIndex(function(p){return !p.hidden;});
-    const nx=Math.min(ps.length-1, Math.max(0, cur+(+el.dataset.d)));
-    ps.forEach(function(p,i){ p.hidden=(i!==nx); });
-    const bs=list.querySelectorAll('.qzpgb');
-    if(bs.length){ bs[0].disabled=(nx===0); bs[1].disabled=(nx===ps.length-1); }
-    const pn=list.querySelector('.qzpgn');
-    if(pn) pn.textContent=(nx+1)+' / '+ps.length;
+    const box=el.closest('.qzbox');
+    const np=+box.dataset.np||1;
+    const nx=Math.min(np-1, Math.max(0, (+box.dataset.pg||0)+(+el.dataset.d)));
+    qzPaint(box, nx);
     return;
   }
   if(act==='qz'){
     const card=el.closest('.qzcard');
     if(card.dataset.done==='1') return;
     const box=card.closest('.qzbox');
-    const list=box.querySelector('.qzlist');
-    const key=el.dataset.key, oi=+el.dataset.oi;
-    const cid=box.dataset.c, idx=+key.split('-')[1];
+    const cid=box.dataset.c;
+    const idx=+el.dataset.key.split('-')[1];
     const it=QUIZ[cid][idx];
-    const n=QUIZ[cid].length;
+    const oi=+el.dataset.oi;
     card.dataset.done='1';
     card.querySelectorAll('.qzopt').forEach(function(b){
       b.disabled=true;
       if(+b.dataset.oi===it.a) b.classList.add('ok');
     });
-    if(oi!==it.a) el.classList.add('bad');
-    else card.dataset.ok='1';
-    qzCredit(card.dataset.ok==='1');
+    if(oi!==it.a) el.classList.add('bad'); else card.dataset.ok='1';
+    qzCredit(oi===it.a);
     card.querySelector('.qze').hidden=false;
-    const done=list.querySelectorAll('.qzcard[data-done="1"]').length;
-    const okN=list.querySelectorAll('.qzcard[data-ok="1"]').length;
-    const sc=list.querySelector('.qzscore');
-    if(done<n){
-      sc.textContent='已答 '+done+' / '+n+' · 正确 '+okN;
-    }else{
-      let msg = okN===n ? '全对，这一章可以过，去下一章。' : (okN>=n-1 ? '很不错，错的那题点回上面精讲重看一遍。' : (okN>=n-2 ? '刚过及格线，建议把本章精讲再过一遍。' : '先回去把本章精讲通读一遍，再来重测。'));
-      sc.innerHTML='<b style="color:#EEE9FF">'+okN+' / '+n+'</b> · '+msg;
-      const btnrow=list.querySelector('.qzbtnrow');
-      if(btnrow){ btnrow.hidden=false; math(btnrow); }
-      try{
-        const d=new Date();
-        const stamp=(d.getMonth()+1)+'-'+d.getDate()+' '+(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
-        const m=JSON.parse(localStorage.getItem('qm_quiz_v1')||'{}');
-        const prev=m[cid]||{best:0,tries:0,hist:[]};
-        prev.hist=Array.isArray(prev.hist)?prev.hist:[];
-        prev.hist.push({d:stamp, ok:okN, n:n});
-        if(prev.hist.length>40) prev.hist=prev.hist.slice(-40);
-        prev.tries=(prev.tries||prev.hist.length-1)+1;
-        if(okN>prev.best) prev.best=okN;
-        m[cid]=prev;
-        localStorage.setItem('qm_quiz_v1',JSON.stringify(m));
-        const meta=box.querySelector('.qzmeta');
-        if(meta) meta.textContent='最高 '+prev.best+'/'+n+' · 已测 '+prev.tries+' 次';
-        const rc=box.querySelector('.qzrec');
-        if(rc) rc.innerHTML=qzChips(prev.hist,n,6);
-      }catch(e){}
-    }
+    QZANS[cid]=QZANS[cid]||{};
+    QZANS[cid][idx]={ok:(oi===it.a)?1:0, oi:oi};
+    qzUpdateScore(box);
     return;
   }
   if(act==='qzretry'){
-    const box=el.closest('.qzbox');
-    const list=box.querySelector('.qzlist');
-    list.querySelectorAll('.qzcard').forEach(function(card){
-      delete card.dataset.done;
-      delete card.dataset.ok;
-      card.querySelector('.qze').hidden=true;
-      const qzo=card.querySelector('.qzo');
-      const opts=[].slice.call(qzo.querySelectorAll('.qzopt'));
-      opts.forEach(function(b){ b.disabled=false; b.classList.remove('ok','bad'); });
-      // 打乱顺序（保留 data-oi 映射，判分不受影响）
-      for(let i=opts.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        const t=opts[i]; opts[i]=opts[j]; opts[j]=t;
-      }
-      opts.forEach(function(b){ qzo.appendChild(b); });
-      // 字母标签按新位置重排，保证 A/B/C/D 与选项框一致
-      [].slice.call(qzo.querySelectorAll('.qzopt')).forEach(function(b,k){
-        const lb=b.querySelector('.qzl'); if(lb) lb.textContent='ABCD'[k];
-      });
-    });
-    const sc=list.querySelector('.qzscore');
-    sc.textContent='已答 0 / '+box.dataset.n+' · 正确 0';
-    const btnrow=list.querySelector('.qzbtnrow');
+    const box=el.closest('.qzbox'), cid=box.dataset.c;
+    delete QZANS[cid];
+    qzShuffleOpts(cid);
+    box.querySelector('.qzscore').textContent='已答 0 / '+(QUIZ[cid]||[]).length+' · 正确 0';
+    const btnrow=box.querySelector('.qzbtnrow');
     if(btnrow) btnrow.hidden=true;
-    const ps=[].slice.call(list.querySelectorAll('.qzpage'));
-    if(ps.length){
-      ps.forEach(function(pg,i){ pg.hidden=(i!==0); });
-      const bs=list.querySelectorAll('.qzpgb');
-      if(bs.length){ bs[0].disabled=true; bs[1].disabled=(ps.length===1); }
-      const pn=list.querySelector('.qzpgn');
-      if(pn) pn.textContent='1 / '+ps.length;
-    }
+    qzPaint(box, 0);
     return;
   }
   if(act==='exp'){
@@ -3789,6 +3803,7 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
 /* ===== 动效层 ===== */
 let FXOFF = false;
 try{ FXOFF = localStorage.getItem('qm_fx') === 'off'; }catch(e){}
+try{ if(matchMedia('(hover:none)').matches || matchMedia('(max-width:980px)').matches || (navigator.maxTouchPoints||0)>0) document.body.classList.add('touch'); }catch(e){}
 let RM = FXOFF;
 if(FXOFF && document.body) document.body.classList.add('fxoff');
 let RK = '';
@@ -3873,16 +3888,25 @@ function initFx(){
   onScroll();
   if(RM) return;
   let cur = null;
+  let _mx=0,_my=0,_mcard=null,_mraf=0,_zoomCache=1;
+  function _zoomSync(){ _zoomCache = parseFloat(getComputedStyle(document.body).zoom) || 1; }
+  _zoomSync(); window.addEventListener('resize', _zoomSync, {passive:true});
+  function _mxApply(){
+    _mraf = 0;
+    if(!_mcard) return;
+    const r = _mcard.getBoundingClientRect();
+    _mcard.style.setProperty('--mx', ((_mx - r.left) / _zoomCache) + 'px');
+    _mcard.style.setProperty('--my', ((_my - r.top) / _zoomCache) + 'px');
+  }
   document.addEventListener('pointermove', function(e){
+    if(e.pointerType === 'touch') return;           /* 手指滑动不做光斑，避免强制重排 */
     const t = e.target;
     if(!t || !t.closest) return;
     const card = t.closest('.panel, .mini, .hw, .paper, .qcard');
-    if(!card){ cur = null; return; }
-    if(card !== cur) cur = card;
-    const r = card.getBoundingClientRect();
-    const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-    card.style.setProperty('--mx', ((e.clientX - r.left) / z) + 'px');
-    card.style.setProperty('--my', ((e.clientY - r.top) / z) + 'px');
+    if(!card){ _mcard = null; return; }
+    _mcard = card; _mx = e.clientX; _my = e.clientY;
+    if(_mraf) return;
+    _mraf = requestAnimationFrame(_mxApply);
   }, { passive: true });
 }
 /* ================== 量子模型动画 ================== */
