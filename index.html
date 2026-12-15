@@ -3072,8 +3072,57 @@ $$H'(t)=\begin{pmatrix}0&Ae^{-i\omega t}\\A^{*}e^{i\omega t}&0\end{pmatrix}$$`,
  key:R`$$\begin{aligned}&w_{\text{吸收}}\propto n\ (\text{真空 }n=0\Rightarrow 0),\qquad w_{\text{发射}}\propto(n+1)\ (\text{真空仍有 }1)\\[6pt]&\Longrightarrow\quad \text{只存在自发辐射，不存在自发吸收}\end{aligned}$$`}
 ];
 
+const HWS10=[
+{
+ id:'hw10q1', no:'Q1', tag:'散射 · 概念填空', name:'弹性散射的波函数 · 两种近似 · 光学定理', score:'50 分', opt:false,
+ stem:R`<b>(1)</b> 量子力学中的弹性散射，我们一般设入射粒子处于______的波函数，散射后处于______的波函数。<br><b>(2)</b> 处理散射时，玻恩近似一般适用于______情况，分波法适用于______情况。<br><b>(3)</b> 光学定理 $Q=\dfrac{4\pi}{k}\operatorname{Im}f(0)$，其中 $Q$ 是______，$k$ 是______，$f(0)$ 是______。光学定理表示的意思是______。`,
+ ans:[
+  R`<b>(1)</b> 入射粒子处于<b>平面波</b>（自由粒子的动量本征态 $\psi_{\rm inc}=e^{ikz}$）；散射后处于<b>球面波</b>（向外扩散的散射波 $\psi_{\rm sc}\propto f(\theta)\dfrac{e^{ikr}}{r}$）。完整渐近式：$$\psi(r,\theta)\xrightarrow{r\to\infty}e^{ikz}+f(\theta)\frac{e^{ikr}}{r}$$`,
+  R`<b>(2)</b> 玻恩近似适用于<b>高能、弱势</b>的情形：入射动能远大于势能，$|U_0|\ll\dfrac{\hbar^{2}k^{2}}{2m}$，等价判据是 $ka\gg1$（$a$ 为势的作用范围）。分波法适用于<b>低能、中心力场</b>的情形：$ka\ll1$，只有 $l=0$（必要时加 $l=1$）少数几个分波有贡献。`,
+  R`<b>(3)</b> $Q$ 是<b>总截面</b>（弹性散射截面与吸收、反应截面之和，即 $\sigma_{\rm tot}$）；$k$ 是<b>波数</b>，$k=|\mathbf{k}|=\dfrac{p}{\hbar}=\dfrac{\sqrt{2mE}}{\hbar}$；$f(0)$ 是<b>前向散射振幅</b>，即 $\theta=0$ 方向的散射振幅。`,
+  R`<b>(3) 续 · 光学定理的含义</b>：$$\sigma_{\rm tot}=Q=\frac{4\pi}{k}\operatorname{Im}f(0)$$总截面完全由前向散射振幅的虚部决定。入射波与前向散射波同方向叠加，两者干涉使前进方向的净通量减少，减少的这部分正好等于被散射掉、被吸收掉的总通量；所以它是概率守恒（$S$ 矩阵幺正性）的直接结果，只测前向散射振幅的虚部就能拿到总截面。`
+ ],
+ notes:[
+  R`<b>原题小笔误</b>：题面写的"光学理论"，规范叫法是<b>光学定理</b>（optical theorem），答题时写"光学定理"更稳。`,
+  R`<b>为什么入射取平面波</b>：平面波动量确定、位置完全不确定，正对应"从无穷远射来的一束粒子"；散射后球面波向外扩散，全部角度信息都装在振幅 $f(\theta)$ 里，这正是把散射问题化为"求 $f(\theta)$"的原因。`,
+  R`<b>两种近似怎么分工</b>：看 $ka$。$ka\gg1$ 的快粒子穿过势区只偏转一点点，逐级微扰收敛，用玻恩近似；$ka\ll1$ 的慢粒子波长比势区还长，只感受到球对称的平均场，$l\ge1$ 的分波被离心势 $\dfrac{l(l+1)\hbar^{2}}{2mr^{2}}$ 压掉，于是用分波法。`,
+  R`<b>易错点</b>：$Q$ 一定包含非弹性部分，因此光学定理对<b>有吸收</b>的散射仍然成立；若只算弹性截面，就不能套这个式子。`
+ ],
+ alt:[],
+ key:R`(1) 入射<b>平面波</b>、散射后<b>球面波</b>；(2) 玻恩近似——<b>高能弱势</b>（$ka\gg1$）；分波法——<b>低能中心力场</b>（$ka\ll1$）；(3) $Q$ <b>总截面</b>、$k$ <b>波数</b>、$f(0)$ <b>前向散射振幅</b>；光学定理：$Q=\dfrac{4\pi}{k}\operatorname{Im}f(0)$，总截面由前向散射振幅的虚部决定，是概率守恒的体现。`
+},
+{
+ id:'hw10q2', no:'Q2', tag:'玻恩近似 · 指数势', name:'$U=-U_0e^{-r/a}$ 的微分散射截面与总截面', score:'50 分', opt:false,
+ stem:R`用玻恩近似法求在势能 $U(r)=-U_0e^{-r/a}$（$a\gt0$，$U_0\gt0$）的场中散射时的微分散射截面 $\dfrac{d\sigma}{d\Omega}(\theta)$ 和总散射截面 $Q$。`,
+ ans:[
+  R`<b>玻恩近似（一级）</b>：$$f(\theta)=-\frac{2m}{4\pi\hbar^{2}}\int e^{-i\mathbf{q}\cdot\mathbf{r}}U(r)\,d^{3}r,\qquad \mathbf{q}=\mathbf{k}'-\mathbf{k},\quad q=|\mathbf{q}|=2k\sin\frac{\theta}{2}$$`,
+  R`<b>球对称势先做掉角向积分</b>：$$\int e^{-i\mathbf{q}\cdot\mathbf{r}}U(r)\,d^{3}r=\frac{4\pi}{q}\int_{0}^{\infty}r\sin(qr)\,U(r)\,dr$$`,
+  R`<b>代入</b> $U=-U_0e^{-r/a}$：$$f(\theta)=-\frac{2m}{4\pi\hbar^{2}}\cdot\frac{4\pi}{q}\left(-U_0\right)\int_{0}^{\infty}r\,e^{-r/a}\sin(qr)\,dr=\frac{2mU_0}{\hbar^{2}q}\int_{0}^{\infty}r\,e^{-r/a}\sin(qr)\,dr$$`,
+  R`<b>用积分公式</b> $\displaystyle\int_{0}^{\infty}r\,e^{-\alpha r}\sin(qr)\,dr=\frac{2\alpha q}{\left(\alpha^{2}+q^{2}\right)^{2}}$，取 $\alpha=1/a$：$$\int_{0}^{\infty}r\,e^{-r/a}\sin(qr)\,dr=\frac{2q/a}{\left(1/a^{2}+q^{2}\right)^{2}}=\frac{2qa^{3}}{\left(1+a^{2}q^{2}\right)^{2}}$$`,
+  R`<b>散射振幅</b>（吸引势，故 $f\gt0$）：$$f(\theta)=\frac{2mU_0}{\hbar^{2}q}\cdot\frac{2qa^{3}}{\left(1+a^{2}q^{2}\right)^{2}}=\frac{4mU_0a^{3}}{\hbar^{2}\left(1+a^{2}q^{2}\right)^{2}}=\frac{4mU_0a^{3}}{\hbar^{2}\left[1+4a^{2}k^{2}\sin^{2}\dfrac{\theta}{2}\right]^{2}}$$`,
+  R`<b>微分散射截面</b>：$$\frac{d\sigma}{d\Omega}=|f(\theta)|^{2}=\frac{16m^{2}U_0^{2}a^{6}}{\hbar^{4}\left[1+4a^{2}k^{2}\sin^{2}\dfrac{\theta}{2}\right]^{4}}$$`,
+  R`<b>总截面：换元</b>令 $u=\sin^{2}\dfrac{\theta}{2}$，则 $\sin\theta\,d\theta=2du$，$\theta:0\to\pi$ 对应 $u:0\to1$：$$Q=2\pi\int_{0}^{\pi}|f|^{2}\sin\theta\,d\theta=4\pi C^{2}\int_{0}^{1}\frac{du}{\left(1+\gamma u\right)^{4}},\qquad C=\frac{4mU_0a^{3}}{\hbar^{2}},\ \ \gamma=4a^{2}k^{2}$$`,
+  R`<b>做积分</b> $\displaystyle\int_{0}^{1}\frac{du}{(1+\gamma u)^{4}}=\frac{1}{3\gamma}\left[1-\frac{1}{(1+\gamma)^{3}}\right]$，得$$Q=\frac{4\pi C^{2}}{3\gamma}\left[1-\frac{1}{\left(1+4a^{2}k^{2}\right)^{3}}\right]=\frac{16\pi m^{2}U_0^{2}a^{4}}{3\hbar^{4}k^{2}}\left[1-\frac{1}{\left(1+4a^{2}k^{2}\right)^{3}}\right]$$`,
+  R`<b>低能自检</b>：$k\to0$ 时 $1-\left(1+4a^{2}k^{2}\right)^{-3}\simeq12a^{2}k^{2}$，于是 $$Q\to\frac{64\pi m^{2}U_0^{2}a^{6}}{\hbar^{4}}=4\pi\left|f(0)\right|^{2}$$与"低能只剩 $s$ 波、散射球对称"一致，答案自洽。`
+ ],
+ notes:[
+  R`<b>符号约定</b>：这里取 $f(\theta)=-\dfrac{2m}{4\pi\hbar^{2}}\int e^{-i\mathbf{q}\cdot\mathbf{r}}U\,d^{3}r$、$\mathbf{q}=\mathbf{k}'-\mathbf{k}$。若教材取 $\mathbf{q}=\mathbf{k}-\mathbf{k}'$，只差 $e$ 指数的整体符号，而 $|\mathbf{q}|$ 不变，最终结果完全相同。`,
+  R`<b>量纲检查</b>：$\dfrac{mU_0a^{3}}{\hbar^{2}}$ 的量纲是长度（因 $\hbar^{2}/m$ 的量纲是能量×长度²），与散射振幅一致，可用来快速判断有没有漏 $a$ 的幂次。`,
+  R`<b>零角度值</b>：$q=0$ 时 $f(0)=\dfrac{4mU_0a^{3}}{\hbar^{2}}=-\dfrac{2m}{\hbar^{2}}\displaystyle\int_{0}^{\infty}|U|r^{2}dr$ 的对应结果，说明正面入射时所有分波同相叠加，振幅取最大值。`,
+  R`<b>适用条件</b>：指数势下玻恩近似成立的粗略判据为 $\dfrac{m|U_0|a^{2}}{\hbar^{2}}\ll1$（低能）或 $\dfrac{m|U_0|a}{\hbar^{2}k}\ll1$（高能）；不满足时结果只作定性参考。`,
+  R`<b>若势改为排斥</b> $U=+U_0e^{-r/a}$：$f\to-f$（变号但仍为实数），$\dfrac{d\sigma}{d\Omega}$ 与 $Q$ 完全不变——一级玻恩近似只看势的强度，看不出吸引与排斥的差别。`
+ ],
+ alt:[
+  R`<b>第二条路线（用 $\mu=\cos\theta$ 直接积）</b>：$\sin^{2}\dfrac{\theta}{2}=\dfrac{1-\mu}{2}$，令 $\beta=2a^{2}k^{2}$，则 $$Q=2\pi\left(\frac{4mU_0a^{3}}{\hbar^{2}}\right)^{2}\int_{-1}^{1}\frac{d\mu}{\left[1+\beta(1-\mu)\right]^{4}}$$而 $$\int_{-1}^{1}\frac{d\mu}{\left[1+\beta(1-\mu)\right]^{4}}=\frac{1}{3\beta}\left[1-\frac{1}{\left(1+2\beta\right)^{3}}\right]=\frac{1}{6a^{2}k^{2}}\left[1-\frac{1}{\left(1+4a^{2}k^{2}\right)^{3}}\right]$$代回立刻得到同一个 $Q$，两条路线互相验证。`
+ ],
+ key:R`<b>散射振幅</b>$$f(\theta)=\frac{4mU_0a^{3}}{\hbar^{2}\left[1+4a^{2}k^{2}\sin^{2}\dfrac{\theta}{2}\right]^{2}}$$<b>微分散射截面</b>$$\frac{d\sigma}{d\Omega}=|f|^{2}=\frac{16m^{2}U_0^{2}a^{6}}{\hbar^{4}\left[1+4a^{2}k^{2}\sin^{2}\dfrac{\theta}{2}\right]^{4}}$$<b>总散射截面</b>$$Q=\frac{16\pi m^{2}U_0^{2}a^{4}}{3\hbar^{4}k^{2}}\left[1-\frac{1}{\left(1+4a^{2}k^{2}\right)^{3}}\right]$$`
+}
+];
 const HWSETS=[
- {key:'radi',label:'本次 · 辐射与含时微扰',kicker:'Homework · 简答题 4 题 · 100 分',h1:'辐射与<em>含时微扰</em>',
+ {key:'hw10',label:'第 10 次 · 散射',kicker:'Homework 10 · 简答题 2 题 · 100 分',h1:'第 10 次<em>作业</em>',
+   sub:R`散射的两套语言：入射取平面波、散射后取球面波；玻恩近似（高能弱势，$ka\gg1$）与分波法（低能中心力场，$ka\ll1$）怎么分工；光学定理 $Q=\dfrac{4\pi}{k}\operatorname{Im}f(0)$ 的物理含义。第二题把指数势 $U=-U_0e^{-r/a}$ 的 $f(\theta)$、$\dfrac{d\sigma}{d\Omega}$、$Q$ 一路算到底。`,
+   meta:[['2','简答题'],['100','总分'],['≈60','建议分钟']],items:HWS10,note:''},
+  {key:'radi',label:'辐射与含时微扰',kicker:'Homework · 简答题 4 题 · 100 分',h1:'辐射与<em>含时微扰</em>',
   sub:'四题全解：自发辐射的 A 系数与谱线强度、周期扰动的跃迁概率、偶极跃迁的选择定则，以及「为什么没有自发吸收」的概念辨析。',
   meta:[['4','简答题'],['100','总分'],['≈90','建议分钟']],items:HWSR,note:''},
  {key:'hw8',label:'第 8 次 · 定态微扰',kicker:'Homework 08 · 简答题 4 题 · 100 分',h1:'第 8 次<em>作业</em>',
@@ -3507,7 +3556,7 @@ function diagBox(){
   return h;
 }
 function fitMath(root){
-  const sel = '.kf,.ff,.memof,.expsub,.exp-p,.mf,.hw-stem,.hw-panel,.hw-key,.katex-display,.step,.kd';
+  const sel = '.kf,.ff,.memof,.expsub,.exp-p,.mf,.hw-stem,.hw-panel,.hw-key,.step,.kd';
   const boxes = [];
   try{ (root||document).querySelectorAll(sel).forEach(function(b){ boxes.push(b); }); }catch(e){ return; }
   for(const b of boxes){
@@ -3516,8 +3565,10 @@ function fitMath(root){
     for(const k of ks){ k.style.fontSize=''; k.style.zoom=''; }
     const par = b.parentElement;
     if(!par) continue;
-    let avail = (par.clientWidth || 0) - 3;
-    if(avail < 60) avail = (b.clientWidth || 0) - 3;
+    let avail = (par.clientWidth || 0);
+    let selfFallback = false;
+    if(avail < 60){ avail = (b.clientWidth || 0); selfFallback = true; }
+    avail -= selfFallback ? 1 : 4;
     if(avail < 60) continue;
     let guard = 0;
     while(b.scrollWidth > avail && guard < 10){
