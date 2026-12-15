@@ -225,10 +225,11 @@ h1 em{-webkit-text-fill-color:transparent}
 .badge.due{color:#CFC2FF;background:rgba(140,121,255,.16);border:1px solid rgba(140,121,255,.35)}
 .badge.wait{color:#9FB0CE;background:rgba(108,140,255,.12);border:1px solid rgba(108,140,255,.3)}
 .badge.done{color:#86EFAC;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3)}
-.hm-scroll{overflow:visible;padding:2px 0 8px}
-.hm-months{display:grid;grid-auto-flow:column;margin-bottom:6px;font-size:10.5px;color:var(--ink3);line-height:1}
-.hm-months span{white-space:nowrap;overflow:visible}
-.hm-grid{display:grid;grid-auto-flow:column;width:max-content;max-width:100%}
+.hm-scroll{overflow:visible;padding:2px 14px 8px 1px}
+.hm-months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:6px;font-size:10.5px;color:var(--ink3);line-height:1;width:100%}
+.hm-months span{white-space:nowrap;overflow:visible;overflow-x:clip}
+.hm-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(7,auto);gap:4px;width:100%;max-width:100%}
+.hm-grid .hm-cell{aspect-ratio:1/1;min-width:0}
 .hm-cell{display:block;border-radius:3px;background:rgba(255,255,255,.085);transition:transform .12s}
 .hm-cell:hover{transform:scale(1.2)}
 .hm-cell.l1{background:rgba(140,121,255,.3)}
@@ -515,7 +516,7 @@ h1 em{background-size:230% 100%;animation:qm-grad 11s ease-in-out infinite}
 
 /* 热力图格子 */
 .hm-cell{transition:background .3s,transform .22s,box-shadow .22s;position:relative}
-.hm-cell:hover{transform:scale(1.45);z-index:3}
+.hm-cell:hover{transform:scale(1.26);z-index:3}
 
 /* 章节展开更顺 */
 .chap-body{transition:max-height .38s cubic-bezier(.3,.8,.3,1)}
@@ -750,8 +751,8 @@ body.touch .rv{opacity:1!important;transform:none!important;transition:none!impo
 /* ===== 热力图点击详情 ===== */
 .hm-cell{cursor:pointer;position:relative}
 .hm-cell::after{content:"";position:absolute;inset:-2px;border-radius:5px}
-.hm-cell.today{box-shadow:0 0 0 1px rgba(233,206,147,.75),0 0 12px rgba(233,206,147,.3)}
-.hm-cell.sel{outline:2px solid #E9CE93;outline-offset:1px;z-index:5}
+.hm-cell.today{box-shadow:inset 0 0 0 1.5px rgba(233,206,147,.9),inset 0 0 8px rgba(233,206,147,.28)}
+.hm-cell.sel{outline:2px solid #E9CE93;outline-offset:-2px;z-index:5}
 .hm-detail{margin-top:12px;border:1px solid rgba(160,150,255,.24);border-radius:14px;
   background:linear-gradient(180deg,rgba(140,121,255,.10),rgba(255,255,255,.028));
   padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.7}
@@ -3382,8 +3383,8 @@ function heatmapHTML(weeks){
     return `<i class="hm-cell l${lvOf(c.n)}${isT?' today':''}" data-act="hmday" data-d="${c.k}" role="button" tabindex="0" title="${c.k} · ${c.n} 题"></i>`;
   }).join('');
   return `<div class="hm-scroll">
-    <div class="hm-months" style="grid-auto-columns:${size}px;grid-auto-flow:column;column-gap:${gap}px">${months}</div>
-    <div class="hm-grid" data-cols="${cols}" style="grid-auto-columns:${size}px;grid-template-rows:repeat(7,${size}px);gap:${gap}px">${grid}</div>
+    <div class="hm-months">${months}</div>
+    <div class="hm-grid" data-cols="${cols}">${grid}</div>
   </div>
     <div class="hm-legend">少<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>多</div>
     <div class="hm-tip"><span>近 ${weeks} 周 <b>${active}</b> 天在练</span><span>合计 <b>${total}</b> 题</span><span>单日最高 <b>${best}</b> 题</span></div>
@@ -3543,20 +3544,7 @@ function fitZoom(){
   document.documentElement.style.setProperty('--pgz', z.toFixed(3));
 }
 function fitHeat(){
-  const grids=document.querySelectorAll('.hm-grid[data-cols]');
-  for(let g of grids){
-    const cols=parseInt(g.dataset.cols,10)||0;
-    if(!cols) continue;
-    const box=g.parentElement;
-    const w=box? box.clientWidth : 0;
-    if(!w) continue;
-    const gap=4;
-    const size=Math.max(4, Math.min(23, Math.floor((w-14-(cols-1)*gap)/cols)));
-    g.style.gridAutoColumns=size+'px';
-    g.style.gridTemplateRows='repeat(7,'+size+'px)';
-    const m=box.querySelector('.hm-months');
-    if(m){ m.style.gridAutoColumns=size+'px'; m.style.columnGap=gap+'px'; }
-  }
+  /* 热力图改为容器等分列 + 正方形格，无需按像素计算 */
 }
 function render(){
   const app=document.getElementById('app');
