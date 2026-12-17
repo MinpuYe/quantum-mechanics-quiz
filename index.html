@@ -704,6 +704,20 @@ html{scroll-behavior:auto}
 .chap-tools{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
 .chap-tools button{padding:7px 15px;border-radius:10px;border:1px solid rgba(150,140,255,.22);background:rgba(140,121,255,.075);color:var(--ink2);font-size:12.3px;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .chap-tools button:hover{background:rgba(140,121,255,.16);border-color:rgba(150,140,255,.38);color:var(--ink)}
+.chapswitch{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.chapswitch::-webkit-scrollbar{display:none}
+.chaptab{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;padding:8px 13px;background:rgba(255,255,255,.03);color:var(--ink2);font-size:13px;cursor:pointer;font-family:inherit}
+.chaptab .no{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--gold);font-size:12px}
+.chaptab.on{background:linear-gradient(140deg,rgba(124,96,255,.32),rgba(108,140,255,.2));border-color:rgba(150,140,255,.5);color:#F3EEFF}
+.chapstage{position:relative}
+.chapnav{position:absolute;top:44%;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(20,16,40,.72);color:#C9C2F5;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;font-size:20px;line-height:1}
+.chapnav.prev{left:-19px}
+.chapnav.next{right:-19px}
+@media(max-width:980px){.chapnav{display:none}}
+.chapdots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.chapdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18)}
+.chapdots i.on{background:var(--gold2);width:18px;border-radius:6px}
+.chap-head.static{cursor:default}
 
 /* ===== 滚动性能 ===== */
 .panel{
@@ -1660,7 +1674,7 @@ function autoBackup(){
   }catch(e){}
 }
 
-let ui={tab:'home', chs:[1,2,3,4,5,6,7,8], n:10, hmWeeks:(window.innerWidth<760?13:26), types:['single','multi','tf','formula','calc'], basicOnly:false};
+let ui={tab:'home', chap:'c1', chs:[1,2,3,4,5,6,7,8], n:10, hmWeeks:(window.innerWidth<760?13:26), types:['single','multi','tf','formula','calc'], basicOnly:false};
 let QG=null;
 
 function dueIds(){
@@ -2837,64 +2851,71 @@ function chapIsOpen(id){
   const o=ui.chapOpen||{};
   return o[id]!==undefined ? !!o[id] : id==='c1';
 }
-function chapHTML(){
-  const open=ui.chapOpen||{}, eopen=ui.expOpen||{};
-  const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
-  const nex=CHAPS.reduce((n,c)=>n+((CHAPEXP[c.id]||[]).length),0);
-  const npit=Object.keys(PITFALLS).reduce((n,k)=>n+PITFALLS[k].length,0);
-  const cards=CHAPS.map(function(c){
-    const isOpen=chapIsOpen(c.id);
-    const exps=!isOpen?'':(CHAPEXP[c.id]||[]).map(function(e,i){
-      const key=c.id+'-'+i, on=eopen[key]===true, memo=MEMO[key];
-      const syms=(e.sym||[]).map(function(s){return `<div class="symrow"><span class="symk">${s[0]}</span><span class="symv">${s[1]}</span></div>`;}).join('');
-      return `<div class="expcard ${on?'on':''}">
-        <button class="exphead" data-act="exp" data-id="${key}">
-          <span class="expidx">${String(i+1).padStart(2,'0')}</span>
-          <span class="expwrap2"><span class="exptt">${e.h}</span><span class="expsub">${e.lead}</span></span>
-          <span class="expar">${on?'⌃':'⌄'}</span>
-        </button>
-        <div class="expbody ${on?'open':''}">
-          ${e.body}
-          ${memo?memoBox(key,memo):''}
-          ${(!memo&&syms)?`<div class="symbox"><div class="symttl">符号翻译</div>${syms}</div>`:''}
-          <div class="book">📚 课本依据　${e.book}</div>
-          ${e.warn?`<div class="warnb">⚠ ${e.warn}</div>`:''}
-        </div>
-      </div>`;
-    }).join('');
-    const list=!isOpen?'':c.items.map(function(it){
-      return `<div class="krow">
-        <div class="khead"><span class="kname">${it.t}</span><span class="kf">${it.f}</span></div>
-        <div class="kd">${it.d}</div>
-        ${it.p?`<div class="kp">⚠ ${it.p}</div>`:''}
-      </div>`;
-    }).join('');
-    return `<div class="panel">
-      <button class="chap-head" data-act="chap" data-id="${c.id}">
-        <div class="chap-no">${c.no}</div>
-        <div class="chap-tt"><div class="chap-title">${c.title}</div><div class="chap-tag">${c.tag}</div></div>
-        <div class="chap-count">${c.items.length} 条</div>
-        <div class="chap-ar">${isOpen?'⌃':'⌄'}</div>
+function chapIdx(){ const i=CHAPS.findIndex(c=>c.id===ui.chap); return i<0?0:i; }
+function chapBodyHTML(c){
+  const eopen=ui.expOpen||{};
+  const exps=(CHAPEXP[c.id]||[]).map(function(e,i){
+    const key=c.id+'-'+i, on=eopen[key]===true, memo=MEMO[key];
+    const syms=(e.sym||[]).map(function(s){return `<div class="symrow"><span class="symk">${s[0]}</span><span class="symv">${s[1]}</span></div>`;}).join('');
+    return `<div class="expcard ${on?'on':''}">
+      <button class="exphead" data-act="exp" data-id="${key}">
+        <span class="expidx">${String(i+1).padStart(2,'0')}</span>
+        <span class="expwrap2"><span class="exptt">${e.h}</span><span class="expsub">${e.lead}</span></span>
+        <span class="expar">${on?'⌃':'⌄'}</span>
       </button>
-      <div class="chap-body ${isOpen?'open':''}">
-        <div class="posbox"><div class="poslb">① 这一章在整本书里的位置</div>${CHPOS[c.id]||''}</div>
-        <div class="expbar">② 零基础精讲 <small>点标题逐段展开 · 共 ${(CHAPEXP[c.id]||[]).length} 讲</small></div>
-        ${exps}
-        <div class="expbar" style="margin-top:18px">③ 公式速查 <small>背这一版就够</small></div>
-        ${list}
-        ${isOpen?pitHTML(c):''}
-        ${isOpen?qzBoxHTML(c):''}
+      <div class="expbody ${on?'open':''}">
+        ${e.body}
+        ${memo?memoBox(key,memo):''}
+        ${(!memo&&syms)?`<div class="symbox"><div class="symttl">符号翻译</div>${syms}</div>`:''}
+        <div class="book">📚 课本依据　${e.book}</div>
+        ${e.warn?`<div class="warnb">⚠ ${e.warn}</div>`:''}
       </div>
     </div>`;
   }).join('');
+  const list=c.items.map(function(it){
+    return `<div class="krow">
+      <div class="khead"><span class="kname">${it.t}</span><span class="kf">${it.f}</span></div>
+      <div class="kd">${it.d}</div>
+      ${it.p?`<div class="kp">⚠ ${it.p}</div>`:''}
+    </div>`;
+  }).join('');
+  return `<div class="posbox"><div class="poslb">① 这一章在整本书里的位置</div>${CHPOS[c.id]||''}</div>
+    <div class="expbar">② 零基础精讲 <small>点标题逐段展开 · 共 ${(CHAPEXP[c.id]||[]).length} 讲</small></div>
+    ${exps}
+    <div class="expbar" style="margin-top:18px">③ 公式速查 <small>背这一版就够</small></div>
+    ${list}
+    ${pitHTML(c)}
+    ${qzBoxHTML(c)}`;
+}
+function chapHTML(){
+  const total=CHAPS.reduce((n,c)=>n+c.items.length,0);
+  const nex=CHAPS.reduce((n,c)=>n+((CHAPEXP[c.id]||[]).length),0);
+  const npit=Object.keys(PITFALLS).reduce((n,k)=>n+PITFALLS[k].length,0);
+  const ci=chapIdx(), c=CHAPS[ci], N=CHAPS.length;
+  const tabs=CHAPS.map(function(x,i){
+    return `<button class="chaptab ${i===ci?'on':''}" data-act="chaptab" data-id="${x.id}"><span class="no">${x.no}</span><span>${x.title}</span></button>`;
+  }).join('');
+  const dots=CHAPS.map(function(x,i){return `<i class="${i===ci?'on':''}"></i>`;}).join('');
   return `<div class="wrap cvwrap">
     <div class="hero" style="padding-bottom:4px">
       <div class="kicker">Textbook · 零基础到 140+</div>
       <h1>章节<em>知识点</em></h1>
-      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查 + ${npit} 条踩过的坑。每章固定五段：位置 → 精讲 → 公式 → 坑 → 小测；每个必背框里面都拆了三层：一句话读法 → 逐个符号 → 怎么用。</p>
-      <div class="chap-tools"><button data-act="chapall" data-v="1">展开全部</button><button data-act="chapall" data-v="0">全部收起</button></div>
+      <p class="sub">九章 ${nex} 讲零基础精讲 + ${total} 条公式速查 + ${npit} 条踩过的坑。每章固定五段：位置 → 精讲 → 公式 → 坑 → 小测；每个必背框里面都拆了三层：一句话读法 → 逐个符号 → 怎么用。点上方按钮或左右滑动切换章节。</p>
     </div>
-    ${cards}
+    <div class="chapswitch">${tabs}</div>
+    <div class="chapstage" id="chapStage">
+      <button class="chapnav prev" data-act="chapnav" data-d="-1" ${ci===0?'hidden':''}>‹</button>
+      <button class="chapnav next" data-act="chapnav" data-d="1" ${ci===N-1?'hidden':''}>›</button>
+      <div class="panel">
+        <div class="chap-head static">
+          <div class="chap-no">${c.no}</div>
+          <div class="chap-tt"><div class="chap-title">${c.title}</div><div class="chap-tag">${c.tag}</div></div>
+          <div class="chap-count">${c.items.length} 条</div>
+        </div>
+        <div class="chap-body open">${chapBodyHTML(c)}</div>
+      </div>
+    </div>
+    <div class="chapdots">${dots}</div>
     <div class="foot">精讲按“类比 → 逻辑 → 公式 → 依据 → 易错”五段式写；速查表只留能直接抄的结论。</div>
   </div>`;
 }
@@ -3623,8 +3644,22 @@ function render(){
   try{ applyFx(app, _fresh); }catch(e){}
   try{ if(ui.tab==='lab') initLab(app); }catch(e){}
   try{ if(ui.tab==='map') initMap(app); }catch(e){}
+  try{ if(ui.tab==='chap') initChap(app); }catch(e){}
+  try{ const _on=app.querySelector('.chaptab.on'); if(_on) _on.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
 }
 
+function initChap(root){
+  const stage=root.querySelector('.chapstage'); if(!stage) return;
+  let sx=0, sy=0;
+  stage.addEventListener('pointerdown', function(e){ sx=e.clientX; sy=e.clientY; }, {passive:true});
+  stage.addEventListener('pointerup', function(e){
+    const dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.abs(dx)>52 && Math.abs(dx)>Math.abs(dy)*1.2){
+      const n=(chapIdx()+(dx<0?1:-1)+CHAPS.length)%CHAPS.length;
+      ui.chap=CHAPS[n].id; render(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+  }, {passive:true});
+}
 function startQuiz(ids){
   if(!ids.length) return;
   QG={list:ids.map(id=>QMAP[id]).filter(Boolean), i:0, picked:[], done:false, right:0, wrongList:[], finished:false, lastOk:false, reveal:false, hint:false};
@@ -3765,6 +3800,13 @@ document.addEventListener('click',function(e){
     const k=el.dataset.id;
     ui.expOpen[k]=ui.expOpen[k]!==true;
     render(); return;
+  }
+  if(act==='chaptab'){
+    ui.chap=el.dataset.id; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
+  }
+  if(act==='chapnav'){
+    const n=(chapIdx()+(+el.dataset.d)+CHAPS.length)%CHAPS.length;
+    ui.chap=CHAPS[n].id; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
   }
   if(act==='chap'){
     ui.chapOpen=ui.chapOpen||{};
