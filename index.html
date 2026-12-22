@@ -3139,7 +3139,94 @@ const HWS10=[
  key:R`<b>散射振幅</b>$$f(\theta)=\frac{4mU_0a^{3}}{\hbar^{2}\left[1+4a^{2}k^{2}\sin^{2}\dfrac{\theta}{2}\right]^{2}}$$<b>微分散射截面</b>$$\frac{d\sigma}{d\Omega}=|f|^{2}=\frac{16m^{2}U_0^{2}a^{6}}{\hbar^{4}\left[1+4a^{2}k^{2}\sin^{2}\dfrac{\theta}{2}\right]^{4}}$$<b>总散射截面</b>$$Q=\frac{16\pi m^{2}U_0^{2}a^{4}}{3\hbar^{4}k^{2}}\left[1-\frac{1}{\left(1+4a^{2}k^{2}\right)^{3}}\right]$$`
 }
 ];
+const HWS11=[
+{
+  id:'hw11q1', no:'Q1', tag:'自旋 · 测不准关系', name:R`$\chi_{\frac12}(S_z)$ 中 $\hat S_x$、$\hat S_y$ 的测不准关系`, score:'30 分', opt:false,
+  stem:R`求在自旋态 $\chi_{\frac12}(S_z)$ 中 $\hat S_x$ 和 $\hat S_y$ 的测不准关系：$$\overline{(\Delta S_x)^{2}}\ \ \overline{(\Delta S_y)^{2}}=?$$`,
+  ans:[
+    R`<b>认清对象</b>：态 $\chi_{\frac12}(S_z)$ 是 $\hat S_z$ 的本征态（自旋向上），在 $S_z$ 表象里 $\chi_{\frac12}(S_z)=\begin{pmatrix}1\\0\end{pmatrix}=|\uparrow\rangle$，且 $\chi^\dagger\chi=1$；$\hat S_x,\hat S_y$ 是自旋分量算符。测不准关系从方差出发：$$(\Delta A)^{2}=\langle A^{2}\rangle-\langle A\rangle^{2},\qquad \langle A\rangle=\chi^\dagger A\chi .$$`,
+    R`<b>摆出三个自旋矩阵</b>：$$\hat S_x=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \hat S_y=\frac{\hbar}{2}\begin{pmatrix}0&-\mathrm i\\ \mathrm i&0\end{pmatrix},\qquad \hat S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$ 泡利矩阵平方等于单位阵，所以 $$\hat S_x^{2}=\hat S_y^{2}=\hat S_z^{2}=\frac{\hbar^{2}}{4}I .$$`,
+    R`<b>算 $\langle S_x\rangle$</b>：先让 $\hat S_x$ 作用到态上 $$\hat S_x\chi_{\frac12}=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\frac{\hbar}{2}\begin{pmatrix}0\\1\end{pmatrix}=\frac{\hbar}{2}\chi_{-\frac12},$$ 得到的是 $|\downarrow\rangle$，与 $|\uparrow\rangle$ 正交，故 $$\langle S_x\rangle=\chi^\dagger\hat S_x\chi=\begin{pmatrix}1&0\end{pmatrix}\frac{\hbar}{2}\begin{pmatrix}0\\1\end{pmatrix}=\frac{\hbar}{2}\left(1\cdot 0+0\cdot 1\right)=0 .$$`,
+    R`<b>算 $\langle S_x^{2}\rangle$ 与 $(\Delta S_x)^{2}$</b>：此时 $\hat S_x^{2}$ 作用后还是原态 $\chi_{\frac12}$（只多一个系数），归一化条件把它收成 1：$$\langle S_x^{2}\rangle=\chi^\dagger\left(\frac{\hbar^{2}}{4}I\right)\chi=\frac{\hbar^{2}}{4}\,\chi^\dagger\chi=\frac{\hbar^{2}}{4},$$ $$(\Delta S_x)^{2}=\langle S_x^{2}\rangle-\langle S_x\rangle^{2}=\frac{\hbar^{2}}{4}-0=\frac{\hbar^{2}}{4}.$$`,
+    R`<b>同理算 $\hat S_y$</b>：$$\hat S_y\chi_{\frac12}=\frac{\hbar}{2}\begin{pmatrix}0&-\mathrm i\\ \mathrm i&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\frac{\hbar}{2}\begin{pmatrix}0\\ \mathrm i\end{pmatrix},$$ 仍是 $\chi_{-\frac12}$ 方向，与 $\chi_{\frac12}$ 正交，故 $\langle S_y\rangle=0$；又 $\hat S_y^{2}=\frac{\hbar^{2}}{4}I$，得 $\langle S_y^{2}\rangle=\frac{\hbar^{2}}{4}$，于是 $$(\Delta S_y)^{2}=\frac{\hbar^{2}}{4}.$$`,
+    R`<b>相乘得答案</b>：题目要两个方差相乘 $$\overline{(\Delta S_x)^{2}}\ \overline{(\Delta S_y)^{2}}=\frac{\hbar^{2}}{4}\cdot\frac{\hbar^{2}}{4}=\frac{\hbar^{4}}{16}.$$ 换成标准差：$\Delta S_x=\Delta S_y=\frac{\hbar}{2}$，$\Delta S_x\Delta S_y=\frac{\hbar^{2}}{4}$。`,
+    R`<b>用测不准关系检验</b>：对易子 $[\hat S_x,\hat S_y]=\mathrm i\hbar\hat S_z$，罗伯逊不等式给出 $$\Delta S_x\Delta S_y\ge\frac12\left|\langle[\hat S_x,\hat S_y]\rangle\right|=\frac{\hbar}{2}\left|\langle S_z\rangle\right|=\frac{\hbar}{2}\cdot\frac{\hbar}{2}=\frac{\hbar^{2}}{4}.$$ 上面算出的乘积恰好等于下限，说明 $\chi_{\frac12}(S_z)$ 是 $S_x,S_y$ 的最小不确定态。`
+  ],
+  notes:[
+    R`<b>为什么平均是 0 不是没有涨落</b>：$\langle S_x\rangle=0$ 只说明测 $S_x$ 的两个结果 $+\frac{\hbar}{2}$、$-\frac{\hbar}{2}$ 等概率、正负抵消；单次测量绝不可能得 0，方差 $\frac{\hbar^{2}}{4}$ 才是真正的涨落。`,
+    R`<b>概率视角</b>：$|\uparrow\rangle=\frac{1}{\sqrt2}\left(|+x\rangle+|-x\rangle\right)$，测 $S_x$ 得 $\pm\frac{\hbar}{2}$ 各占 $\frac12$，于是 $\langle S_x\rangle=\frac{\hbar}{2}\cdot\frac12-\frac{\hbar}{2}\cdot\frac12=0$，$\langle S_x^{2}\rangle=\frac{\hbar^{2}}{4}$。这与矩阵算法完全一致。`,
+    R`<b>“换成别的态”与“还是原态”</b>：$\hat S_x\chi_{\frac12}\propto\chi_{-\frac12}$ 换了态，内积 $\langle\uparrow|\downarrow\rangle=0$；$\hat S_x^{2}\chi_{\frac12}=\frac{\hbar^{2}}{4}\chi_{\frac12}$ 还是原态，内积 $\langle\uparrow|\uparrow\rangle=1$。这就是两行里“0”和“1”来源不同的原因。`,
+    R`<b>易错点</b>：① $\hat S_x^{2}=\frac{\hbar^{2}}{4}I$，漏掉平方写成 $\frac{\hbar}{2}$ 就全错；② 内积时行向量 $\chi^\dagger$ 一定在左、列向量在右；③ 题面两个上标平方是“方差乘方差”=$\frac{\hbar^{4}}{16}$，若问 $\Delta S_x\Delta S_y$ 才是 $\frac{\hbar^{2}}{4}$，看清题面再落笔。`
+  ],
+  alt:[
+    R`<b>第二解法 · 用 $S_x$ 本征态展开（纯概率法）</b>：$\hat S_x$ 的两个归一化本征态是 $\chi^{(x)}_{\pm\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm 1\end{pmatrix}$，把 $\chi_{\frac12}(S_z)$ 展开 $$\chi_{\frac12}(S_z)=\frac{1}{\sqrt2}\,\chi^{(x)}_{+\frac12}+\frac{1}{\sqrt2}\,\chi^{(x)}_{-\frac12}\ \Rightarrow\ P\!\left(S_x=\pm\frac{\hbar}{2}\right)=\left|\frac{1}{\sqrt2}\right|^{2}=\frac12 .$$`,
+    R`于是 $\langle S_x\rangle=\frac12\cdot\frac{\hbar}{2}+\frac12\cdot\left(-\frac{\hbar}{2}\right)=0$，$\langle S_x^{2}\rangle=\frac12\cdot\frac{\hbar^{2}}{4}+\frac12\cdot\frac{\hbar^{2}}{4}=\frac{\hbar^{2}}{4}$，$(\Delta S_x)^{2}=\frac{\hbar^{2}}{4}$。`,
+    R`对 $S_y$ 同理：$\chi^{(y)}_{\pm\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm \mathrm i\end{pmatrix}$，故 $\left|\langle\chi^{(y)}_{\pm\frac12}|\chi_{\frac12}\rangle\right|^{2}=\left|\frac{1}{\sqrt2}\right|^{2}=\frac12$，得 $(\Delta S_y)^{2}=\frac{\hbar^{2}}{4}$。两条路线结果一致。`
+  ],
+  key:R`<b>关键结论</b>：$$(\Delta S_x)^{2}=(\Delta S_y)^{2}=\frac{\hbar^{2}}{4}\quad\Rightarrow\quad \overline{(\Delta S_x)^{2}}\ \overline{(\Delta S_y)^{2}}=\frac{\hbar^{4}}{16}$$ 标准差形式：$\Delta S_x=\Delta S_y=\frac{\hbar}{2}$，$\Delta S_x\Delta S_y=\frac{\hbar^{2}}{4}$（恰取测不准下界）。`
+},
+{
+  id:'hw11q2', no:'Q2', tag:'自旋 · 本征值本征函数', name:R`$\hat S_x$、$\hat S_y$ 矩阵的本征值与本征函数`, score:'30 分', opt:false,
+  stem:R`求 $\hat S_x=\dfrac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}$ 及 $\hat S_y=\dfrac{\hbar}{2}\begin{pmatrix}0&-\mathrm i\\ \mathrm i&0\end{pmatrix}$ 的本征值和所属的本征函数。`,
+  ans:[
+    R`<b>设本征方程</b>：令 $\hat S\chi=\lambda\chi$，$\chi=\begin{pmatrix}a\\b\end{pmatrix}$ 是所属本征函数，$\lambda$ 是本征值。求 $\lambda$ 解 $\det(\hat S-\lambda I)=0$，求 $\chi$ 把 $\lambda$ 代回 $(\hat S-\lambda I)\chi=0$，最后归一化。`,
+    R`<b>$\hat S_x$ 的本征值</b>：$$\det\begin{pmatrix}-\lambda&\frac{\hbar}{2}\\ \frac{\hbar}{2}&-\lambda\end{pmatrix}=\lambda^{2}-\frac{\hbar^{2}}{4}=0\ \Rightarrow\ \lambda=\pm\frac{\hbar}{2}.$$ 速判法：$\operatorname{tr}\hat S_x=0\Rightarrow\lambda_1+\lambda_2=0$，$\det\hat S_x=-\frac{\hbar^{2}}{4}\Rightarrow\lambda_1\lambda_2=-\frac{\hbar^{2}}{4}$，同样得 $\lambda_\pm=\pm\frac{\hbar}{2}$。`,
+    R`<b>$\lambda=+\frac{\hbar}{2}$ 的本征函数</b>：代回 $\begin{pmatrix}-\frac{\hbar}{2}&\frac{\hbar}{2}\\ \frac{\hbar}{2}&-\frac{\hbar}{2}\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0$，得 $-a+b=0\Rightarrow a=b$；归一化 $|a|^{2}+|b|^{2}=1$ 取 $a=b=\frac{1}{\sqrt2}$：$$\chi^{(x)}_{+\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.$$`,
+    R`<b>$\lambda=-\frac{\hbar}{2}$ 的本征函数</b>：方程变为 $a+b=0\Rightarrow a=-b$，归一化 $$\chi^{(x)}_{-\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.$$`,
+    R`<b>验算（归一 + 正交）</b>：$\chi^{(x)\dagger}_{+\frac12}\chi^{(x)}_{+\frac12}=\frac12(1+1)=1$，$\chi^{(x)\dagger}_{-\frac12}\chi^{(x)}_{-\frac12}=\frac12(1+1)=1$；$\chi^{(x)\dagger}_{+\frac12}\chi^{(x)}_{-\frac12}=\frac12\left(1\cdot 1+1\cdot(-1)\right)=0$。两个本征函数各自归一且互相正交。`,
+    R`<b>$\hat S_y$ 的本征值</b>：$$\det\begin{pmatrix}-\lambda&-\mathrm i\frac{\hbar}{2}\\ \mathrm i\frac{\hbar}{2}&-\lambda\end{pmatrix}=\lambda^{2}-\left(-\mathrm i\frac{\hbar}{2}\right)\left(\mathrm i\frac{\hbar}{2}\right)=\lambda^{2}-\frac{\hbar^{2}}{4}=0\ \Rightarrow\ \lambda=\pm\frac{\hbar}{2}.$$ 与 $S_x$ 同谱——沿任何方向测自旋 1/2 都只能得 $\pm\frac{\hbar}{2}$。`,
+    R`<b>$\hat S_y$ 的本征函数</b>：$\lambda=+\frac{\hbar}{2}$ 时第一行给出 $-\mathrm i\frac{\hbar}{2}\,b=\frac{\hbar}{2}\,a\Rightarrow a=-\mathrm i b$，取 $b=1$ 得 $(-\mathrm i,1)^{\mathrm T}$，归一化后再乘相位 $\mathrm i$：$$\chi^{(y)}_{+\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \mathrm i\end{pmatrix}.$$ 验算：$$\hat S_y\chi^{(y)}_{+\frac12}=\frac{\hbar}{2}\cdot\frac{1}{\sqrt2}\begin{pmatrix}0&-\mathrm i\\ \mathrm i&0\end{pmatrix}\begin{pmatrix}1\\ \mathrm i\end{pmatrix}=\frac{\hbar}{2}\cdot\frac{1}{\sqrt2}\begin{pmatrix}-\mathrm i\cdot \mathrm i\\ \mathrm i\end{pmatrix}=\frac{\hbar}{2}\,\chi^{(y)}_{+\frac12}.$$`,
+    R`<b>$\lambda=-\frac{\hbar}{2}$ 的本征函数</b>：同法得 $a=\mathrm i b$，归一化 $$\chi^{(y)}_{-\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ -\mathrm i\end{pmatrix}.$$ 验算：$\hat S_y\chi^{(y)}_{-\frac12}=\frac{\hbar}{2}\cdot\frac{1}{\sqrt2}\begin{pmatrix}-\mathrm i\cdot(-\mathrm i)\\ \mathrm i\end{pmatrix}=\frac{\hbar}{2}\cdot\frac{1}{\sqrt2}\begin{pmatrix}-1\\ \mathrm i\end{pmatrix}=-\frac{\hbar}{2}\,\chi^{(y)}_{-\frac12}$。`,
+    R`<b>汇总</b>：$$\hat S_x:\ \lambda=\pm\frac{\hbar}{2},\ \ \chi^{(x)}_{\pm}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm 1\end{pmatrix};\qquad \hat S_y:\ \lambda=\pm\frac{\hbar}{2},\ \ \chi^{(y)}_{\pm}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm \mathrm i\end{pmatrix}.$$`
+  ],
+  notes:[
+    R`<b>固定套路</b>：任何 $2\times2$ 自旋算符求本征问题都两步——先 $\det(\hat S-\lambda I)=0$ 解 $\lambda$（用迹与行列式往往一眼看出 $\pm\frac{\hbar}{2}$），再代回 $(\hat S-\lambda I)\chi=0$ 解本征矢，最后归一化。`,
+    R`<b>为什么谱都是 $\pm\frac{\hbar}{2}$</b>：物理上沿任何方向测自旋只能得两个值 $\pm\frac{\hbar}{2}$；$S_x,S_y$ 只是把 $z$ 轴换成了 $x,y$ 轴，谱当然完全相同。`,
+    R`<b>整体相位无关紧要</b>：$\frac{1}{\sqrt2}\begin{pmatrix}1\\ \mathrm i\end{pmatrix}$ 与 $\frac{1}{\sqrt2}\begin{pmatrix}-\mathrm i\\ 1\end{pmatrix}$ 只差全局相位 $\mathrm i$，是同一个物理态；归一化后再乘任意 $\mathrm e^{\mathrm i\delta}$ 仍合法。`,
+    R`<b>易错点</b>：① 归一化除以 $\sqrt{|a|^{2}+|b|^{2}}$，复数取模平方（$|\mathrm i|=1$，别写成 $\mathrm i^{2}$）；② $-\mathrm i\cdot \mathrm i=1$、$\mathrm i\cdot \mathrm i=-1$，符号别算错；③ 本征值和本征函数要配对（$\lambda=+\frac{\hbar}{2}$ 配 $\chi_+$），写反直接扣分。`
+  ],
+  alt:[
+    R`<b>第二解法 · 方向角公式一步出</b>：沿 $(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$ 方向的自旋本征态为 $$\chi_+(\theta,\varphi)=\begin{pmatrix}\cos\frac{\theta}{2}\\ \sin\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\end{pmatrix},\qquad \chi_-(\theta,\varphi)=\begin{pmatrix}-\sin\frac{\theta}{2}\\ \cos\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\end{pmatrix}.$$ 取 $x$ 方向 $\left(\theta=\frac{\pi}{2},\ \varphi=0\right)$：$\chi=\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$；取 $y$ 方向 $\left(\theta=\frac{\pi}{2},\ \varphi=\frac{\pi}{2}\right)$：$\chi=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \mathrm i\end{pmatrix}$。`,
+    R`<b>第三解法 · 用泡利矩阵</b>：$\hat S_x=\frac{\hbar}{2}\sigma_x$、$\hat S_y=\frac{\hbar}{2}\sigma_y$。$\sigma_x$ 的本征值 $\pm1$、本征矢 $\frac{1}{\sqrt2}(1,\pm1)^{\mathrm T}$；$\sigma_y$ 的本征值 $\pm1$、本征矢 $\frac{1}{\sqrt2}(1,\pm \mathrm i)^{\mathrm T}$，整体乘 $\frac{\hbar}{2}$ 即得答案。`
+  ],
+  key:R`$$\hat S_x:\ \lambda=\pm\frac{\hbar}{2},\ \ \chi^{(x)}_{\pm\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm 1\end{pmatrix};\qquad \hat S_y:\ \lambda=\pm\frac{\hbar}{2},\ \ \chi^{(y)}_{\pm\frac12}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm \mathrm i\end{pmatrix}.$$ 每一对都满足归一化 $\chi^\dagger\chi=1$ 与正交性 $\chi^{(+)\dagger}\chi^{(-)}=0$。`
+},
+{
+  id:'hw11q3', no:'Q3', tag:'自旋 · 任意方向投影', name:R`任意方向 $(\cos\alpha,\cos\beta,\cos\gamma)$ 的自旋投影`, score:'40 分', opt:false,
+  stem:R`求自旋角动量 $(\cos\alpha,\cos\beta,\cos\gamma)$ 方向的投影 $$\hat S_n=\hat S_x\cos\alpha+\hat S_y\cos\beta+\hat S_z\cos\gamma$$ 本征值和所属的本征函数。并求在这些本征态中，测量 $\hat S_z$ 有哪些可能值？这些可能值各以多大的几率出现？$\hat S_z$ 的平均值是多少？`,
+  ans:[
+    R`<b>写出 $\hat S_n$ 的矩阵</b>：把三个自旋矩阵代入，逐项相加 $$\hat S_n=\frac{\hbar}{2}\begin{pmatrix}\cos\gamma&\cos\alpha-\mathrm i\cos\beta\\ \cos\alpha+\mathrm i\cos\beta&-\cos\gamma\end{pmatrix}.$$`,
+    R`<b>用方向余弦的归一化条件</b>：$(\cos\alpha,\cos\beta,\cos\gamma)$ 是单位方向余弦，故 $\cos^{2}\alpha+\cos^{2}\beta+\cos^{2}\gamma=1$。于是 $$\operatorname{tr}\hat S_n=0,\qquad \det\hat S_n=\left(\frac{\hbar}{2}\right)^{2}\left[-\cos^{2}\gamma-\left(\cos^{2}\alpha+\cos^{2}\beta\right)\right]=-\frac{\hbar^{2}}{4}.$$`,
+    R`<b>本征值</b>：$$\det(\hat S_n-\lambda I)=\lambda^{2}-\frac{\hbar^{2}}{4}=0\ \Rightarrow\ \boxed{\lambda_{\pm}=\pm\frac{\hbar}{2}}$$ 本征值与方向无关——沿任何轴测自旋 1/2 都只得 $\pm\frac{\hbar}{2}$。`,
+    R`<b>换成球坐标记号</b>：令 $\cos\alpha=\sin\theta\cos\varphi$，$\cos\beta=\sin\theta\sin\varphi$，$\cos\gamma=\cos\theta$（$0\le\theta\le\pi$）。则 $\cos\alpha-\mathrm i\cos\beta=\sin\theta\,\mathrm e^{-\mathrm i\varphi}$。`,
+    R`<b>解 $\lambda=+\frac{\hbar}{2}$ 的本征函数</b>：本征方程第一行 $$\left(\cos\theta-1\right)a+\sin\theta\,\mathrm e^{-\mathrm i\varphi}\,b=0\ \Rightarrow\ \frac{b}{a}=\frac{1-\cos\theta}{\sin\theta\,\mathrm e^{-\mathrm i\varphi}}=\frac{2\sin^{2}\frac{\theta}{2}}{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}\,\mathrm e^{\mathrm i\varphi}=\tan\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}.$$ 取 $a=\cos\frac{\theta}{2}$，$b=\sin\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}$，由 $\cos^{2}\frac{\theta}{2}+\sin^{2}\frac{\theta}{2}=1$ 自动归一：$$\chi^{(n)}_{+\frac12}=\begin{pmatrix}\cos\frac{\theta}{2}\\ \sin\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\end{pmatrix}.$$`,
+    R`<b>解 $\lambda=-\frac{\hbar}{2}$ 的本征函数</b>：同法解方程，或直接取与 $\chi^{(n)}_{+\frac12}$ 正交的归一矢量：$$\chi^{(n)}_{-\frac12}=\begin{pmatrix}-\sin\frac{\theta}{2}\\ \cos\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\end{pmatrix}.$$ 正交性：$-\cos\frac{\theta}{2}\sin\frac{\theta}{2}+\sin\frac{\theta}{2}\cos\frac{\theta}{2}=0$，归一性：$\sin^{2}\frac{\theta}{2}+\cos^{2}\frac{\theta}{2}=1$。`,
+    R`<b>验算</b>：把 $\hat S_n$ 作用的矩阵元用 $\cos\theta=\cos^{2}\frac{\theta}{2}-\sin^{2}\frac{\theta}{2}$、$\sin\theta=2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$ 化简，可得 $\hat S_n\chi^{(n)}_{+\frac12}=+\frac{\hbar}{2}\chi^{(n)}_{+\frac12}$，$\hat S_n\chi^{(n)}_{-\frac12}=-\frac{\hbar}{2}\chi^{(n)}_{-\frac12}$。`,
+    R`<b>测 $\hat S_z$ 的可能值</b>：在 $\chi^{(n)}_{\pm\frac12}$ 中测 $\hat S_z$，可能值只能是 $\hat S_z$ 本身的两个本征值 $$\pm\frac{\hbar}{2},$$ 与态无关。`,
+    R`<b>各样出现的几率（对 $\chi^{(n)}_{+\frac12}$）</b>：展开 $$\chi^{(n)}_{+\frac12}=\cos\frac{\theta}{2}\,|\uparrow\rangle+\sin\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\,|\downarrow\rangle,$$ 系数模方即几率 $$P\!\left(S_z=+\frac{\hbar}{2}\right)=\cos^{2}\frac{\theta}{2}=\frac{1+\cos\theta}{2}=\frac{1+\cos\gamma}{2},\qquad P\!\left(S_z=-\frac{\hbar}{2}\right)=\sin^{2}\frac{\theta}{2}=\frac{1-\cos\gamma}{2}.$$ 检验：$P_++P_-=1$。`,
+    R`<b>平均值（对 $\chi^{(n)}_{+\frac12}$）</b>：$$\langle S_z\rangle=\frac{\hbar}{2}P_++\left(-\frac{\hbar}{2}\right)P_-=\frac{\hbar}{2}\left(\cos^{2}\frac{\theta}{2}-\sin^{2}\frac{\theta}{2}\right)=\frac{\hbar}{2}\cos\theta=\frac{\hbar}{2}\cos\gamma.$$ 也可直接用矩阵算：$\chi^{(n)\dagger}_{+\frac12}\hat S_z\chi^{(n)}_{+\frac12}=\frac{\hbar}{2}\left(\cos^{2}\frac{\theta}{2}-\sin^{2}\frac{\theta}{2}\right)=\frac{\hbar}{2}\cos\gamma$。`,
+    R`<b>对 $\chi^{(n)}_{-\frac12}$ 的结果</b>：$$P\!\left(S_z=+\frac{\hbar}{2}\right)=\sin^{2}\frac{\theta}{2}=\frac{1-\cos\gamma}{2},\qquad P\!\left(S_z=-\frac{\hbar}{2}\right)=\cos^{2}\frac{\theta}{2}=\frac{1+\cos\gamma}{2},\qquad \langle S_z\rangle=-\frac{\hbar}{2}\cos\gamma .$$`,
+    R`<b>汇总与几何意义</b>：$\chi^{(n)}_{+\frac12}$ 中自旋平均值 $\langle\boldsymbol S\rangle=\frac{\hbar}{2}\boldsymbol n$，指向 $\boldsymbol n$ 方向；$\theta=0$（$\boldsymbol n=\hat z$）时 $\chi^{(n)}_{+\frac12}=\begin{pmatrix}1\\0\end{pmatrix}=\chi_{\frac12}(S_z)$，退化回熟悉的特例。`
+  ],
+  notes:[
+    R`<b>为什么题设隐含 $\cos^{2}\alpha+\cos^{2}\beta+\cos^{2}\gamma=1$</b>：$(\cos\alpha,\cos\beta,\cos\gamma)$ 是单位方向余弦；没有这条，行列式不是 $-\frac{\hbar^{2}}{4}$，本征值也化不成 $\pm\frac{\hbar}{2}$。答题时先把这条写出来。`,
+    R`<b>半角怎么来的</b>：$\dfrac{1-\cos\theta}{\sin\theta}=\dfrac{2\sin^{2}\frac{\theta}{2}}{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}=\tan\dfrac{\theta}{2}$，这就是自旋 1/2 旋量里处处出现半角的根源（转 $2\pi$ 才回到自己，转 $4\pi$ 才完全复原）。`,
+    R`<b>三条自检</b>：① $P_++P_-=1$；② 概率必须落在 $[0,1]$：$\cos^{2}\frac{\theta}{2}=\frac{1+\cos\gamma}{2}$，若算出负数或大于 1 一定错了；③ $\langle S_z\rangle$ 用两条路（概率和、矩阵乘）算，必须相等。`,
+    R`<b>易错点</b>：① $P_+$ 是 $\cos^{2}\frac{\theta}{2}$ 不是 $\cos^{2}\theta$；② 两个本征态的 $\langle S_z\rangle$ 差一个负号，要指明“对哪支”；③ $\mathrm e^{-\mathrm i\varphi}$ 在 $b/a$ 里翻成 $\mathrm e^{\mathrm i\varphi}$，符号别丢。`
+  ],
+  alt:[
+    R`<b>第二解法 · 不引入 $\theta,\varphi$，直接用 $\cos\alpha,\cos\beta,\cos\gamma$</b>：由第一行 $(\cos\gamma-1)a+(\cos\alpha-\mathrm i\cos\beta)b=0$，记 $\eta=\cos\alpha-\mathrm i\cos\beta$，$|\eta|^{2}=\cos^{2}\alpha+\cos^{2}\beta=1-\cos^{2}\gamma$。取 $$a=\frac{\eta}{\sqrt{2(1-\cos\gamma)}},\qquad b=\sqrt{\frac{1-\cos\gamma}{2}},$$ 得归一化本征矢 $$\chi^{(n)}_{+\frac12}=\begin{pmatrix}\dfrac{\cos\alpha-\mathrm i\cos\beta}{\sqrt{2(1-\cos\gamma)}}\\ \sqrt{\dfrac{1-\cos\gamma}{2}}\end{pmatrix}\quad(\gamma\ne0).$$ 验归一：$\dfrac{|\eta|^{2}}{2(1-\cos\gamma)}+\dfrac{1-\cos\gamma}{2}=\dfrac{1+\cos\gamma}{2}+\dfrac{1-\cos\gamma}{2}=1$。`,
+    R`由此直接读几率：$P_+=|a|^{2}=\dfrac{1+\cos\gamma}{2}$，$P_-=\dfrac{1-\cos\gamma}{2}$，$\langle S_z\rangle=\dfrac{\hbar}{2}\cdot\dfrac{1+\cos\gamma}{2}-\dfrac{\hbar}{2}\cdot\dfrac{1-\cos\gamma}{2}=\dfrac{\hbar}{2}\cos\gamma$，与半角写法完全一致。`,
+    R`<b>第三解法 · 旋转算符</b>：$\hat S_n=\mathrm e^{-\mathrm i\frac{\theta}{2}\sigma_{\varphi}}\hat S_z\,\mathrm e^{\mathrm i\frac{\theta}{2}\sigma_{\varphi}}$（$\sigma_{\varphi}=\cos\varphi\,\sigma_x+\sin\varphi\,\sigma_y$），把 $\chi_{\frac12}(S_z)$ 一起转过去即得 $\chi^{(n)}_{+\frac12}$；本征值在相似变换下不变，仍是 $\pm\frac{\hbar}{2}$。`
+  ],
+  key:R`<b>本征值</b>：$\lambda=\pm\frac{\hbar}{2}$（与方向无关）。<b>本征函数</b>：$$\chi^{(n)}_{+\frac12}=\begin{pmatrix}\cos\frac{\theta}{2}\\ \sin\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\end{pmatrix},\qquad \chi^{(n)}_{-\frac12}=\begin{pmatrix}-\sin\frac{\theta}{2}\\ \cos\frac{\theta}{2}\,\mathrm e^{\mathrm i\varphi}\end{pmatrix}$$ 其中 $\cos\alpha=\sin\theta\cos\varphi$，$\cos\beta=\sin\theta\sin\varphi$，$\cos\gamma=\cos\theta$。<b>在 $\chi^{(n)}_{+\frac12}$ 中测 $S_z$</b>：可能值 $\pm\frac{\hbar}{2}$，几率 $\dfrac{1\pm\cos\gamma}{2}$，$\langle S_z\rangle=\dfrac{\hbar}{2}\cos\gamma$；在 $\chi^{(n)}_{-\frac12}$ 中几率互换、$\langle S_z\rangle=-\dfrac{\hbar}{2}\cos\gamma$。`
+}
+];
+
 const HWSETS=[
+{key:'hw11',label:'第 11 次 · 自旋',kicker:'Homework 11 · 简答题 3 题 · 100 分',h1:'第 11 次<em>作业</em>',
+   sub:R`自旋 1/2 的三件基本功：在 $S_z$ 本征态里算 $S_x,S_y$ 的测不准关系；把 $\hat S_x,\hat S_y$ 矩阵的本征值与本征函数解出来；再把任意方向投影 $\hat S_n$ 的本征问题，以及在这些本征态中测 $\hat S_z$ 的可能值、几率与平均值一次做完。`,
+   meta:[['3','简答题'],['100','总分'],['≈60','建议分钟']],items:HWS11,note:''},
  {key:'hw10',label:'第 10 次 · 散射',kicker:'Homework 10 · 简答题 2 题 · 100 分',h1:'第 10 次<em>作业</em>',
    sub:R`散射的两套语言：入射取平面波、散射后取球面波；玻恩近似（高能弱势，$ka\gg1$）与分波法（低能中心力场，$ka\ll1$）怎么分工；光学定理 $Q=\dfrac{4\pi}{k}\operatorname{Im}f(0)$ 的物理含义。第二题把指数势 $U=-U_0e^{-r/a}$ 的 $f(\theta)$、$\dfrac{d\sigma}{d\Omega}$、$Q$ 一路算到底。`,
    meta:[['2','简答题'],['100','总分'],['≈60','建议分钟']],items:HWS10,note:''},
