@@ -4797,12 +4797,17 @@ function initMap(root){
   let W = 700, H = 540;
   function fit(){
     const w = cv.clientWidth || 700, h = cv.clientHeight || 540;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let z = 1;
+    try{ z = parseFloat(getComputedStyle(document.body).zoom) || 1; }catch(e){}
+    const dpr = Math.min(3, Math.max(1, (window.devicePixelRatio || 1) * z));
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     W = w; H = h;
   }
   fit();
+  let _mrz = 0;
+  function onMrez(){ clearTimeout(_mrz); _mrz = setTimeout(function(){ if(cv.isConnected){ fit(); lay(); } }, 120); }
+  window.addEventListener('resize', onMrez);
 
   const N = CHAPS.length;
   const hubs = [], spk = [];
@@ -4939,23 +4944,26 @@ function initMap(root){
       ctx.strokeStyle = 'rgba(236,228,255,' + (hov ? .55 : .22) + ')'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(h.x, h.y, hov ? 12 : 10.2, 0, 6.2832); ctx.stroke();
       ctx.fillStyle = 'rgba(24,16,50,.95)';
-      ctx.font = '600 8.5px "Noto Sans SC",sans-serif';
+      ctx.font = '700 9.5px "Noto Sans SC",sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(h.no, h.x, h.y + 3.2);
       const dx = Math.cos(h.a2), dy = Math.sin(h.a2);
-      const lx2 = h.x + dx * 42, ly2 = h.y + dy * 40;
       ctx.fillStyle = hov ? 'rgba(248,244,255,.99)' : 'rgba(203,195,238,.86)';
-      ctx.font = '600 ' + (W < 560 ? 10 : 11.5) + 'px "Noto Sans SC",sans-serif';
-      ctx.shadowColor = 'rgba(5,3,18,.92)'; ctx.shadowBlur = 7;
+      ctx.font = '600 ' + (W < 560 ? 11 : 12.5) + 'px "Noto Sans SC",sans-serif';
+      ctx.shadowColor = 'rgba(5,3,18,.92)'; ctx.shadowBlur = 5;
       ctx.textAlign = 'center';
       const tt = h.t;
       const mc = W < 560 ? 5 : 7;
-      if(tt.length > mc){
-        const mid = Math.ceil(tt.length / 2);
-        ctx.fillText(tt.slice(0, mid), lx2, ly2 - 4);
-        ctx.fillText(tt.slice(mid), lx2, ly2 + 11);
+      const lines = tt.length > mc ? [tt.slice(0, Math.ceil(tt.length/2)), tt.slice(Math.ceil(tt.length/2))] : [tt];
+      let mw = 0;
+      for(let k=0;k<lines.length;k++) mw = Math.max(mw, ctx.measureText(lines[k]).width);
+      const K = Math.max(42, 20 + mw/2);
+      const lx2 = h.x + dx * K, ly2 = h.y + dy * K * 0.95;
+      if(lines.length > 1){
+        ctx.fillText(lines[0], lx2, ly2 - 4);
+        ctx.fillText(lines[1], lx2, ly2 + 11);
       } else {
-        ctx.fillText(tt, lx2, ly2 + 4);
+        ctx.fillText(lines[0], lx2, ly2 + 4);
       }
       ctx.shadowBlur = 0;
       ctx.textAlign = 'left';
@@ -5015,7 +5023,7 @@ function initMap(root){
     zoom = Math.max(0.6, Math.min(1.9, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
   }, { passive: false });
 
-  cv._stop = function(){ cancelAnimationFrame(raf); };
+  cv._stop = function(){ cancelAnimationFrame(raf); window.removeEventListener('resize', onMrez); };
 }
 
 initFx();
