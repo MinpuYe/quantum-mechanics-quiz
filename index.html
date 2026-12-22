@@ -792,6 +792,22 @@ body.touch .rv{opacity:1!important;transform:none!important;transition:none!impo
 .mini.link:hover{border-color:rgba(160,150,255,.42);transform:translateY(-2px)}
 .mini.link::after{content:"点开";position:absolute;right:12px;top:10px;font-size:10.5px;color:var(--ink3);opacity:0;transition:opacity .2s}
 .mini.link:hover::after{opacity:.9}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.mode{position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;padding:15px 14px 13px;border-radius:15px;border:1px solid rgba(150,140,255,.16);background:linear-gradient(165deg,rgba(140,121,255,.12),rgba(255,255,255,.02));color:var(--ink);font-family:inherit;cursor:pointer;transition:.18s}
+.mode:hover{border-color:rgba(160,145,255,.55);transform:translateY(-2px);box-shadow:0 14px 28px rgba(2,1,12,.35)}
+.mode.on{border-color:rgba(176,158,255,.8);background:linear-gradient(165deg,rgba(140,121,255,.24),rgba(255,255,255,.04))}
+.mode .mname{font-family:"Noto Serif SC",serif;font-size:17.5px;font-weight:700;letter-spacing:.02em;color:#F0ECFF;line-height:1.2}
+.mode .mcnt{font-size:12px;color:#CDBEFF;font-weight:600;letter-spacing:.02em}
+.mode .msub{font-size:11.5px;line-height:1.6;color:var(--ink3)}
+.mode.mix{background:linear-gradient(165deg,rgba(233,206,147,.16),rgba(140,121,255,.10));border-color:rgba(233,206,147,.28)}
+.mode.mix .mname{color:#F6E7C2}
+.mode.mix .mcnt{color:#E9CE93}
+.mode.mix.on{border-color:rgba(233,206,147,.7)}
+@media (max-width:900px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode.mix{grid-column:1 / -1}}
+.fillin{width:100%;box-sizing:border-box;margin:2px 0 4px;padding:13px 15px;border-radius:12px;border:1px solid rgba(150,140,255,.3);background:rgba(10,7,30,.6);color:#F2EEFF;font-size:16px;font-family:inherit;outline:none;transition:border-color .18s}
+.fillin:focus{border-color:rgba(176,158,255,.75)}
+.fillin[readonly]{opacity:.8}
+.fillans{font-size:17px;color:#F3E7C4;line-height:1.9}
 </style>
 </head>
 <body>
@@ -1576,6 +1592,106 @@ BANK.push(
  e:R`**1）傅里叶变换**：$\int e^{i\mathbf q\cdot\mathbf r}\dfrac{e^{-\mu r}}{r}d^3r=\dfrac{4\pi}{q^2+\mu^2}$，故积分整体为 $\dfrac{V_0}{\mu}\cdot\dfrac{4\pi}{q^2+\mu^2}$。<br>**2）振幅**：$f(\theta)=-\dfrac{2m}{\hbar^2}\cdot\dfrac{1}{4\pi}\cdot\dfrac{4\pi V_0}{\mu(q^2+\mu^2)}=-\dfrac{2mV_0}{\hbar^2\mu}\cdot\dfrac{1}{q^2+\mu^2}$。<br>**3）截面**：$\dfrac{d\sigma}{d\Omega}=\left(\dfrac{2mV_0}{\hbar^2\mu}\right)^2\dfrac{1}{(q^2+\mu^2)^2}$，$q^2=4k^2\sin^2\dfrac\theta2$。<br>**4）极限 $\mu\to0$**：取 $V_0=\dfrac{Z_1Z_2e^2}{4\pi\varepsilon_0}\mu$ 使势趋于库仑势，则 $\dfrac{d\sigma}{d\Omega}=\left(\dfrac{Z_1Z_2e^2}{16\pi\varepsilon_0E}\right)^2\dfrac{1}{\sin^4(\theta/2)}$，正是卢瑟福公式。<br>**要点**：玻恩近似的全部工作量都在“算势的傅里叶变换”；$\mu\to0$ 出现红外发散，说明库仑势不能用裸玻恩公式（需屏蔽）。`}
 );
 
+/* ========== 填空题（填空专项 / 混合练习） ========== */
+BANK.push(
+{id:'T-01',ch:1,t:'fill',
+ q:R`光电效应中，逸出功为 $W$ 的金属在频率 $\nu$ 的光照射下，截止电压满足 $eU_c=$ ____。`,
+ a:R`$h\nu-W$`,
+ e:R`爱因斯坦光电方程 $h\nu=W+E_{k,\max}$，而最大初动能等于 $eU_c$，故 $eU_c=h\nu-W$。光强只增加光电子数，不改变截止电压。`},
+{id:'T-02',ch:1,t:'fill',
+ q:R`德布罗意物质波关系：动量为 $p$ 的粒子，其波长 $\lambda=$ ____。`,
+ a:R`$h/p$`,
+ e:R`德布罗意关系 $\lambda=h/p$（写成 $\hbar$ 时为 $2\pi\hbar/p$）。宏观物体 $p$ 大、波长小到测不出；电子经 100 V 加速后约 0.12 nm，正好能被晶体衍射。`},
+{id:'T-03',ch:1,t:'fill',
+ q:R`一维含时薛定谔方程为 $i\hbar\dfrac{\partial\psi(x,t)}{\partial t}=$ ____。`,
+ a:R`$\hat H\psi(x,t)$`,
+ e:R`含时薛定谔方程 $i\hbar\partial_t\psi=\hat H\psi$，其中 $\hat H=-\dfrac{\hbar^2}{2m}\dfrac{\partial^2}{\partial x^2}+V(x)$。方程对 $\psi$ 线性，解可以叠加；定态是 $\psi=\varphi(x)e^{-iEt/\hbar}$。`},
+{id:'T-04',ch:2,t:'fill',
+ q:R`宽度为 $a$ 的一维无限深势阱中，能级 $E_n=$ ____（$n=1,2,\dots$）。`,
+ a:R`$\dfrac{n^2\pi^2\hbar^2}{2ma^2}$`,
+ e:R`由 $k_n=n\pi/a$ 与 $E=\hbar^2k^2/2m$ 得。注意 $\propto n^2$、$\propto a^{-2}$；基态 $E_1\neq0$（零点能），与谐振子的等差能级区分。`},
+{id:'T-05',ch:2,t:'fill',
+ q:R`一维谐振子能级 $E_n=$ ____（$n=0,1,2,\dots$）。`,
+ a:R`$\left(n+\dfrac12\right)\hbar\omega$`,
+ e:R`能级等差、间距恒为 $\hbar\omega$；$n=0$ 时仍有 $\hbar\omega/2$ 的零点能。升降算符写法：$\hat H=\hbar\omega\left(N+\dfrac12\right)$。`},
+{id:'T-06',ch:2,t:'fill',
+ q:R`一维 δ 势阱 $V(x)=-\alpha\,\delta(x)$（$\alpha\gt0$）只有一个束缚态，其能量 $E=$ ____。`,
+ a:R`$-\dfrac{m\alpha^2}{2\hbar^2}$`,
+ e:R`设 $\psi\propto e^{-\kappa|x|}$，由 $x=0$ 的导数跃变定出 $\kappa=\dfrac{m\alpha}{\hbar^2}$，于是 $E=-\dfrac{\hbar^2\kappa^2}{2m}=-\dfrac{m\alpha^2}{2\hbar^2}$。任意小的 $\alpha\gt0$ 都有束缚态，而且只有一个。`},
+{id:'T-07',ch:3,t:'fill',
+ q:R`正则对易关系 $[\hat x,\hat p_x]=$ ____。`,
+ a:R`$i\hbar$`,
+ e:R`在坐标表象 $\hat p_x=-i\hbar\dfrac{d}{dx}$，作用在任意波函数上 $[x,p_x]\psi=i\hbar\psi$。它是整个量子力学的出发点：不确定关系、动量表象、升降算符都从它推出来。`},
+{id:'T-08',ch:3,t:'fill',
+ q:R`坐标表象中动量算符 $\hat{\mathbf p}=$ ____（矢量形式）。`,
+ a:R`$-i\hbar\nabla$`,
+ e:R`由德布罗意关系做算符替换 $p\to-i\hbar\nabla$；一维即 $\hat p_x=-i\hbar\dfrac{d}{dx}$。反过来，动量表象中 $x\to i\hbar\dfrac{d}{dp}$。`},
+{id:'T-09',ch:3,t:'fill',
+ q:R`若 $[\hat A,\hat B]=c$（$c$ 为常数），则不确定关系为 $\Delta A\,\Delta B\ge$ ____。`,
+ a:R`$\dfrac{|c|}{2}$`,
+ e:R`一般形式 $\Delta A\,\Delta B\ge\dfrac12\left|\langle[\hat A,\hat B]\rangle\right|$。如 $[x,p]=i\hbar$ 给出 $\hbar/2$；$[S_x,S_y]=i\hbar S_z$ 还要先算期望值 $\langle S_z\rangle$，不同态下界不同。`},
+{id:'T-10',ch:4,t:'fill',
+ q:R`氢原子能级 $E_n=$ ____（用 eV 表示，$n=1,2,\dots$）。`,
+ a:R`$-\dfrac{13.6}{n^2}\,\mathrm{eV}$`,
+ e:R`玻尔公式。负号表示束缚，$n\to\infty$ 时趋于 0（电离阈）。基态 $-13.6$ eV，$n=2$ 为 $-3.4$ eV，$n=3$ 为 $-1.51$ eV。`},
+{id:'T-11',ch:4,t:'fill',
+ q:R`氢原子基态波函数 $\psi_{100}(r)=$ ____（用玻尔半径 $a_0$ 表示）。`,
+ a:R`$\dfrac{1}{\sqrt{\pi a_0^3}}e^{-r/a_0}$`,
+ e:R`由 $R_{10}=\dfrac{2}{a_0^{3/2}}e^{-r/a_0}$ 与 $Y_{00}=\dfrac{1}{\sqrt{4\pi}}$ 相乘得到。归一化 $\int|\psi|^2 4\pi r^2dr=1$；常用 $\langle r\rangle=\dfrac32a_0$，$\langle1/r\rangle=\dfrac{1}{a_0}$。`},
+{id:'T-12',ch:4,t:'fill',
+ q:R`角动量平方算符 $\hat L^2$ 的本征值为 ____，本征函数为球谐函数 $Y_{lm}$。`,
+ a:R`$l(l+1)\hbar^2$`,
+ e:R`$l=0,1,2,\dots$；$\hat L_z$ 的本征值为 $m\hbar$（$m=-l,\dots,l$）。角动量大小是 $\sqrt{l(l+1)}\,\hbar$，不是 $l\hbar$。`},
+{id:'T-13',ch:5,t:'fill',
+ q:R`非简并定态微扰中，一阶能量修正 $E_n^{(1)}=$ ____。`,
+ a:R`$\langle n^{(0)}|\hat H'|n^{(0)}\rangle$`,
+ e:R`就是微扰在未微扰态上的平均值，只有对角元非零才给一阶修正。例如谐振子受 $H'=\lambda x$ 微扰，一阶修正全为 0，必须算二阶。`},
+{id:'T-14',ch:5,t:'fill',
+ q:R`非简并定态微扰中，二阶能量修正 $E_n^{(2)}=$ ____（写出求和式）。`,
+ a:R`$\displaystyle\sum_{m\neq n}\dfrac{|\langle m^{(0)}|\hat H'|n^{(0)}\rangle|^{2}}{E_n^{(0)}-E_m^{(0)}}$`,
+ e:R`分母是未微扰能量差，取 $E_n^{(0)}-E_m^{(0)}$（不是反过来）；基态的二阶修正恒 $\le0$。简并时必须先在简并子空间里对角化，例如氢原子 $n=2$ 的 Stark 效应。`},
+{id:'T-15',ch:5,t:'fill',
+ q:R`一维谐振子受微扰 $\hat H'=bx^2$，一阶能量修正 $E_n^{(1)}=$ ____。`,
+ a:R`$\dfrac{b\hbar}{2m\omega}(2n+1)$`,
+ e:R`$\langle n|x^2|n\rangle=\dfrac{\hbar}{2m\omega}(2n+1)$。用升降算符 $x^2=\dfrac{\hbar}{2m\omega}(a^2+a^{\dagger2}+2N+1)$，对角元只看 $2N+1$ 那一项。`},
+{id:'T-16',ch:6,t:'fill',
+ q:R`泡利矩阵 $\sigma_x\sigma_y=$ ____。`,
+ a:R`$i\sigma_z$`,
+ e:R`$\sigma_x\sigma_y=i\sigma_z$，$\sigma_y\sigma_x=-i\sigma_z$；合写为 $\sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k$。$\sigma_x,\sigma_y$ 不对易，所以 $S_x,S_y$ 不能同时确定。`},
+{id:'T-17',ch:6,t:'fill',
+ q:R`电子自旋 $S_z$ 的可能取值只有 ____，对应 $\chi_{1/2}$ 与 $\chi_{-1/2}$ 两个态。`,
+ a:R`$\pm\dfrac{\hbar}{2}$`,
+ e:R`$s=1/2$，$m_s=\pm1/2$，故 $S_z=m_s\hbar$ 只能取 $\pm\hbar/2$。在 $S_z$ 表象里 $\chi_{1/2}=\binom{1}{0}$（自旋向上），$\chi_{-1/2}=\binom{0}{1}$（自旋向下）。`},
+{id:'T-18',ch:6,t:'fill',
+ q:R`在自旋态 $\chi_{1/2}(S_z)$ 中测量 $S_x$，得到 $+\hbar/2$ 的概率为 ____。`,
+ a:R`$\dfrac12$`,
+ e:R`$\chi^{(x)}_{+1/2}=\dfrac{1}{\sqrt2}\binom{1}{1}$，概率 $P=|\langle\chi^{(x)}_{+1/2}|\chi_{1/2}\rangle|^2=\dfrac12$；得 $-\hbar/2$ 的概率同样是 $\dfrac12$，所以 $\langle S_x\rangle=0$、$\langle S_x^2\rangle=\dfrac{\hbar^2}{4}$。`},
+{id:'T-19',ch:7,t:'fill',
+ q:R`全同粒子体系中，交换任意两个粒子波函数保持不变的是 ____（玻色子还是费米子）。`,
+ a:R`玻色子`,
+ e:R`玻色子自旋为整数，波函数对称；费米子自旋为半整数，波函数反对称（交换变号）。复合粒子看总自旋：$^{4}\mathrm{He}$ 原子是玻色子，$^{3}\mathrm{He}$ 原子是费米子。`},
+{id:'T-20',ch:7,t:'fill',
+ q:R`自旋为 $1/2$ 的两个全同费米子处在同一空间轨道时，自旋态必为 ____（单态还是三重态）。`,
+ a:R`单态（自旋反对称，$S=0$）`,
+ e:R`费米子总波函数要反对称；同一轨道时空间部分对称，自旋部分必须反对称，即单态 $\dfrac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$。三重态（$S=1$）只能配反对称的空间部分。`},
+{id:'T-21',ch:7,t:'fill',
+ q:R`边长 $a$ 的二维无限深势阱中，两个无相互作用、都自旋向上的全同费米子。以 $E_0=\dfrac{\pi^2\hbar^2}{2ma^2}$ 为单位，基态能量为 ____ $E_0$。`,
+ a:R`$7$`,
+ e:R`单粒子能级 $E_{n_xn_y}=(n_x^2+n_y^2)E_0$：$(1,1)$ 为 $2E_0$，$(1,2)$、$(2,1)$ 为 $5E_0$。两个费米子自旋相同、空间部分必须反对称，不能同占 $(1,1)$，只能一个在 $(1,1)$、一个在 $(1,2)$ 能级，总能量 $2E_0+5E_0=7E_0$。`},
+{id:'T-22',ch:8,t:'fill',
+ q:R`散射振幅 $f(\theta)$ 与微分截面的关系：$\dfrac{d\sigma}{d\Omega}=$ ____。`,
+ a:R`$|f(\theta)|^2$`,
+ e:R`来自“散射几率流 / 入射几率流”之比：$\dfrac{d\sigma}{d\Omega}=|f(\theta)|^2$，总截面 $\sigma=\displaystyle\int|f(\theta)|^2d\Omega$。`},
+{id:'T-23',ch:8,t:'fill',
+ q:R`光学定理：总截面 $\sigma_{\mathrm{tot}}=$ ____（用前向散射振幅 $f(0)$ 与波数 $k$ 表示）。`,
+ a:R`$\dfrac{4\pi}{k}\,\mathrm{Im}\,f(0)$`,
+ e:R`由几率守恒推出，把“总散射通量”与前向振幅的虚部联系起来。玻恩近似的 $f$ 是实的，所以光学定理只能在更精确的解（如分波法）里检验。`},
+{id:'T-24',ch:8,t:'fill',
+ q:R`低能（$ka\ll1$）$s$ 波散射时，散射截面 $\sigma\approx$ ____；当 $\delta_0=\dfrac{\pi}{2}$ 时达到幺正极限 ____。`,
+ a:R`$4\pi a_s^2$；$\dfrac{4\pi}{k^2}$`,
+ e:R`低能下 $\delta_0\approx-ka_s$，$\sigma=\dfrac{4\pi}{k^2}\sin^2\delta_0\approx4\pi a_s^2$（$a_s$ 为 $s$ 波散射长度）；$\delta_0=\dfrac{\pi}{2}$ 时 $\sin^2\delta_0=1$，达到最大 $\dfrac{4\pi}{k^2}$。`}
+);
+
 const AN={
   "C2-01": R`这题表面求 $\langle x\rangle$，实际考三件事：叠加态必须带时间因子、期望值里只有交叉项随时间变、矩阵元 $\langle1|x|2\rangle$ 要会算。看到“给定 $t=0$ 的叠加态、求 $t$ 时刻某量”，一律先写 $\psi(t)=\sum c_n\varphi_n e^{-iE_nt/\hbar}$。**易错**：漏掉 $|\psi|^2$ 的交叉项，或把 $\langle x\rangle$ 当成常数 $a/2$。`,
   "C2-02": R`考“用算符代数代替积分”。$x=\sqrt{\hbar/2m\omega}(a_-+a_+)$，平方后只剩 $n$ 与 $n\pm2$，取对角元即得。$\langle p^2\rangle$ 用谐振子动能势能等权（$m^2\omega^2\langle x^2\rangle$）最快。**易错**：漏掉 $2N+1$ 里的那个 1，整体少一个 $\hbar/2m\omega$。`,
@@ -1601,6 +1717,7 @@ const AN={
   "S-10": R`玻恩近似题全是“算势的傅里叶变换”。记住 $\int e^{i\mathbf q\cdot\mathbf r}\frac{e^{-\mu r}}{r}d^3r=\frac{4\pi}{q^2+\mu^2}$，剩下只是系数搬运。最后用 $\mu\to0$ 退化到卢瑟福公式自检。**易错**：$q=2k\sin(\theta/2)$ 写成 $k\theta$；丢掉 $4\pi$ 因子。`
 };
 function fmt(x){ return String(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+function escA(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 const KEY='qm_concept_v1';
 const KEY_BAK='qm_concept_v1_bak';
@@ -1674,8 +1791,15 @@ function autoBackup(){
   }catch(e){}
 }
 
-let ui={tab:'home', chap:'c1', chs:[1,2,3,4,5,6,7,8], n:10, hmWeeks:(window.innerWidth<760?13:26), types:['single','multi','tf','formula','calc'], basicOnly:false};
+let ui={tab:'home', chap:'c1', chs:[1,2,3,4,5,6,7,8], n:10, hmWeeks:(window.innerWidth<760?13:26), types:['single','multi','tf','fill','formula','calc'], basicOnly:false};
 let QG=null;
+const MODES=[
+  {k:'choice',nm:'选择题练习',sub:'单选 + 多选 · 点选即判',ts:['single','multi']},
+  {k:'fill',nm:'填空题练习',sub:'先写再看答案 · 按“会/不会”自评',ts:['fill']},
+  {k:'tf',nm:'判断题练习',sub:'对 / 错 二选一 · 即时判定',ts:['tf']},
+  {k:'calc',nm:'大题练习',sub:'计算 / 证明 · 按步骤给分',ts:['calc']},
+  {k:'mix',nm:'混合练习',sub:'全部题型随机混抽',ts:['single','multi','tf','fill','formula','calc']}
+];
 
 function dueIds(){
   const t=todayStr();
@@ -1713,6 +1837,7 @@ function typeLabel(q){
   if(q.t==='multi') return '多选题';
   if(q.t==='calc') return '计算/证明';
   if(q.t==='formula') return '公式识别';
+  if(q.t==='fill') return '填空题';
   return q.b?'基础单选':'单选题';
 }
 
@@ -3326,24 +3451,32 @@ function homeHTML(){
     return `<button class="chip ${ui.chs.includes(c)?'on':''}" data-act="ch" data-c="${c}">${c}. ${CH[c].name.split(' · ')[0]} <i>${cnt}</i></button>`;
   }).join('');
   const ns=[10,20,999].map(n=>`<button class="chip ${ui.n===n?'on':''}" data-act="n" data-n="${n}">${n===999?'全部':n+' 题'}</button>`).join('');
-  const nAll=BANK.length, nCalc=BANK.filter(q=>q.t==='calc').length, nF=BANK.filter(q=>q.t==='formula').length, nB=BANK.filter(q=>q.b===1).length;
-  const tps=[['single','单选'],['multi','多选'],['tf','判断'],['formula','公式识别'],['calc','计算/证明']].map(([k,nm])=>{
+  const nAll=BANK.length, nCalc=BANK.filter(q=>q.t==='calc').length, nF=BANK.filter(q=>q.t==='formula').length, nFill=BANK.filter(q=>q.t==='fill').length, nTF=BANK.filter(q=>q.t==='tf').length, nSel=BANK.filter(q=>q.t==='single'||q.t==='multi').length, nB=BANK.filter(q=>q.b===1).length;
+  const tps=[['single','单选'],['multi','多选'],['tf','判断'],['fill','填空'],['formula','公式识别'],['calc','计算/证明']].map(([k,nm])=>{
     const c=BANK.filter(q=>q.t===k).length;
     return `<button class="chip ${ui.types.includes(k)?'on':''}" data-act="tp" data-t="${k}">${nm} <i>${c}</i></button>`;
   }).join('');
   const basicChip=`<button class="chip ${ui.basicOnly?'on':''}" data-act="basic" style="border-color:rgba(94,234,212,.35)">🌱 只刷基础 <i>${nB}</i></button>`;
-  const selChip=`<button class="chip" data-act="onlysel">只刷选择题 <i>${BANK.filter(q=>q.t==='single'||q.t==='multi').length}</i></button>`;
-  const tfChip=`<button class="chip" data-act="onlytf">只刷判断题 <i>${BANK.filter(q=>q.t==='tf').length}</i></button>`;
+  const curTypes=ui.types.slice().sort().join(',');
+  const modes=MODES.map(function(m){
+    const cnt=BANK.filter(q=>m.ts.indexOf(q.t)>=0).length;
+    const on=curTypes===m.ts.slice().sort().join(',');
+    return `<button class="mode ${m.k==='mix'?'mix':''} ${on?'on':''}" data-act="mode" data-m="${m.k}"><span class="mname">${m.nm}</span><span class="mcnt">${cnt} 题</span><span class="msub">${m.sub}</span></button>`;
+  }).join('');
   return `<div class="wrap">
     <div class="hero">
       <div class="kicker">Final &amp; 考研 · 140+</div>
       <h1>概念<em>与硬算</em>，一起练</h1>
-      <p class="sub">${nAll} 道：单选 / 多选 / 判断 ${nAll-nCalc-nF} 道 + 计算证明 ${nCalc} 道 + 公式识别 ${nF} 道，其中 ${nB} 道是入门基础题。选择判断即时判定，计算题先写再看解答、按“会/不会”自评；做错的自动进错题本，按 1 / 2 / 4 / 7 / 15 天滚动重考。</p>
+      <p class="sub">${nAll} 道：选择 ${nSel} 道 + 判断 ${nTF} 道 + 填空 ${nFill} 道 + 计算证明 ${nCalc} 道 + 公式识别 ${nF} 道，其中 ${nB} 道是入门基础题。选择、判断即时判定；填空与计算题先写再看答案、按“会/不会”自评；做错的自动进错题本，按 1 / 2 / 4 / 7 / 15 天滚动重考。</p>
     </div>
     <div class="row">
       <div class="mini link" data-act="tab" data-v="stats" role="button" tabindex="0"><b>${st.n}</b><span>累计答题</span></div>
       <div class="mini link" data-act="tab" data-v="stats" role="button" tabindex="0"><b>${acc}%</b><span>总正确率</span></div>
       <div class="mini link" data-act="tab" data-v="wrong" role="button" tabindex="0"><b>${due}</b><span>今日待复习</span></div>
+    </div>
+    <div class="panel" style="padding-top:20px">
+      <div class="ptitle">练习模式 <small>点一下直接开练 · 按下方已选章节与题量抽题</small></div>
+      <div class="modes">${modes}</div>
     </div>
     <div class="panel">
       <div class="ptitle">刷题热力图 <small>每格一天 · 自动铺满</small></div>
@@ -3357,7 +3490,7 @@ function homeHTML(){
       <div class="chips">${chips}</div>
       <div class="ptitle" style="margin-top:22px">题型 <small>计算题按自评计分</small></div>
       <div class="chips">${tps}</div>
-      <div class="chips" style="margin-top:8px">${selChip}${tfChip}${basicChip}</div>
+      <div class="chips" style="margin-top:8px">${basicChip}</div>
       <div class="ptitle" style="margin-top:22px">本轮题量</div>
       <div class="chips">${ns}</div>
       <button class="btn primary" data-act="start">开始练习</button>
@@ -3403,6 +3536,31 @@ function quizHTML(){
         </div>
       </div>
       <div class="foot">${q.ch}. ${CH[q.ch].name} · 计算题按步骤给分，结论其次，链条要完整</div>
+    </div>`;
+  }
+  if(q.t==='fill'){
+    const revealed=QG.reveal||QG.done;
+    const ansText=QG.done? (QG.lastOk?'<div class="verdict y">✓ 已掌握</div>':'<div class="verdict n">✗ 已记入错题本，明天重考</div>') : '';
+    return `<div class="wrap">
+      <div class="qtop">
+        <div class="qmeta"><span class="pill gold">第 ${q.ch} 章</span><span class="pill teal">填空题</span><span class="pill blue">自评</span></div>
+        <div class="counter"><b>${idx}</b> / ${total}</div>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="qcard">
+        <p class="qtext">${q.q}</p>
+        <div style="font-size:13px;color:#93A0C4;margin:-6px 0 6px">在下面写出你的答案（关键词或公式都行），再点“对答案”对照；按“会 / 不会”自评。</div>
+        <input class="fillin" id="fillin" type="text" autocomplete="off" placeholder="写在这里（可留空，直接对答案）" value="${escA(QG.fillVal||'')}"${revealed?' readonly':''}>
+        ${revealed? `<div class="sol"><div class="sh">① 标准答案</div><div class="fillans">${q.a}</div></div><div class="ana"><div class="sh">② 解析 · 为什么这么填</div>${fmt(q.e||'')}</div>${ansText}`:''}
+        <div class="actions">
+          ${QG.done
+            ? `<button class="btn primary" data-act="next" style="margin-top:0">${idx===total?'看本轮结果':'下一题'}</button>`
+            : (revealed
+                ? `<div class="selfrow" style="margin-top:0"><button class="selfok" data-act="self" data-ok="1">会做</button><button class="selfno" data-act="self" data-ok="0">不会</button></div>`
+                : `<button class="btn primary" data-act="reveal" style="margin-top:0">对答案</button><button class="btn ghost" data-act="quit">退出</button>`)}
+        </div>
+      </div>
+      <div class="foot">${q.ch}. ${CH[q.ch].name} · 填空题按自评计分：答得含糊就算“不会”，进错题本</div>
     </div>`;
   }
   const opts=q.o.map((txt,i)=>{
@@ -3451,7 +3609,7 @@ function resultHTML(){
   const pct=Math.round(right/total*100);
   const wrongs=QG.wrongList.map(id=>{
     const q=QMAP[id];
-    const ans = q.t==='calc'? '见解答步骤' : (q.t==='multi'? q.a.map(i=>'ABCD'[i]).join('、') : (q.t==='tf'? (q.a===0?'正确':'错误') : 'ABCD'[q.a]));
+    const ans = q.t==='calc'? '见解答步骤' : (q.t==='fill'? q.a : (q.t==='multi'? q.a.map(i=>'ABCD'[i]).join('、') : (q.t==='tf'? (q.a===0?'正确':'错误') : 'ABCD'[q.a])));
     return `<details class="item"><summary><span class="n">${q.ch}</span><span class="t">${q.q}</span></summary>
       <div class="bd"><div style="color:#86EFAC;margin-bottom:6px">正确答案：${ans}</div>${q.e}</div></details>`;
   }).join('');
@@ -3749,7 +3907,7 @@ function initChap(root){
 }
 function startQuiz(ids){
   if(!ids.length) return;
-  QG={list:ids.map(id=>QMAP[id]).filter(Boolean), i:0, picked:[], done:false, right:0, wrongList:[], finished:false, lastOk:false, reveal:false, hint:false};
+  QG={list:ids.map(id=>QMAP[id]).filter(Boolean), i:0, picked:[], done:false, right:0, wrongList:[], finished:false, lastOk:false, reveal:false, hint:false, fillVal:''};
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -3799,11 +3957,14 @@ function submit(){
 }
 function nextQ(){
   if(QG.i>=QG.list.length-1){ QG.finished=true; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
-  QG.i++; QG.picked=[]; QG.done=false; QG.lastOk=false; QG.reveal=false;
+  QG.i++; QG.picked=[]; QG.done=false; QG.lastOk=false; QG.reveal=false; QG.fillVal='';
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+document.addEventListener('input',function(e){
+  if(e.target && e.target.id==='fillin' && QG){ QG.fillVal=e.target.value; }
+});
 document.addEventListener('click',function(e){
   const el=e.target.closest('[data-act]');
   if(!el) return;
@@ -3952,6 +4113,18 @@ document.addEventListener('click',function(e){
     if(ok) QG.right++;
     record(q, ok);
     render(); return;
+  }
+  if(act==='mode'){
+    const m=MODES.filter(function(x){ return x.k===el.dataset.m; })[0];
+    if(!m) return;
+    ui.types=m.ts.slice();
+    let pool=BANK.filter(q=>ui.chs.includes(q.ch) && ui.types.indexOf(q.t)>=0);
+    if(ui.basicOnly) pool=pool.filter(q=>q.b===1);
+    if(!pool.length){ ui.chs=[1,2,3,4,5,6,7,8]; ui.basicOnly=false; pool=BANK.filter(q=>ui.types.indexOf(q.t)>=0); }
+    if(!pool.length) return;
+    ui.tab='home';
+    pickRandom();
+    return;
   }
   if(act==='start'){ ui.tab='home'; pickRandom(); return; }
   if(act==='due'||act==='dueAll'){
